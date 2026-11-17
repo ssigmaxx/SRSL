@@ -1,0 +1,71 @@
+[project]
+name = "srsl-ss2026"
+version = "0.1.0"
+description = "Speech Recognition and Sequence Learning - SS2026 exercises"
+requires-python = ">=3.12"
+dependencies = [
+    # --- Core scientific stack ---
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "scikit-learn>=1.4",
+
+    # --- Jupyter ---
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+
+    # --- Algorithmic exercises (01-04) ---
+    "dtaidistance>=2.3", # DTW reference implementation (ex 03)
+
+    # --- Classical NLP (05-06) ---
+    "nltk>=3.8",
+    "gensim>=4.3", # word2vec / GloVe embeddings (ex 07 attention context)
+
+    # --- Neural networks (07-08) ---
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "torchaudio>=2.2",
+    "datasets>=2.18",     # HuggingFace datasets (IMDB download)
+    "transformers>=4.40", # Tokenizers + pretrained models for ASR (ex 12)
+
+    # --- Speech / audio (11-12) ---
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "audioread>=3.0",
+
+    # --- Emotion recognition (13) ---
+    "audb>=1.12",       # EmoDB dataset loader
+    "opensmile>=2.6",   # eGeMAPS / ComParE acoustic features
+
+    # --- LLM / context engineering (09) ---
+    "ollama>=0.2",
+    "langchain>=0.2",
+    "langchain-community>=0.2",
+    "langchain-ollama>=0.1",
+    "chromadb>=0.5",
+
+    # --- MCP / agents (10) ---
+    "mcp>=1.0",
+
+    # --- Utilities ---
+    "tqdm>=4.66",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv]
+package = false
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

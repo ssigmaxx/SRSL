@@ -1,0 +1,59 @@
+{
+    "name": "SRSL SS2026",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true,
+            "installOhMyZsh": true,
+            "upgradePackages": false
+        },
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter",
+                "ms-toolsai.jupyter-keymap",
+                "ms-toolsai.jupyter-renderers",
+                "charliermarsh.ruff",
+                "tamasfe.even-better-toml",
+                "mechatroner.rainbow-csv",
+                "marp-team.marp-vscode"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": ".venv/bin/python",
+                "python.terminal.activateEnvironment": true,
+                "jupyter.notebookFileRoot": "${workspaceFolder}",
+                "editor.formatOnSave": true,
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff"
+                }
+            }
+        }
+    },
+    "forwardPorts": [
+        8888
+    ],
+    "portsAttributes": {
+        "8888": {
+            "label": "Jupyter Notebook",
+            "onAutoForward": "notify"
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "postStartCommand": "echo 'Dev container ready! Run: uv sync && uv run jupyter notebook'",
+    "remoteUser": "vscode",
+    "containerEnv": {
+        "OLLAMA_HOST": "http://host.docker.internal:11434"
+    },
+    "runArgs": [
+        "--add-host=host.docker.internal:host-gateway"
+    ]
+}
