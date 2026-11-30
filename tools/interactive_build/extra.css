@@ -73,3 +73,13 @@ details.sec>summary{padding:11px 14px;flex-wrap:wrap}
 
 body:not([data-tab=guide]) nav{display:none}body:not([data-tab=guide]) .wrap{max-width:1000px}
 #exd{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:2px 6px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:20px;align-items:start}
+[data-lay=top] .cols{display:flex;flex-direction:column}[data-lay=top] .lay{order:-1;position:static}
+[data-lay=off] .cols{display:block}[data-lay=off] .lay{display:none}
+.lay{position:sticky;top:64px;background:linear-gradient(180deg,rgba(255,200,60,.14),var(--card));border:1px solid rgba(210,153,34,.5);border-radius:14px;padding:12px 14px;font-size:.94em;max-height:calc(100vh - 80px);overflow:auto}
+.lay h4{margin:0 0 4px;font-size:1.05em}.lay h5{margin:10px 0 2px;font-size:.95em;color:var(--mut)}.lay p{margin:3px 0}
+.lay .say{margin-top:10px;background:var(--ac2);border-left:4px solid var(--ac);border-radius:8px;padding:6px 10px}.lay .say p{margin:2px 0;font-style:italic}
+.teach{display:block;margin-top:10px;font-size:12.5px;color:var(--mut);cursor:pointer}
+@media(max-width:1000px){.cols{display:flex;flex-direction:column}.lay{order:-1;position:static;max-height:none}}
+body.focus .cols{display:flex;flex-direction:column}body.focus .lay{order:-1;position:static;max-height:none}

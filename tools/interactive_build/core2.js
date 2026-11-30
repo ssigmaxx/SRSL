@@ -32,6 +32,7 @@ function qcard(x,showSec){const st=status(x.id);
  return '<div class="qc s-'+st+'" data-id="'+x.id+'"><div class="qtags"><span class="tg k'+x.kind+'">'+KIND[x.kind]+'</span><span class="tg l'+x.lvl+'">'+LVL[x.lvl]+'</span>'+(showSec?'<a class="tg sec" href="#sec-'+x.sec+'">§'+x.sec+'</a>':'')+'<span class="st">'+st+'</span></div><div class="qq">'+esc(x.q)+'</div><button class="btn show">Show model answer</button><div class="qa" hidden><div class="aa">'+esc(x.a)+'</div>'+(x.tip?'<div class="tip">🎯 '+esc(x.tip)+'</div>':'')+'<div class="rate"><span class="hint">How well did you answer?</span><button class="r0" data-r="0">😵 Missed</button><button class="r1" data-r="1">😐 Shaky</button><button class="r2" data-r="2">✅ Got it</button></div></div></div>'}
 function wireCards(root){$$('.qc',root).forEach(c=>{if(c.dataset.w)return;c.dataset.w=1;$('.show',c).onclick=()=>{$('.qa',c).hidden=false;$('.show',c).hidden=true};$$('.rate button',c).forEach(b=>b.onclick=()=>{rate(c.dataset.id,+b.dataset.r)})})}
 /* ---- build guide ---- */
+const TEACH=store.get('teach',{});
 const g=$('#guide'),navEl=$('#nav');const secs=[];const chs=[];
 (function(){
  const kids=[...g.children];g.innerHTML='';let det=null,cur=null,ci=0;
@@ -53,9 +54,14 @@ const g=$('#guide'),navEl=$('#nav');const secs=[];const chs=[];
  });
  secs.forEach(d=>{const key=d.dataset.key,body=$('.body',d);
   const words=body.textContent.split(/\s+/).length;const rt=Math.max(1,Math.round(words/190));
+  const tech=document.createElement('div');tech.className='tech';while(body.firstChild)tech.append(body.firstChild);
   let html='';(insBy[key]||[]).forEach(i=>{html+='<div class="ins ik'+i[1]+'"><b>'+IK[i[1]][0]+' '+IK[i[1]][1]+'</b> '+esc(i[2])+'</div>'});
-  if(html)body.insertAdjacentHTML('afterbegin',html);
-  body.insertAdjacentHTML('afterbegin','<div class="rt">⏱ '+rt+' min read</div>');
+  const top=document.createElement('div');top.className='top';top.innerHTML='<div class="rt">⏱ '+rt+' min read'+(LAY[key]?' · 🧸 plain-words explanation included':'')+'</div>'+html;
+  const cols=document.createElement('div');cols.className='cols';cols.append(tech);
+  if(LAY[key]){const L=LAY[key];const lay=document.createElement('aside');lay.className='lay';
+   lay.innerHTML='<h4>🧸 In plain words</h4><p>'+esc(L[0])+'</p><h5>🧩 Example</h5><p>'+esc(L[1])+'</p><h5>🔍 Going deeper — why it works</h5><p>'+esc(L[2])+'</p><div class="say"><b>🗣️ Say it to the prof</b><p>'+esc(L[3])+'</p></div><label class="teach"><input type="checkbox"> I can explain this without looking</label>';
+   const tc=$('.teach input',lay);tc.checked=!!TEACH[key];tc.onchange=()=>{TEACH[key]=tc.checked;store.set('teach',TEACH);markDay();refreshAll()};cols.append(lay)}
+  body.append(top,cols);
   const qs=bySec[key]||[];
   if(qs.length){const wrap=document.createElement('div');wrap.className='pq';wrap.innerHTML='<h4>🎤 Exam practice <small>'+qs.length+' questions the prof could ask on this topic</small></h4><div class="pqlist">'+qs.map(x=>qcard(x)).join('')+'</div>';body.append(wrap);wireCards(wrap)}
   const cb=$('input',d);cb.checked=!!done[d.id];cb.onclick=e=>e.stopPropagation();cb.parentNode.onclick=e=>e.stopPropagation();
@@ -86,6 +92,8 @@ function filt(){const q=$('#q').value.trim().toLowerCase();let c=0;unmark(g);
   if(show&&q.length>1){show=d.textContent.toLowerCase().includes(q);if(show){d.open=true;mark(d,q)}}
   d.style.display=show?'':'none';if(show)c++});
  $('#cnt').textContent=(q||imp!=='all')?c+' sections':''}
+let LM=store.get('lm','side');const LMN={side:'side',top:'on top',off:'hidden'};const setLM=m=>{LM=m;document.body.dataset.lay=m;$('#laym').textContent='🧸 plain words: '+LMN[m];store.set('lm',m)};setLM(LM);
+$('#laym').onclick=()=>setLM(LM==='side'?'top':LM==='top'?'off':'side');
 $('#focus').onclick=()=>document.body.classList.toggle('focus');
 function visSecs(){return secs.filter(d=>d.style.display!=='none')}
 document.addEventListener('keydown',e=>{if(/input|textarea|select/i.test(e.target.tagName))return;
