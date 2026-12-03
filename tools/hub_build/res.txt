@@ -1,0 +1,201 @@
+# T|id|title|chapter|sections|priority|blurb
+# R|topic|type|level|tier|title|url|author|note|ytid|minutes
+T|regex|Regular expressions|1|1.1,1.2,1.3,1.4|2|Pattern language for text; precision vs recall; capture groups and lookahead.
+R|regex|tool|start|v|regex101 – live regex tester with explanation panel|https://regex101.com|regex101|Paste the lecture patterns (e.g. \b[tT]he\b) and see each token explained.||
+R|regex|interactive|core|v|regex101 quiz – progressively harder regex challenges|https://regex101.com/quiz|regex101|Free account needed; good for lookahead and groups.||
+R|regex|code|core|v|awesome-regex – curated regex learning links|https://github.com/slevithan/awesome-regex|slevithan|Lists interactive tutorials and practice problems.||
+R|regex|book|deep|v|Speech and Language Processing (3rd ed. draft) – book index|https://web.stanford.edu/~jurafsky/slp3/|Jurafsky & Martin|Your course is built on this book; chapter 2 covers regex and text normalisation.||
+T|eliza|ELIZA & symbolic NLP|1|1.5|3|Rule-based chatbot, Turing-test illusion.
+R|eliza|interactive|start|s|Play with ELIZA (course link)|https://psych.fullerton.edu/mbirnbaum/psych101/eliza.htm|Fullerton Psych|Linked from lecture 00; type "my mother ..." and watch the keyword rules fire.||
+T|dp|Dynamic programming & Fibonacci|2|2.1,2.2,2.8|1|Overlapping sub-problems, memoization, tabulation.
+R|dp|article|start|s|A Graphical Introduction to Dynamic Programming|https://avikdas.com/2019/04/15/a-graphical-introduction-to-dynamic-programming.html|Avik Das|Recommended in your lecture 02 slides; very visual.||
+R|dp|article|core|s|Fibonacci: top-down vs bottom-up DP|https://www.baeldung.com/cs/fibonacci-top-down-vs-bottom-up-dynamic-programming|Baeldung|Memoization vs tabulation side by side (lecture 02 source).||
+R|dp|article|deep|s|DP and edit distance lecture notes (JHU)|https://www.cs.jhu.edu/~langmea/resources/lecture_notes/11_dp_and_edit_dist_v2.pdf|Ben Langmead, JHU|Fills the table step by step, traceback included.||
+T|edit|Edit (Levenshtein) distance & autocorrect|2|2.3,2.4,2.5,2.6|1|Insert/delete/substitute table, backtrace, space reduction.
+R|edit|video|start|v|Edit Distance Visually Explained|https://m.youtube.com/watch?v=c3KYnQ-VEhs|YouTube|Brute force → memoization → DP table → backtracking to recover the edits.|c3KYnQ-VEhs|
+R|edit|video|core|v|Edit Distance (Levenshtein) – Dynamic Programming Visualized|https://www.youtube.com/watch?v=K21k-5s9w6g|YouTube|Step-by-step table filling.|K21k-5s9w6g|
+R|edit|video|deep|v|Levenshtein Edit Distance – 2D Dynamic Programming (university algorithms course)|https://www.youtube.com/watch?v=OfzzJpG62Z0|YouTube (university lecture)|Wagner–Fischer algorithm as taught in a design-and-analysis-of-algorithms course.|OfzzJpG62Z0|
+R|edit|article|core|s|DP and edit distance lecture notes (JHU)|https://www.cs.jhu.edu/~langmea/resources/lecture_notes/11_dp_and_edit_dist_v2.pdf|Ben Langmead, JHU|Recommended in lecture 02.||
+T|nw|Needleman–Wunsch alignment|2|2.7|3|Global sequence alignment with match/mismatch/gap scores.
+R|nw|video|start|v|Needleman-Wunsch Algorithm Explained – Global Sequence Alignment (under 3 min)|https://www.youtube.com/watch?v=D6u0qmoc93M|YouTube|Quick overview. Description reads promotional, so use it for the big picture only.|D6u0qmoc93M|3
+R|nw|video|core|v|Needleman-Wunsch Algorithm: Global Sequence Alignment (with Example)|https://www.youtube.com/watch?v=VWzXQhHoepI|YouTube|Scoring, matrix filling and traceback on a worked example.|VWzXQhHoepI|
+R|nw|video|deep|v|Local and Global Sequence Alignments|https://www.youtube.com/watch?v=zBGAtxrJx0M|YouTube|Contrasts Needleman–Wunsch (global) with Smith–Waterman (local).|zBGAtxrJx0M|
+T|dtw|Dynamic Time Warping (DTW) ★|3|3.1,3.2,3.3,3.4,3.5,3.6|1|Warping path, cost matrix, bands, 1-NN DTW — the most-asked sequence algorithm.
+R|dtw|video|start|s|Herman Kamper – Dynamic time warping, part 1|https://www.youtube.com/watch?v=ERKDHZyZDwA|Herman Kamper|Listed as video lecture in your lecture 03 slides.|ERKDHZyZDwA|
+R|dtw|video|core|s|Herman Kamper – Dynamic time warping, part 2|https://www.youtube.com/watch?v=9GdbMc4CEhE|Herman Kamper|Continuation: algorithm and backtracking (lecture 03 source).|9GdbMc4CEhE|
+R|dtw|interactive|core|v|FMP Notebooks – DTW basic algorithm (Müller)|https://audiolabs-erlangen.de/resources/MIR/FMP/C3/C3S2_DTWbasic.html|Meinard Müller, AudioLabs Erlangen|Same source as the warping-path definition in your slides; runnable Python.||
+R|dtw|article|core|s|Romain Tavenard – DTW blog post|https://rtavenar.github.io/blog/dtw.html|R. Tavenard|Lecture 03 source; clear cost-matrix pictures.||
+R|dtw|article|core|v|An Illustrative Introduction to Dynamic Time Warping|https://towardsdatascience.com/an-illustrative-introduction-to-dynamic-time-warping-36aa98513b98|Towards Data Science|Gentle walk-through with examples.||
+R|dtw|article|deep|s|Mueen & Keogh – DTW notes|https://www.cs.unm.edu/~mueen/DTW.pdf|Mueen & Keogh|Lecture 03 source; speed-ups and lower bounds.||
+R|dtw|article|deep|v|Keogh – DTW myths|https://www.cs.ucr.edu/~eamonn/DTW_myths.pdf|Eamonn Keogh|Why constrained DTW is usually better; good for "why Sakoe–Chiba" follow-ups.||
+R|dtw|article|start|v|An Introduction to Dynamic Time Warping (Built In)|https://builtin.com/data-science/dynamic-time-warping|Built In|Written intro with Python examples.||
+R|dtw|article|start|v|Dynamic time warping (Wikipedia)|https://en.wikipedia.org/wiki/Dynamic_time_warping|Wikipedia|Definition and variants at a glance.||
+R|dtw|paper|deep|p|The Great Time Series Classification Bake Off|https://arxiv.org/abs/1602.01711|Bagnall et al. 2016|Cited in lecture 03 for "1-NN DTW is hard to beat".||
+T|dtmf|DTMF & data over sound|3|3.7|1|Two-tone keypad signalling, STFT decoding, DP for noise, ggwave.
+R|dtmf|interactive|start|s|DTMF online tone generator|https://onlinetonegenerator.com/dtmf.html|onlinetonegenerator.com|Linked in lecture 03; generate tones and look at them in a spectrogram.||
+R|dtmf|code|core|s|ggwave – data-over-sound library|https://github.com/ggerganov/ggwave|Georgi Gerganov|Source for the multi-frequency FSK / Reed-Solomon slides.||
+R|dtmf|video|core|s|Gibberlink / ggwave demo (lecture 03 video)|https://www.youtube.com/watch?v=9amCv83yn_k|YouTube|Video embedded in the lecture slides.|9amCv83yn_k|
+T|markov|Markov chains & HMMs|4|4.1,4.3,4.5|1|Memoryless states, hidden vs observed, three HMM problems.
+R|markov|video|start|s|Pub-science video on Markov models (lecture 04)|https://www.youtube.com/watch?v=KZeIEiBrT_w|YouTube|Recommended at the end of lecture 04.|KZeIEiBrT_w|
+R|markov|book|core|v|SLP3 Appendix A – Hidden Markov Models|https://web.stanford.edu/~jurafsky/slp3/A.pdf|Jurafsky & Martin|Forward algorithm (A.3) and Viterbi (A.4), same notation as the lecture.||
+R|markov|video|core|v|Hidden Markov Models 11: the Viterbi algorithm (lecture series)|https://www.youtube.com/watch?v=s9dU3sFeE40|YouTube (Prof. Patterson)|Builds up from Markov models.|s9dU3sFeE40|
+R|markov|article|deep|v|Introduction to HMMs (Edinburgh ASR, Peter Bell)|https://www.inf.ed.ac.uk/teaching/courses/asr/2020-21/asr04-hmmgmm.pdf|P. Bell, Univ. of Edinburgh|Slides: HMM topologies, decoding and alignment in an ASR context.||
+T|viterbi|Viterbi algorithm ★|4|4.4|1|Max-product DP with backpointers; worked numeric examples.
+R|viterbi|video|core|v|HMM Viterbi Algorithm Explained (full numerical example)|https://www.youtube.com/watch?v=oDO8bfnuLDM|YouTube|Description: complete numerical example, step by step and exam-oriented.|oDO8bfnuLDM|
+R|viterbi|video|core|v|Viterbi Algorithm – HMM – solved decoding example|https://www.youtube.com/watch?v=xejm-z3sbWA|YouTube|Decoding walkthrough; comments question one backtracking step, so check it against your own table.|xejm-z3sbWA|
+R|viterbi|video|start|v|Hidden Markov Models explained with the Viterbi algorithm|https://www.youtube.com/watch?v=sRAxuyq1buk|YouTube|Conceptual overview.|sRAxuyq1buk|
+R|viterbi|article|start|v|The Viterbi Algorithm Demystified|https://viterbischool.usc.edu/news/2017/03/viterbi-algorithm-demystified/|USC Viterbi School|Intuitive overview.||
+R|viterbi|article|core|v|Viterbi Algorithm lecture (Brown CSCI 1810)|https://cs.brown.edu/courses/csci1810/fall-2023/lectures/Viterbi_Algorithm.pdf|Brown University|Lecture notes with worked example.||
+R|viterbi|article|core|v|Viterbi (Cornell INFO 2950 notes)|https://courses.cit.cornell.edu/info2950_2012sp/vit.pdf|Cornell|Short written walkthrough.||
+R|viterbi|book|deep|v|SLP3 Appendix A.4 – Viterbi|https://web.stanford.edu/~jurafsky/slp3/A.pdf|Jurafsky & Martin|Formal treatment.||
+T|ngram|N-gram LMs, perplexity, smoothing|4|4.2|1|MLE, add-k, interpolation, perplexity, OOV.
+R|ngram|book|core|v|SLP3 Chapter 3 – N-gram Language Models (PDF)|https://web.stanford.edu/~jurafsky/slp3/3.pdf|Jurafsky & Martin|Your lecture is "heavily inspired" by it. The PDF may be an older draft; check the date.||
+R|ngram|video|deep|v|Stanford CS229 – Building LLMs (includes a perplexity segment)|https://www.youtube.com/watch?v=9vM4p9NN0Ts|Stanford|Perplexity chapter starts around the 20-minute mark.|9vM4p9NN0Ts|
+R|ngram|video|start|v|Stanford CS224N lecture playlist|https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4|Stanford|Language models and neural NLP lectures; search the playlist for LM/RNN lectures.||
+T|tfidf|TF-IDF, stemming, NER, classical NLP|5|5.3,5.4,5.5,5.6|2|Bag-of-words, IDF intuition, stem vs lemma, NER.
+R|tfidf|book|core|v|Stanford IR book – Stemming and lemmatization|https://nlp.stanford.edu/IR-book/html/htmledition/stemming-and-lemmatization-1.html|Manning, Raghavan & Schütze|Porter stemmer, "stemming helps recall, hurts precision".||
+R|tfidf|book|core|v|Introduction to Information Retrieval – online edition (TF-IDF chapter)|https://nlp.stanford.edu/IR-book/html/htmledition/irbook.html|Manning, Raghavan & Schütze|Tf-idf weighting is in the scoring chapter.||
+R|tfidf|course|core|v|HF LLM course – Token classification (NER)|https://huggingface.co/learn/llm-course/en/chapter7/2|Hugging Face|Fine-tune BERT for NER on CoNLL-2003; BIO labels explained.||
+R|tfidf|docs|start|v|spaCy 101 – named entities|https://spacy.io/usage/spacy-101|spaCy|Quick CPU-friendly NER demo.||
+T|nn|NN basics, RNN & LSTM|7|7.1,7.2,7.3,7.4,7.5|2|Layers, backprop, sequence patterns, vanishing gradients, gates.
+R|nn|article|start|v|Understanding LSTM Networks|https://colah.github.io/posts/2015-08-Understanding-LSTMs/|Christopher Olah|The classic gate-by-gate explanation, includes GRU.||
+R|nn|article|start|s|The Unreasonable Effectiveness of RNNs|https://karpathy.github.io/2015/05/21/rnn-effectiveness/|Andrej Karpathy|Cited in lecture 07; shows the one-to-many/many-to-one patterns.||
+R|nn|article|start|v|A Visual and Interactive Guide to the Basics of Neural Networks|https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/|Jay Alammar|Interactive intro to layers and weights.||
+R|nn|article|core|s|Sebastian Raschka – deep learning course|https://sebastianraschka.com/blog/2021/dl-course.html|S. Raschka|Lecture 07 source (BPTT slides).||
+R|nn|article|deep|v|Calculus on Computational Graphs: Backpropagation|https://colah.github.io/posts/2015-08-Backprop/|Christopher Olah|Intuitive backprop via the chain rule.||
+T|embed|Embeddings & Word2Vec|8|8.1,8.2,8.3,8.4|1|One-hot vs dense vectors, skip-gram, negative sampling.
+R|embed|video|start|v|Word Embedding and Word2Vec, Clearly Explained!!!|https://www.youtube.com/watch?v=viZrOnJclY0|YouTube (title matches the StatQuest video)|Intuition for embeddings and skip-gram. Check the channel name on the page.|viZrOnJclY0|
+R|embed|article|start|v|The Illustrated Word2vec|https://jalammar.github.io/illustrated-word2vec/|Jay Alammar|Personality-vector analogy, king − man + woman, skip-gram training.||
+R|embed|article|core|v|TensorFlow word2vec tutorial|https://www.tensorflow.org/text/tutorials/word2vec|TensorFlow|Generates skip-grams and negative samples in code.||
+R|embed|article|core|v|Word2Vec – Negative Sampling made easy|https://medium.com/towardsdatascience/word2vec-negative-sampling-made-easy-7a1a647e07a4|Towards Data Science|SGNS explained with code.||
+R|embed|paper|deep|p|Efficient Estimation of Word Representations in Vector Space|https://arxiv.org/abs/1301.3781|Mikolov et al. 2013|Cited in lecture 08.||
+T|attention|Attention & seq2seq|8|8.5|1|Why attention was invented; additive vs dot-product.
+R|attention|article|start|v|Visualizing a Neural Machine Translation Model (seq2seq with attention)|https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/|Jay Alammar|Cited in lecture 08; animations of encoder, decoder and attention.||
+R|attention|video|core|v|3Blue1Brown – Attention in transformers, visually explained|https://www.youtube.com/watch?v=eMlx5fFNoYc|3Blue1Brown|Queries, keys, values, softmax, multi-head; about 26 minutes.|eMlx5fFNoYc|26
+R|attention|paper|deep|p|Neural Machine Translation by Jointly Learning to Align and Translate|https://arxiv.org/abs/1409.0473|Bahdanau, Cho, Bengio 2015|Additive attention, cited in lecture 08.||
+T|transformer|Transformer & scaled dot-product ★|8|8.6,8.7,8.8,8.9,8.10|1|QKV numerics, multi-head, positional encoding, encoder/decoder blocks.
+R|transformer|article|start|v|The Illustrated Transformer|https://jalammar.github.io/illustrated-transformer/|Jay Alammar|Cited in your slides; the standard visual walkthrough of the Vaswani architecture.||
+R|transformer|video|start|v|3Blue1Brown – But what is a GPT? Visual intro to transformers|https://www.youtube.com/watch?v=wjZofJX0v4M|3Blue1Brown|Chapter 5 of the deep-learning series; embeddings and the big picture.|wjZofJX0v4M|
+R|transformer|video|core|v|3Blue1Brown – Attention in transformers, visually explained|https://www.youtube.com/watch?v=eMlx5fFNoYc|3Blue1Brown|Chapter 6. Also available as a written lesson: https://www.3blue1brown.com/lessons/attention|eMlx5fFNoYc|26
+R|transformer|video|core|v|StatQuest – Transformer Neural Networks, ChatGPT's foundation, Clearly Explained|https://www.youtube.com/watch?v=zxQyTK8quyY|StatQuest|Word embedding, positional encoding, self-attention, encoder and decoder, step by step.|zxQyTK8quyY|
+R|transformer|video|deep|v|Andrej Karpathy – Let's build GPT: from scratch, in code, spelled out|https://www.youtube.com/watch?v=kCc8FmEb1nY|Andrej Karpathy|Implements masked self-attention and the Transformer block; about 1h56. Needs basic PyTorch.|kCc8FmEb1nY|116
+R|transformer|paper|deep|p|Attention Is All You Need|https://arxiv.org/abs/1706.03762|Vaswani et al. 2017|The paper you are asked about; read the architecture section and Table 1.||
+T|bert|BERT (encoder-only) ★|9|9.1,9.3,9.5|1|Masked LM, [CLS], fine-tuning.
+R|bert|article|start|v|The Illustrated BERT, ELMo, and co.|https://jalammar.github.io/illustrated-bert/|Jay Alammar|How transfer learning reached NLP; MLM and next-sentence tasks.||
+R|bert|article|core|v|A Visual Guide to Using BERT for the First Time|https://jalammar.github.io/a-visual-guide-to-using-bert-for-the-first-time/|Jay Alammar|Cited in lecture 09; DistilBERT features + logistic regression for sentiment.||
+R|bert|paper|deep|p|BERT: Pre-training of Deep Bidirectional Transformers|https://arxiv.org/abs/1810.04805|Devlin et al. 2018/19|Cited in lecture 09.||
+T|gpt|GPT & decoder-only LLMs ★|9|9.2,9.4,9.5|1|Causal LM, GPT-1→4, hallucination, TruthfulQA.
+R|gpt|article|start|v|The Illustrated GPT-2|https://jalammar.github.io/illustrated-gpt2/|Jay Alammar|Decoder-only blocks and masked self-attention visualised.||
+R|gpt|article|core|v|How GPT3 Works – Visualizations and Animations|https://jalammar.github.io/how-gpt3-works-visualizations-animations/|Jay Alammar|Next-token generation animated.||
+R|gpt|video|start|v|[1hr Talk] Intro to Large Language Models|https://www.youtube.com/watch?v=zjkBMFhNj_g|Andrej Karpathy|Inference, training and fine-tuning into an assistant, then tools, multimodality and security; about 59 min.|zjkBMFhNj_g|59
+R|gpt|paper|deep|s|GPT-4 Technical Report|https://arxiv.org/abs/2303.08774|OpenAI|Cited in lecture 09 for exams, limitations and hallucination.||
+R|gpt|paper|deep|p|TruthfulQA: Measuring How Models Mimic Human Falsehoods|https://arxiv.org/abs/2109.07958|Lin, Hilton, Evans|The "larger models are less truthful" result.||
+T|bpe|Tokenisation: BPE & WordPiece ★|9|9.6|1|Merge rules, byte-level BPE, vocabulary size.
+R|bpe|course|start|v|HF LLM course – Byte-Pair Encoding tokenization|https://huggingface.co/learn/llm-course/en/chapter6/5|Hugging Face|Uses the same toy corpus as your lecture (hug, pug, pun, bun, hugs).||
+R|bpe|video|core|v|Andrej Karpathy – Let's build the GPT Tokenizer|https://www.youtube.com/watch?v=zduSFxRajkE|Andrej Karpathy|Build BPE from scratch and see why tokenisation causes odd LLM behaviour.|zduSFxRajkE|
+R|bpe|code|core|v|minbpe – minimal BPE tokenizer (Karpathy)|https://github.com/karpathy/minbpe|Andrej Karpathy|Short reference implementation, handy for checking your hand merges.||
+R|bpe|course|deep|v|HF LLM course – WordPiece tokenization|https://huggingface.co/learn/llm-course/en/chapter6/6|Hugging Face|WordPiece scores pairs instead of picking the most frequent.||
+T|llama|LLaMA changes: RoPE, GQA, SwiGLU, RMSNorm|9|9.7|1|What LLaMA changed vs the original Transformer.
+R|llama|article|core|v|Rotary Embeddings: A Relative Revolution|https://blog.eleuther.ai/rotary-embeddings/|EleutherAI|RoPE explained and derived.||
+R|llama|paper|core|p|LLaMA: Open and Efficient Foundation Language Models|https://arxiv.org/abs/2302.13971|Touvron et al. 2023|Section 2 lists the architecture changes.||
+R|llama|paper|core|p|Llama 2: Open Foundation and Fine-Tuned Chat Models|https://arxiv.org/abs/2307.09288|Touvron et al. 2023|Required reading per lecture 09.||
+R|llama|paper|deep|p|GQA: Training Generalized Multi-Query Transformer Models|https://arxiv.org/abs/2305.13245|Ainslie et al. 2023|Grouped-query attention.||
+R|llama|paper|deep|p|RoFormer: Enhanced Transformer with Rotary Position Embedding|https://arxiv.org/abs/2104.09864|Su et al.|Original RoPE paper.||
+T|sft|SFT, RLHF & reasoning models|9|9.8|2|From base model to assistant; DeepSeek-R1.
+R|sft|article|start|v|Illustrating Reinforcement Learning from Human Feedback (RLHF)|https://huggingface.co/blog/rlhf|Hugging Face (Lambert et al.)|Three steps: pretrain, reward model, RL fine-tuning.||
+R|sft|article|core|v|Understanding Reasoning LLMs|https://magazine.sebastianraschka.com/p/understanding-reasoning-llms|Sebastian Raschka|Four ways to build reasoning models; same framing as your lecture slides.||
+R|sft|article|core|v|Why We Think|https://lilianweng.github.io/posts/2025-05-01-thinking/|Lilian Weng|Chain-of-thought and test-time compute.||
+R|sft|paper|deep|s|DeepSeek-R1: Incentivizing Reasoning Capability via Reinforcement Learning|https://arxiv.org/abs/2501.12948|DeepSeek-AI 2025|Cited in lecture 09.||
+R|sft|paper|deep|p|Deep reinforcement learning from human preferences|https://arxiv.org/abs/1706.03741|Christiano et al. 2017|Original RLHF paper cited in lecture 09.||
+T|lora|LoRA & parameter-efficient fine-tuning ★|9|9.9|1|Low-rank updates, placement, QLoRA.
+R|lora|paper|core|v|LoRA: Low-Rank Adaptation of Large Language Models|https://arxiv.org/abs/2106.09685|Hu et al. 2021|Read the method section; W0 frozen, only A and B trained.||
+R|lora|video|start|v|LoRA (Low Rank Adaptation) Explained With Code & Analogy|https://www.youtube.com/watch?v=IndUu-lkJFU|YouTube|Analogy plus example code.|IndUu-lkJFU|
+R|lora|video|core|v|LoRA: Low-Rank Adaptation of Large Language Models (paper walkthrough)|https://www.youtube.com/watch?v=Zw8QrDxmIE8|YouTube|Walkthrough of the paper; uploader not confirmed by the search.|Zw8QrDxmIE8|
+R|lora|video|core|s|Edward Hu on LoRA (video linked in lecture 09)|https://www.youtube.com/watch?v=DhRoTONcyZE|Edward Hu|Linked in your slides.|DhRoTONcyZE|
+R|lora|article|deep|v|Practical Tips for Finetuning LLMs Using LoRA|https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms|Sebastian Raschka|Rank, alpha, which layers; QLoRA saves memory at the cost of training time.||
+R|lora|paper|deep|p|QLoRA: Efficient Finetuning of Quantized LLMs|https://arxiv.org/abs/2305.14314|Dettmers et al. 2023|4-bit base plus LoRA.||
+T|moe|Mixture of Experts & scaling laws|9|9.10|2|Router, load balancing, active vs total parameters.
+R|moe|article|start|v|Mixture of Experts Explained|https://huggingface.co/blog/moe|Hugging Face|Cited in lecture 09; building blocks, training and inference trade-offs.||
+R|moe|article|core|v|Welcome Mixtral – a SOTA Mixture of Experts|https://huggingface.co/blog/mixtral|Hugging Face|The Mixtral 8x7B example from the lecture.||
+R|moe|paper|deep|p|Switch Transformers|https://arxiv.org/abs/2101.03961|Fedus, Zoph, Shazeer|Cited in lecture 09.||
+R|moe|paper|deep|v|Scaling Laws for Neural Language Models|https://arxiv.org/abs/2001.08361|Kaplan et al. 2020|Power laws in size, data and compute.||
+R|moe|paper|deep|v|Training Compute-Optimal Large Language Models (Chinchilla)|https://arxiv.org/abs/2203.15556|Hoffmann et al. 2022|Scale model and data together.||
+T|quant|Quantization|9|9.11|1|Absmax/zero-point, PTQ vs QAT, accuracy trade-off.
+R|quant|article|start|v|A Visual Guide to Quantization|https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization|Maarten Grootendorst|Over 50 visuals: absmax, zero-point, PTQ, QAT.||
+R|quant|article|core|v|A Visual Guide to Quantization (blog edition)|https://maartengrootendorst.com/blog/quantization/|Maarten Grootendorst|Same guide on the author's site.||
+T|memory|GPU memory, KV cache, hardware estimates ★|9|9.12|1|Bytes per parameter, KV-cache formula, training memory.
+R|memory|article|start|v|How AI inference works, clearly explained (KV cache)|https://www.redhat.com/en/blog/how-ai-inference-works-clearly-explained|Red Hat|KV-cache formula 2 × layers × KV heads × head dim × bytes.||
+R|memory|article|core|v|KV Cache explained like you're an LLM engineer|https://dev.to/murali8k/kv-cache-explained-like-youre-an-llm-engineer-gbm|DEV Community|Prefill vs decode and a memory example.||
+R|memory|article|core|s|Understanding and estimating GPU memory demands for training LLMs|https://medium.com/@maxshapp/understanding-and-estimating-gpu-memory-demands-for-training-llms-in-practise-c5ef20a4baff|M. Shapp|Source of the 16–20 bytes/parameter training rule in lecture 09.||
+T|prompt|Prompting & in-context learning|9|9.13|2|Zero-shot, few-shot, chain-of-thought.
+R|prompt|code|start|v|Prompt Engineering Guide (DAIR.AI)|https://github.com/dair-ai/Prompt-Engineering-Guide|DAIR.AI|Zero-shot, few-shot, CoT, self-consistency; the live site is promptingguide.ai.||
+T|rag|RAG & knowledge cut-off ★|9|9.14|1|Chunking, embeddings, vector DB, retrieval, grounding.
+R|rag|video|start|v|Retrieval-Augmented Generation (RAG) Explained|https://m.youtube.com/watch?v=Nim-l5uxOd4|YouTube|Conceptual overview of LLMs with vector stores.|Nim-l5uxOd4|
+R|rag|video|core|v|Learn RAG From Scratch (LangChain, Lance Martin)|https://www.youtube.com/watch?v=sVcwVQRHIc8|LangChain|Indexing, retrieval, generation, then query translation and routing; about 2h12.|sVcwVQRHIc8|132
+R|rag|code|core|v|rag-from-scratch (course code)|https://github.com/langchain-ai/rag-from-scratch|LangChain|Notebooks for the video above.||
+R|rag|article|deep|v|The Illustrated Retrieval Transformer|https://jalammar.github.io/illustrated-retrieval-transformer/|Jay Alammar|Retrieval built into the model.||
+R|rag|paper|deep|s|Retrieval-Augmented Generation for LLMs: A Survey|https://arxiv.org/abs/2312.10997|Gao et al. 2024|Naive / advanced / modular RAG figures in lecture 09 come from this.||
+T|vlm|Vision-language models|9|9.15,9.16|3|CLIP-style contrastive training, projectors, Qwen2.5-VL.
+R|vlm|paper|deep|s|Qwen2.5-VL Technical Report|https://arxiv.org/abs/2502.13923|Bai et al. 2025|The VLM example in lecture 09.||
+T|agents|Agents, ReAct, chat templates|10|10.1,10.2,10.3|2|Thought-action-observation loop, stop-and-parse, templates.
+R|agents|course|start|v|HF Agents Course – Thought, Action, Observation cycle|https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure|Hugging Face|Lecture 10 is based on this course (see its dataset link on the last slide).||
+R|agents|course|core|v|HF Agents Course – Thought: internal reasoning and ReAct|https://huggingface.co/learn/agents-course/unit1/thoughts|Hugging Face|ReAct explained.||
+R|agents|docs|core|v|Chat templates (Transformers docs)|https://huggingface.co/docs/transformers/chat_templating|Hugging Face|apply_chat_template, roles, add_generation_prompt.||
+R|agents|article|deep|v|LLM Powered Autonomous Agents|https://lilianweng.github.io/posts/2023-06-23-agent/|Lilian Weng|Planning, memory and tool use.||
+T|mcp|Model Context Protocol (MCP)|10|10.4|2|Host, client, server; tools, resources, prompts.
+R|mcp|docs|core|v|MCP architecture overview|https://modelcontextprotocol.io/docs/learn/architecture|modelcontextprotocol.io|Participants and the JSON-RPC data layer. Details vary by protocol version.||
+R|mcp|article|start|s|Introducing the Model Context Protocol|https://www.anthropic.com/news/model-context-protocol|Anthropic|Linked in lecture 10.||
+T|sound|Sound, sampling, source-filter, ear|11|11.2,11.3,11.4,11.5,11.6,11.7,11.8|1|Waveforms, Nyquist, formants, phonetics, prosody.
+R|sound|interactive|start|s|Pink Trombone – interactive vocal tract|https://dood.al/pinktrombone/|Neil Thapen|Linked in lecture 11; drag tongue and lips and hear vowels change. I did not check that the page is live.||
+R|sound|article|core|v|Basic Acoustics and Acoustic Filters (UCL phonetics)|https://www.phon.ucl.ac.uk/courses/spsci/acoustics/week1-10.pdf|UCL|Source/filter, resonance and formants.||
+R|sound|article|core|v|Indiana Univ. – speech acoustics|https://legacy.cs.indiana.edu/~port/teach/306/speech.acoustics.html|R. Port|Spectrograms and acoustic phonetics.||
+R|sound|video|core|v|3Blue1Brown – But what is the Fourier Transform?|https://www.youtube.com/watch?v=spUNpyF58BY|3Blue1Brown|Intuition for the transform behind the spectrogram.|spUNpyF58BY|
+T|spec|Spectrograms & short-time analysis ★|11|11.9,11.10|1|STFT, wideband vs narrowband, reading a spectrogram.
+R|spec|book|start|v|Speech Processing Book (Aalto) – Spectrogram and the STFT|https://speechprocessingbook.aalto.fi/Representations/Spectrogram_and_the_STFT.html|Aalto University|Clear STFT explanation with plots.||
+R|spec|article|start|v|The Spectrograph and Spectral Analysis (NCVS)|https://ncvs.org/tutorials/the-spectrograph-and-spectral-analysis/|National Center for Voice and Speech|Wideband vs narrowband with voice examples.||
+R|spec|article|core|v|JOS – Spectrograms of speech|https://ccrma.stanford.edu/~jos/sasp/Spectrogram_Speech.html|Julius O. Smith, CCRMA|Typical 20 ms Hamming window for speech.||
+R|spec|article|core|v|UCL Phonetics – acoustics lecture notes|https://www.phon.ucl.ac.uk/courses/spsci/acoustics/lect1-10.pdf|UCL|Wide/narrow band, harmonics, formants.||
+T|mfcc|Mel scale, MFCC, features|11|11.11|2|Mel filterbank, log, DCT, deltas.
+R|mfcc|tool|core|v|SpeechBrain tutorial – speech features|https://speechbrain.readthedocs.io/en/latest/tutorials/preprocessing/speech-features.html|SpeechBrain|Runnable notebook: spectrogram, filterbanks, MFCC.||
+R|mfcc|article|start|v|Mel-frequency cepstrum (Wikipedia)|https://en.wikipedia.org/wiki/Mel-frequency_cepstrum|Wikipedia|Overview and the MFCC pipeline.||
+T|asr|ASR basics: fundamental equation, HMM-GMM, WFST|12|12.1,12.2,12.3,12.4,12.5,12.6|1|P(W given X) ∝ P(X given W)·P(W); classical pipeline.
+R|asr|article|core|v|Edinburgh ASR – Introduction (Peter Bell)|https://www.inf.ed.ac.uk/teaching/courses/asr/2023-24/asr01-intro.pdf|P. Bell, Univ. of Edinburgh|Full ASR course; lecture 1 sets up the equation.||
+R|asr|article|core|v|Edinburgh ASR – Large vocabulary ASR|https://www.inf.ed.ac.uk/teaching/courses/asr/2023-24/asr08-lvcsr.pdf|P. Bell, Univ. of Edinburgh|Viterbi for connected words, LMs, pruning, tree lexicon.||
+R|asr|article|deep|v|Edinburgh ASR – WFSTs for ASR|https://www.inf.ed.ac.uk/teaching/courses/asr/2023-24/asr09-wfst.pdf|P. Bell, Univ. of Edinburgh|Composing H, C, L, G transducers.||
+T|align|Beam search & forced alignment|12|12.7,12.8|1|Greedy vs beam; Viterbi alignment of known transcripts.
+R|align|article|start|s|How does forced alignment work? (NVIDIA)|https://research.nvidia.com/labs/conv-ai/blogs/2023/2023-08-forced-alignment/|Elena Rastorgueva, NVIDIA|Source of the "CAT" example in lecture 12.||
+R|align|docs|core|v|PyTorch tutorial – Forced Alignment with Wav2Vec2|https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html|PyTorch|Builds a trellis and backtracks. Some APIs were deprecated, so check your version.||
+R|align|article|core|v|Dive into Deep Learning – Beam Search|https://classic.d2l.ai/chapter_recurrent-modern/beam-search.html|d2l.ai|Greedy vs beam search; cost grows with beam width k, vocabulary size and length.||
+T|ctc|CTC loss ★|12|12.9|1|Blank, collapse, forward algorithm.
+R|ctc|article|start|v|Sequence Modeling With CTC|https://distill.pub/2017/ctc|Awni Hannun|Cited in lecture 12; the visual guide to the algorithm.||
+R|ctc|video|core|v|Connectionist Temporal Classification (CTC) Explained|https://www.youtube.com/watch?v=jDPl1QJGLpE|YouTube|Problem setup, DP loss computation, conditional independence.|jDPl1QJGLpE|
+R|ctc|video|core|v|CTC Loss Explained for ASR|https://www.youtube.com/watch?v=ixpzntc3bQc|YouTube|ASR-focused view.|ixpzntc3bQc|
+R|ctc|article|deep|v|Edinburgh ASR – CTC lecture|https://www.inf.ed.ac.uk/teaching/courses/asr/2024-25/asr13-ctc.pdf|P. Bell, Univ. of Edinburgh|Slides that call the Distill article a good overview.||
+T|aug|Data augmentation & SpecAugment ★|12|12.11|1|Noise, reverb, speed, time/frequency masking.
+R|aug|article|start|v|SpecAugment: A New Data Augmentation Method for ASR|https://research.google/blog/specaugment-a-new-data-augmentation-method-for-automatic-speech-recognition/|Google Research (Park & Chan)|Pictures of time warping, frequency and time masks.||
+R|aug|paper|core|v|SpecAugment: A Simple Data Augmentation Method for ASR|https://arxiv.org/abs/1904.08779|Park et al. 2019|The paper cited in lecture 12.||
+T|e2e|LAS, RNN-T, Conformer, streaming|12|12.10,12.13,12.14|2|Three end-to-end paradigms and the encoder choice.
+R|e2e|paper|core|v|Sequence Transduction with Recurrent Neural Networks (RNN-T)|https://arxiv.org/abs/1211.3711|Graves 2012|Original transducer paper.||
+R|e2e|paper|core|v|Streaming End-to-End Speech Recognition with RNN-Transducer (Google)|https://arxiv.org/abs/1801.00841|He et al. 2018|Encoder, prediction and joint networks; word-pieces.||
+R|e2e|paper|deep|v|Transformer Transducer|https://arxiv.org/abs/2002.02562|Zhang et al. 2020|Streaming with Transformer encoders.||
+R|e2e|paper|deep|p|Conformer: Convolution-augmented Transformer for Speech Recognition|https://arxiv.org/abs/2005.08100|Gulati et al. 2020|Cited in lecture 12.||
+R|e2e|paper|deep|p|Listen, Attend and Spell|https://arxiv.org/abs/1508.01211|Chan et al. 2016|Cited in lecture 12.||
+R|e2e|paper|deep|p|Deep Speech: Scaling up end-to-end speech recognition|https://arxiv.org/abs/1412.5567|Hannun et al. 2014|Cited in lecture 12.||
+T|w2v|wav2vec 2.0, HuBERT, WavLM ★|12|12.15,12.16|1|Self-supervised speech: masking, contrastive loss, CTC fine-tuning.
+R|w2v|article|start|v|Wav2Vec 2.0 explained (Towards Data Science)|https://towardsdatascience.com/wav2vec-2-0-a-framework-for-self-supervised-learning-of-speech-representations-7d3728688cae|Towards Data Science|Compares learned representations to word embeddings.||
+R|w2v|paper|core|v|wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations|https://arxiv.org/abs/2006.11477|Baevski et al. 2020|Headline numbers differ between arXiv versions (v1 reports 5.2/8.6 WER with 10 minutes of labels, the final version 4.8/8.2); cite the version you read.||
+R|w2v|paper|deep|p|HuBERT|https://arxiv.org/abs/2106.07447|Hsu et al. 2021|Masked prediction of cluster IDs.||
+R|w2v|paper|deep|p|WavLM|https://arxiv.org/abs/2110.13900|Chen et al. 2022|Adds denoising and speaker-aware objectives.||
+T|whisper|Whisper & speech-LLMs ★|12|12.17,12.18,12.19|1|Weak supervision at scale, multitask tokens, audio + LLM.
+R|whisper|article|start|v|Introducing Whisper (OpenAI)|https://openai.com/index/whisper/|OpenAI|Official overview.||
+R|whisper|paper|core|v|Robust Speech Recognition via Large-Scale Weak Supervision|https://arxiv.org/abs/2212.04356|Radford et al. 2022|Architecture, 680k hours, multitask format.||
+R|whisper|code|core|v|openai/whisper (GitHub)|https://github.com/openai/whisper|OpenAI|Run it yourself.||
+R|whisper|paper|deep|p|Qwen-Audio|https://arxiv.org/abs/2311.07919|Chu et al. 2023|Speech-LLM example from lecture 12.||
+R|whisper|paper|deep|p|SALMONN: Towards Generic Hearing Abilities for LLMs|https://arxiv.org/abs/2310.13289|Tang et al. 2024|Speech-LLM example from lecture 12.||
+T|course|Whole-course books & courses|0|0.1,0.2,0.3|1|Use these for the big picture and as a safety net.
+R|course|book|start|v|Speech and Language Processing (3rd ed. draft)|https://web.stanford.edu/~jurafsky/slp3/|Jurafsky & Martin|The textbook your lectures are modelled on.||
+R|course|book|core|v|Speech Processing Book (Aalto)|https://speechprocessingbook.aalto.fi/|Aalto University|Free online speech-processing text.||
+R|course|course|core|v|Hugging Face LLM Course|https://huggingface.co/learn/llm-course/en/chapter6/5|Hugging Face|Tokenisation, transformers and fine-tuning chapters.||
+R|course|course|core|v|Hugging Face Agents Course|https://huggingface.co/learn/agents-course/unit1/introduction.md|Hugging Face|Source for lecture 10.||
+R|course|course|deep|v|Edinburgh Automatic Speech Recognition course|https://www.inf.ed.ac.uk/teaching/courses/asr/2023-24/asr01-intro.pdf|P. Bell, Univ. of Edinburgh|Start with lecture 1; lectures are linked by year on the course page.||
+R|course|video|core|v|Stanford CS224N: NLP with Deep Learning (playlist)|https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4|Stanford|Full lecture series.||

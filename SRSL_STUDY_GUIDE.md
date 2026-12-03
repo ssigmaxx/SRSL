@@ -1218,7 +1218,7 @@ Offline = after the full utterance (max context/accuracy); **streaming = emit in
   * **L = L_contrastive + α·L_diversity.** Masked prediction ≈ BERT for audio.
 * **Fine-tuning for ASR:** add a **single linear projection** onto the character/vocab and train with **CTC** at a **low learning rate**, **freeze the CNN encoder**, use a latent-space SpecAugment; decode with a wav2letter beam-search decoder + 4-gram/Transformer LM (any decoder can be plugged in).
 * **Data:** unlabeled **LibriSpeech 960 h (LS-960)** or **LibriVox (LV-60k, 53.2 k h)**; labelled subsets (10 min, 1 h, 10 h, 100 h, 960 h); **TIMIT** for phone recognition; **English** models; **cross-lingual XLSR/XLS-R** (53+ languages) as multilingual versions; Base vs Large. *(Your note: "what was it trained on? mostly English".)*
-* **Results (abstract):** with **only 10 minutes of labelled data** + 53 k h unlabelled → **4.8/8.2 WER** (test-clean/other); with all 960 h labelled → **1.8/3.3** (SOTA at the time) — i.e. **a fraction of the labelled data** needed.
+* **Results (abstract):** with **only 10 minutes of labelled data** + 53 k h unlabelled → **4.8/8.2 WER** (test-clean/other; the arXiv v1 abstract reported 5.2/8.6 — numbers differ by paper version); with all 960 h labelled → **1.8/3.3** (SOTA at the time) — i.e. **a fraction of the labelled data** needed.
 * **Beyond ASR:** speaker recognition/verification, language ID, **emotion recognition**, **stuttering/dysfluency detection**, **Alzheimer's/cognitive impairment** detection (the prof's own research).
 * **Predecessors:** wav2vec (CNN, contrastive future prediction), vq-wav2vec (discretise → BERT on tokens).
 
