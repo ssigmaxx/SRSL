@@ -83,7 +83,7 @@ function scRender(){const items=SC.filter(s=>(!SF.k||s[0]===SF.k)&&(!SF.q||(s[1]
  $$('#sclist [data-sc]').forEach(b=>b.onclick=()=>{const s=SC[+b.dataset.sc];let n=0;s[6].forEach(([k])=>{const r=byUrl[U[k]];if(r&&!queue.includes(r.id)){queue.push(r.id);n++}});save();render();b.textContent='✓ added '+n;setTimeout(()=>b.textContent='+ add all to my plan',1500)})}
 $('#scq').oninput=e=>{SF.q=e.target.value.toLowerCase();scRender()};
 $$('#sck .chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;SF.k=SF.k===k?'':k;$$('#sck .chip').forEach(x=>x.classList.toggle('on',x.dataset.k===SF.k));scRender()});
-function view(v){['#filters','#fq','#shown'].forEach(s=>{.style.display=v==='res'?'':'none'});$('#resview').hidden=v!=='res';$('#shortview').hidden=v!=='short';$$('.vt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('view',v);scrollTo(0,0)}
+function view(v){['#filters','#fq','#shown'].forEach(s=>{document.querySelector(s).style.display=v==='res'?'':'none'});$('#resview').hidden=v!=='res';$('#shortview').hidden=v!=='short';$$('.vt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('view',v);scrollTo(0,0)}
 $$('.vt').forEach(b=>b.onclick=()=>view(b.dataset.v));
 scRender();view(store.get('view','res'));
 window.__scMissing=SC.flatMap(s=>s[6].filter(([k])=>!byUrl[U[k]]).map(([k])=>k));
