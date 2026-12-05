@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Slide 02 page by page</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 18px;line-height:1.5;color:#1b1f23;font-size:15px}
+h1{border-bottom:3px solid #0b57d0;padding-bottom:6px;margin-top:2.2em;font-size:1.7em}
+h2{border-bottom:1px solid #d0d7de;padding-bottom:4px;margin-top:1.8em;font-size:1.3em}
+h3{margin-top:1.4em;font-size:1.1em}
+table{border-collapse:collapse;margin:12px 0;font-size:13.5px;width:100%}
+th,td{border:1px solid #d0d7de;padding:5px 8px;vertical-align:top}
+th{background:#f0f4fa}
+code{background:#f3f4f6;padding:1px 4px;border-radius:3px;font-size:90%}
+pre{background:#f6f8fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:12.5px;line-height:1.35}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #0b57d0;margin:10px 0;padding:4px 12px;background:#f5f8ff;color:#333}
+@media print{body{max-width:none;font-size:11.5px}pre{white-space:pre-wrap}tr,pre{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#slide-deck-02--page-by-page-in-detail" id="toc-slide-deck-02--page-by-page-in-detail">Slide deck 02 — page by
+page, in detail</a></li>
+<li><a href="#part-a--dynamic-programming-pages-113" id="toc-part-a--dynamic-programming-pages-113">PART A — Dynamic
+programming (pages 1–13)</a>
+<ul>
+<li><a href="#page-1--title" id="toc-page-1--title">Page 1 —
+Title</a></li>
+<li><a href="#page-2--section-header-dynamic-programming--edit-distance" id="toc-page-2--section-header-dynamic-programming--edit-distance">Page
+2 — Section header: <em>Dynamic Programming / Edit
+Distance</em></a></li>
+<li><a href="#page-3--what-dp-is-three-bullets" id="toc-page-3--what-dp-is-three-bullets">Page 3 — What DP is (three
+bullets)</a></li>
+<li><a href="#page-4--richard-bellman-quote" id="toc-page-4--richard-bellman-quote">Page 4 — Richard Bellman
+quote</a></li>
+<li><a href="#page-5--the-general-principle-principle-of-optimality" id="toc-page-5--the-general-principle-principle-of-optimality">Page 5 —
+The general principle (principle of optimality)</a></li>
+<li><a href="#page-6--the-general-approach-recipe" id="toc-page-6--the-general-approach-recipe">Page 6 — The general
+approach (recipe)</a></li>
+<li><a href="#page-7--section-divider-dynamic-programming-example-the-fibonacci-call-tree" id="toc-page-7--section-divider-dynamic-programming-example-the-fibonacci-call-tree">Page
+7 — Section divider: <em>Dynamic Programming Example</em> (the Fibonacci
+call tree)</a></li>
+<li><a href="#page-8--fibonacci-and-the-naive-code" id="toc-page-8--fibonacci-and-the-naive-code">Page 8 — Fibonacci and the
+naive code</a></li>
+<li><a href="#pages-9-10-11--the-animation-marking-the-repeated-work" id="toc-pages-9-10-11--the-animation-marking-the-repeated-work">Pages 9,
+10, 11 — The animation: marking the repeated work</a></li>
+<li><a href="#page-12--the-recipe-for-dp-and-the-fix-memoization" id="toc-page-12--the-recipe-for-dp-and-the-fix-memoization">Page 12 —
+The recipe for DP and the fix (memoization)</a></li>
+<li><a href="#page-13--the-memoized-code-and-its-complexity" id="toc-page-13--the-memoized-code-and-its-complexity">Page 13 — The
+memoized code and its complexity</a></li>
+</ul></li>
+<li><a href="#part-b--hamming-vs-edit-distance-pages-1420" id="toc-part-b--hamming-vs-edit-distance-pages-1420">PART B — Hamming
+vs. edit distance (pages 14–20)</a>
+<ul>
+<li><a href="#page-14--approximate-matching-for-biosequences" id="toc-page-14--approximate-matching-for-biosequences">Page 14 —
+Approximate matching for biosequences</a></li>
+<li><a href="#page-15--hamming-distance" id="toc-page-15--hamming-distance">Page 15 — Hamming distance</a></li>
+<li><a href="#page-16--hamming-in-code" id="toc-page-16--hamming-in-code">Page 16 — Hamming in code</a></li>
+<li><a href="#page-17--edit-levenshtein-distance" id="toc-page-17--edit-levenshtein-distance">Page 17 — Edit (Levenshtein)
+distance</a></li>
+<li><a href="#page-18--quiz-edit-vs-hamming" id="toc-page-18--quiz-edit-vs-hamming">Page 18 — Quiz: edit vs.
+Hamming</a></li>
+<li><a href="#page-19--the-dna-example-hamming-10-vs-edit-2" id="toc-page-19--the-dna-example-hamming-10-vs-edit-2">Page 19 — The DNA
+example: Hamming 10 vs edit 2</a></li>
+<li><a href="#page-20--how-to-get-from-x-to-y-hamming-is-an-upper-bound" id="toc-page-20--how-to-get-from-x-to-y-hamming-is-an-upper-bound">Page
+20 — How to get from X to Y; Hamming is an upper bound</a></li>
+</ul></li>
+<li><a href="#part-c--the-levenshtein-algorithm-pages-2126" id="toc-part-c--the-levenshtein-algorithm-pages-2126">PART C — The
+Levenshtein algorithm (pages 21–26)</a>
+<ul>
+<li><a href="#page-21--from-a-trivial-example-to-an-algorithm" id="toc-page-21--from-a-trivial-example-to-an-algorithm">Page 21 — From
+a trivial example to an algorithm</a></li>
+<li><a href="#page-22--the-recurrence-the-core-formula" id="toc-page-22--the-recurrence-the-core-formula">Page 22 — The
+recurrence (the core formula)</a></li>
+<li><a href="#page-23--the-initialised-table-saturday--sunday" id="toc-page-23--the-initialised-table-saturday--sunday">Page 23 — The
+initialised table (Saturday → Sunday)</a></li>
+<li><a href="#page-24--filling-the-table-step-by-step-the-finished-table" id="toc-page-24--filling-the-table-step-by-step-the-finished-table">Page
+24 — Filling the table step by step (the finished table)</a></li>
+<li><a href="#pages-2526--backtrace-recovering-the-edits" id="toc-pages-2526--backtrace-recovering-the-edits">Pages 25–26 —
+Backtrace (recovering the edits)</a></li>
+</ul></li>
+<li><a href="#part-d--needlemanwunsch-alignment-pages-2733" id="toc-part-d--needlemanwunsch-alignment-pages-2733">PART D —
+Needleman–Wunsch alignment (pages 27–33)</a>
+<ul>
+<li><a href="#page-27--section-header-needlemanwunsch-algorithm" id="toc-page-27--section-header-needlemanwunsch-algorithm">Page 27 —
+Section header: Needleman–Wunsch Algorithm</a></li>
+<li><a href="#page-28--what-it-is" id="toc-page-28--what-it-is">Page 28
+— What it is</a></li>
+<li><a href="#page-29--why-not-just-edit-distance-similarity-gaps" id="toc-page-29--why-not-just-edit-distance-similarity-gaps">Page 29 —
+Why not just edit distance? Similarity, gaps</a></li>
+<li><a href="#page-30--the-formal-definition" id="toc-page-30--the-formal-definition">Page 30 — The formal
+definition</a></li>
+<li><a href="#page-31--example-set-up-aatgc-vs-atgc" id="toc-page-31--example-set-up-aatgc-vs-atgc">Page 31 — Example set-up:
+AATGC vs ATGC</a></li>
+<li><a href="#page-32--the-first-cell" id="toc-page-32--the-first-cell">Page 32 — The first cell</a></li>
+<li><a href="#page-33--the-completed-matrix-and-traceback" id="toc-page-33--the-completed-matrix-and-traceback">Page 33 — The
+completed matrix and traceback</a></li>
+</ul></li>
+<li><a href="#part-e--exercise-and-sources-pages-3435" id="toc-part-e--exercise-and-sources-pages-3435">PART E — Exercise and
+sources (pages 34–35)</a>
+<ul>
+<li><a href="#page-34--exercise" id="toc-page-34--exercise">Page 34 —
+Exercise</a></li>
+<li><a href="#page-35--sources" id="toc-page-35--sources">Page 35 —
+Sources</a></li>
+</ul></li>
+<li><a href="#quick-revision-sheet-for-deck-02" id="toc-quick-revision-sheet-for-deck-02">Quick revision sheet for deck
+02</a>
+<ul>
+<li><a href="#self-test-answers-below" id="toc-self-test-answers-below">Self-test (answers below)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="slide-deck-02--page-by-page-in-detail">Slide deck 02 — page by
+page, in detail</h1>
+<p><strong>File:</strong>
+<code>srsl26-main/slides/SRSL_02_edit_distance.pdf</code> · <em>Sequence
+Processing Basics 2: Dynamic Programming &amp; Edit Distance</em> · 35
+PDF pages. Page numbers below are <strong>PDF page numbers</strong>. The
+number printed in the slide corner is lower (it skips the animation
+builds), so don&#39;t be confused if the corner says 20 on PDF page 22.</p>
+<p>How each page is explained:</p>
+<ul>
+<li><strong>On the page</strong> = what the slide literally shows.</li>
+<li><strong>Explained</strong> = what it means, step by step, in plain
+language.</li>
+<li><strong>Example</strong> = a small concrete case you can redo on
+paper.</li>
+<li><strong>Exam angle</strong> = how the prof could ask about it.</li>
+</ul>
+<p>All numbers in the examples were computed with a program and
+checked.</p>
+<hr />
+<h1 id="part-a--dynamic-programming-pages-113">PART A — Dynamic
+programming (pages 1–13)</h1>
+<h2 id="page-1--title">Page 1 — Title</h2>
+<p><strong>On the page:</strong> &quot;Speech Recognition and Sequence
+Learning — Sequence Processing Basics 2&quot;. <strong>Explained:</strong>
+This is the second deck about <em>sequences</em>. Deck 1 was regex
+(matching text patterns). Deck 2 introduces a method (dynamic
+programming) and uses it to compare strings. Deck 3 reuses the same
+method to compare signals (DTW), and later decks reuse it for Viterbi
+and CTC. So this deck is the foundation for almost everything
+algorithmic in the course. <strong>Exam angle:</strong> &quot;How are edit
+distance, DTW and Viterbi related?&quot; Answer: all are dynamic programming
+tables over sequences.</p>
+<h2 id="page-2--section-header-dynamic-programming--edit-distance">Page
+2 — Section header: <em>Dynamic Programming / Edit Distance</em></h2>
+<p><strong>On the page:</strong> just the two topic names.
+<strong>Explained:</strong> The deck has two halves: (1) the general
+idea of DP (pages 3–13), (2) edit distance and alignment as the main
+application (pages 14–33).</p>
+<h2 id="page-3--what-dp-is-three-bullets">Page 3 — What DP is (three
+bullets)</h2>
+<p><strong>On the page:</strong> &quot;Algorithmically solving an
+optimization problem · Divide a problem into smaller subproblems ·
+Systematically save intermediate solutions&quot; (decorative image).
+<strong>Explained:</strong></p>
+<ol type="1">
+<li><em>Optimisation problem</em>: we want the best answer (shortest
+path, cheapest edit, most probable sequence), not just any answer.</li>
+<li><em>Divide into smaller sub-problems</em>: the big problem is built
+from the same problem on smaller inputs.</li>
+<li><em>Save intermediate solutions</em>: write each sub-answer down
+once so you never recompute it.</li>
+</ol>
+<p><strong>Example (everyday):</strong> you want the cheapest way to
+travel A→D. If you already know the cheapest A→B and A→C, then the
+cheapest A→D is just &quot;min over the last hop&quot;. You never re-derive A→B.
+DP is organised laziness: compute every small answer once, in a good
+order, and reuse it. <strong>Exam angle:</strong> &quot;Define dynamic
+programming in two sentences.&quot; Say: <em>a method that solves an
+optimisation problem by splitting it into overlapping sub-problems,
+storing their solutions in a table, and combining them.</em></p>
+<h2 id="page-4--richard-bellman-quote">Page 4 — Richard Bellman
+quote</h2>
+<p><strong>On the page:</strong> a photo of Richard Bellman and his
+quote from the autobiography <em>Eye of the Hurricane</em> (1984). He
+says the 1950s were not good years for mathematical research, the
+Secretary of Defense had a &quot;pathological fear and hatred of the word
+research&quot;, so he picked &quot;programming&quot; (&quot;multistage, dynamic&quot;) because
+&quot;dynamic&quot; has a precise meaning and can&#39;t be used in a pejorative sense.
+&quot;Something not even a Congressman could object to.&quot;
+<strong>Explained:</strong> It&#39;s a story about the <em>name</em>.
+&quot;Programming&quot; here does <strong>not</strong> mean writing code; it means
+<em>planning in stages</em> (like &quot;linear programming&quot;). &quot;Dynamic&quot; means
+multi-stage. So the name was partly political camouflage.
+<strong>Example:</strong> &quot;Linear programming&quot; is also not about code —
+it&#39;s an optimisation problem with linear constraints. <strong>Exam
+angle:</strong> probably only as a fun fact (&quot;who named it, and does
+&#39;programming&#39; mean coding?&quot;).</p>
+<h2 id="page-5--the-general-principle-principle-of-optimality">Page 5 —
+The general principle (principle of optimality)</h2>
+<p><strong>On the page:</strong> &quot;Optimization problem that consists of
+many similar subproblems. <strong>General principle:</strong> The
+optimal overall solution is made up of the sum of optimal partial
+solutions.&quot; <strong>Explained:</strong> This is <strong>Bellman&#39;s
+principle of optimality / optimal substructure</strong>. If the best
+solution to the whole problem passes through some intermediate state,
+then the part leading up to that state must itself be the best way to
+reach it. If that weren&#39;t so, you could swap in a better partial
+solution and improve the whole — a contradiction.
+<strong>Example:</strong> best road trip Rosenheim → Hamburg passes
+through Nuremberg. Then the Rosenheim→Nuremberg part must be the fastest
+Rosenheim→Nuremberg route; otherwise replacing it with a faster one
+would make the whole trip faster. <strong>Where it matters
+later:</strong> it is exactly why edit distance, DTW and Viterbi can
+throw away all but the best path into each cell. <strong>Counter-example
+(when it fails):</strong> the <em>longest simple path</em> in a graph
+does not have optimal substructure, so DP doesn&#39;t apply.</p>
+<h2 id="page-6--the-general-approach-recipe">Page 6 — The general
+approach (recipe)</h2>
+<p><strong>On the page:</strong> three steps: (1) find the optimal
+solution for the smallest sub-problem — computed directly; (2) store the
+solutions of sub-problems in a table; (3) combine solutions of the
+smallest sub-problems into the next bigger one, reading the stored
+results. <strong>Explained:</strong> This is the <em>bottom-up</em>
+recipe: base cases → table → fill upwards → read the answer from the
+final cell. Add a fourth step that the slide implies later (backtrace):
+remember which choice won, so you can recover the <em>actual</em>
+solution, not just its value. <strong>Example (stairs):</strong> you may
+climb 1 or 2 steps; how many ways to reach step n? Base: ways(0)=1,
+ways(1)=1. Table: ways(2)=2, ways(3)=3, ways(4)=5, ways(5)=8 (each = sum
+of the previous two). Answer for step 5: 8. <strong>Exam angle:</strong>
+&quot;Describe the DP procedure.&quot; Give the four steps: sub-problem
+definition, base cases + recurrence, fill order, read answer /
+backtrace.</p>
+<h2 id="page-7--section-divider-dynamic-programming-example-the-fibonacci-call-tree">Page
+7 — Section divider: <em>Dynamic Programming Example</em> (the Fibonacci
+call tree)</h2>
+<p><strong>On the page:</strong> the title and the full recursion tree
+of F(5): F(5) splits into F(4) and F(3); F(4) into F(3) and F(2); and so
+on down to F(1) and F(0). <strong>Explained:</strong> The tree is the
+picture of what the naive recursive function does. Every box is a
+function call. Notice that the same boxes (F(3), F(2), F(1), F(0)) show
+up in several places. The next pages highlight those repeats.</p>
+<h2 id="page-8--fibonacci-and-the-naive-code">Page 8 — Fibonacci and the
+naive code</h2>
+<p><strong>On the page:</strong> Fibonacci sequence 0, 1, 1, 2, 3, 5, 8,
+13, 21, …; definition F(n)=F(n−1)+F(n−2) with F(0)=0, F(1)=1; the
+recursive function <code>fib(n)</code>; the question &quot;What could be the
+problem?&quot;; the answer &quot;gets very expensive for large n (exponential time
+complexity), because many subproblems are calculated multiple times&quot;.
+<strong>Explained:</strong> The code is a perfect copy of the maths, so
+it is correct — but slow. Each call makes two more calls, so the work
+roughly doubles with every increase of n. <strong>Example (measured call
+counts of the naive code):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>number of calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>177</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>21,891</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>2,692,537</td>
+</tr>
+</tbody>
+</table>
+<p>For n=30 you need 2.7 million calls to compute something that needs
+only 30 additions. <strong>Exam angle:</strong> &quot;Why is naive Fibonacci
+exponential?&quot; Because the sub-problems overlap and are recomputed; the
+recursion tree has exponentially many nodes but only n+1 distinct
+ones.</p>
+<h2 id="pages-9-10-11--the-animation-marking-the-repeated-work">Pages 9,
+10, 11 — The animation: marking the repeated work</h2>
+<p><strong>On the pages:</strong> the same F(5) tree again; red crosses
+appear on boxes that duplicate something already computed (first a whole
+right-hand F(3) sub-tree on page 10, then more on page 11).
+<strong>Explained:</strong> Read it as &quot;everything with a red cross is
+wasted&quot;. After crossing out all duplicates, only one box per value
+F(0)…F(5) remains: six boxes instead of fifteen. That&#39;s the saving DP
+exploits. <strong>Example (the F(3) duplicate):</strong> in the tree,
+F(3) is computed once under F(4) and again directly under F(5). The
+sub-tree below it (F(2), F(1), F(0)) is identical both times.
+<strong>Exam angle:</strong> if you are asked to &quot;explain with a
+picture&quot;, draw this tree and cross out repeats.</p>
+<h2 id="page-12--the-recipe-for-dp-and-the-fix-memoization">Page 12 —
+The recipe for DP and the fix (memoization)</h2>
+<p><strong>On the page:</strong> &quot;Subproblems are calculated multiple
+times! That&#39;s the recipe for Dynamic Programming: (Highly) overlapping
+subproblems; Recursive structure. Solution: <strong>Memoization</strong>
+— an optimization technique to primarily speed up computer programs, by
+storing the results of expensive function calls, returning cached
+results if previous inputs occur again.&quot; <strong>Explained:</strong> Two
+conditions make a problem a DP candidate:</p>
+<ol type="1">
+<li><strong>Overlapping sub-problems</strong> — the same small questions
+come up again and again.</li>
+<li><strong>Recursive structure</strong> — the big answer can be written
+in terms of smaller answers.</li>
+</ol>
+<p><strong>Memoization</strong> = keep a dictionary
+<code>memo[input] = result</code>. Before computing, look in the
+dictionary; after computing, store the result. <strong>Example (trace of
+memoized fib(5)):</strong> fib(5) → fib(4) → fib(3) → fib(2) → fib(1) =
+1 and fib(0) = 0 are computed and stored. Going back up, fib(2)=1,
+fib(3)=2 are stored; when fib(4) needs fib(2) again it is found in the
+dictionary at once; fib(4)=3; fib(5)=5. Total calls: 9 (of which only 6
+compute anything new), versus 15 for the naive version, and the gap
+explodes for larger n. <strong>Two styles to know:</strong> <em>top-down
+memoization</em> (recursion + cache, as here) and <em>bottom-up
+tabulation</em> (fill a table from 0 to n).</p>
+<h2 id="page-13--the-memoized-code-and-its-complexity">Page 13 — The
+memoized code and its complexity</h2>
+<p><strong>On the page:</strong> <code>fib_dynamic(n, memo={})</code>
+with an error check for negative n, a lookup <code>if n in memo</code>,
+base cases, and the recursive step that stores <code>memo[n]</code>.
+&quot;Time complexity: O(n). Space complexity: O(n) (due to the memoization
+dictionary)&quot;. <strong>Explained line by line:</strong></p>
+<ul>
+<li><code>if n &lt; 0: raise ValueError</code> — input validation.</li>
+<li><code>if n in memo: return memo[n]</code> — cache hit, free.</li>
+<li>base cases <code>n == 0 → 0</code>, <code>n == 1 → 1</code>.</li>
+<li>else compute <code>fib_dynamic(n-1)+fib_dynamic(n-2)</code>,
+<strong>store</strong> it in <code>memo[n]</code>, return it.</li>
+</ul>
+<p><strong>Why O(n) time:</strong> each value from 0 to n is
+<em>computed</em> once; every other request is an O(1) lookup.
+<strong>Why O(n) space:</strong> the dictionary holds n+1 numbers (plus
+recursion stack depth n). <strong>Small trap in the code:</strong>
+<code>memo={}</code> as a <em>default argument</em> is created once and
+then shared by all calls of the function. Here that&#39;s harmless (even
+helpful), but in general mutable default arguments are a classic Python
+gotcha. <strong>Exam angle:</strong> &quot;Time and space of memoised
+Fibonacci?&quot; O(n) and O(n). &quot;Can you do it in less space?&quot; Yes, bottom-up
+with two variables: O(1) space.</p>
+<hr />
+<h1 id="part-b--hamming-vs-edit-distance-pages-1420">PART B — Hamming
+vs. edit distance (pages 14–20)</h1>
+<h2 id="page-14--approximate-matching-for-biosequences">Page 14 —
+Approximate matching for biosequences</h2>
+<p><strong>On the page:</strong> &quot;Many algorithms for sequence matching
+come from the processing of DNA sequences. Long sequences consisting of
+Adenine, Cytosine, Guanine, and Thymine. Goal: match with biological
+processes (mutations, working treatments, etc.).&quot;
+<strong>Explained:</strong> DNA is a long string over {A, C, G, T}.
+Biologists need to compare two DNA strands that are <em>almost</em> the
+same (different species, or a mutated copy) and ask &quot;how many changes
+separate them?&quot; Mutations are exactly three kinds of event: a letter is
+<strong>replaced</strong>, <strong>inserted</strong> or
+<strong>deleted</strong>. That&#39;s where edit distance comes from, and
+it&#39;s why the same maths later helps with spell-checking and speech.
+<strong>Example:</strong> the sequences ACGTTA and ACGTA differ by one
+deletion (a T lost); a position-by-position comparison would misjudge
+it.</p>
+<h2 id="page-15--hamming-distance">Page 15 — Hamming distance</h2>
+<p><strong>On the page:</strong> &quot;Measure from information theory.
+Defined for same length strings / vectors. <strong>Hamming
+distance</strong> is the number of positions at which the corresponding
+symbols of two equal-length strings are different.&quot;
+<strong>Explained:</strong> Line the two strings up, one above the
+other, and count the columns where the letters differ. It was invented
+for error-detecting codes (how many bits flipped in transmission?).
+<strong>Examples (verified):</strong></p>
+<ul>
+<li><code>karolin</code> vs <code>kathrin</code>: compare position by
+position: k=k, a=a, <strong>r≠t</strong>, <strong>o≠h</strong>,
+<strong>l≠r</strong>, i=i, n=n → <strong>3</strong> differences (Hamming
+= 3).</li>
+<li><code>10110</code> vs <code>10011</code>: positions 3 and 5 differ →
+2.</li>
+<li>Strings of different length (e.g. &quot;cat&quot; vs &quot;cats&quot;) —
+<strong>undefined</strong>.</li>
+</ul>
+<h2 id="page-16--hamming-in-code">Page 16 — Hamming in code</h2>
+<p><strong>On the page:</strong> <code>hamming_distance(s1, s2)</code>:
+raises <code>ValueError</code> if lengths differ; otherwise
+<code>sum(el1 != el2 for el1, el2 in zip(s1, s2))</code>. &quot;Easy; but
+only works for strings of the same length, and doesn&#39;t capture
+insertions or deletions.&quot; <strong>Explained:</strong>
+<code>zip(s1, s2)</code> pairs up the letters; each pair gives
+<code>True/False</code> for &quot;different&quot;; <code>sum</code> adds the Trues
+(True counts as 1). Complexity O(n). <strong>Why the limitation
+matters:</strong> a <em>single</em> inserted letter shifts everything
+after it, so Hamming would call the rest &quot;wrong&quot; even though they match
+perfectly once shifted. The next pages show this dramatically.</p>
+<h2 id="page-17--edit-levenshtein-distance">Page 17 — Edit (Levenshtein)
+distance</h2>
+<p><strong>On the page:</strong> definition box: minimum number of edits
+needed to turn one string into the other; possible edits:
+<strong>insertion, deletion, substitution</strong>. Two small pictured
+examples, &quot;Edit distance = 2 in both examples&quot;.
+<strong>Explained:</strong> Each edit costs 1. You want the <em>cheapest
+sequence</em> of edits.</p>
+<ul>
+<li><strong>Insertion:</strong> add a letter (cat → cart).</li>
+<li><strong>Deletion:</strong> remove a letter (cart → cat).</li>
+<li><strong>Substitution:</strong> replace a letter (cat → cut).</li>
+</ul>
+<p><strong>Example (verified):</strong> <code>kitten</code> →
+<code>sitting</code>: replace k by s (1), replace e by i (2), insert g
+at the end (3) → edit distance <strong>3</strong>. No shorter script
+exists. Names: &quot;Levenshtein distance&quot; after Vladimir Levenshtein
+(1965).</p>
+<h2 id="page-18--quiz-edit-vs-hamming">Page 18 — Quiz: edit vs.
+Hamming</h2>
+<p><strong>On the page:</strong> &quot;Finding Hamming distance between
+strings is easy. What about edit distance? If |X| = |Y|, what can we say
+about the relationship between edit distance and Hamming distance? edit
+&lt; hamming? edit &gt; hamming? edit = hamming?&quot; <strong>Explained
+(think before looking at the next page):</strong> Hamming only uses
+substitutions, which is one <em>valid</em> way to turn X into Y (when
+lengths are equal). Edit distance is the <em>best</em> over all ways,
+including that one. So the best cannot be worse: edit ≤ Hamming.
+Sometimes strictly smaller, sometimes equal, never larger.
+<strong>Example of &quot;equal&quot;:</strong> <code>cat</code> vs
+<code>dog</code>: all three letters differ → Hamming 3, edit 3.
+<strong>Example of &quot;strictly smaller&quot;:</strong> the next page.</p>
+<h2 id="page-19--the-dna-example-hamming-10-vs-edit-2">Page 19 — The DNA
+example: Hamming 10 vs edit 2</h2>
+<p><strong>On the page:</strong> two 17-letter DNA strings in groups of
+three: <code>X: GCG TAT GCG GCT AAC GC</code> /
+<code>Y: GCT ATG CGG CTA TAC GC</code>. Hamming alignment (position by
+position): <strong>Hamming = 10</strong>. Alignment with indels (gaps
+shown as −): <strong>Edit distance = 2</strong>.
+<strong>Explained:</strong> Y is almost X <em>shifted by one
+position</em>. Comparing letter by letter, nearly everything misaligns
+(10 of 17 positions differ). If you allow one deletion and one
+insertion, the long middle part lines up perfectly. <strong>Verified
+numbers:</strong> length 17 each, Hamming 10, Levenshtein 2.
+<strong>Exam angle:</strong> this is the standard answer to &quot;why is edit
+distance better than Hamming for sequences?&quot;.</p>
+<h2 id="page-20--how-to-get-from-x-to-y-hamming-is-an-upper-bound">Page
+20 — How to get from X to Y; Hamming is an upper bound</h2>
+<p><strong>On the page:</strong> the two edits spelled out:</p>
+<ol type="1">
+<li><strong>DELETE</strong> G from X at position 3 →
+<code>GC TAT GCG GCT AAC GC</code></li>
+<li><strong>INSERT</strong> T in X at position 14 →
+<code>GC TAT GCG GCT ATAC GC</code></li>
+</ol>
+<p>Result alignment shown. Then: &quot;<strong>Hamming Distance is the upper
+bound for the edit distance</strong>: edit_distance(x, y) ≤
+hamming_distance(x, y).&quot; <strong>Explained, step by step:</strong> X =
+GCGTATGCGGCTAACGC. Delete the third letter (G) → GCTATGCGGCTAACGC.
+Insert a T between the first and second A of &quot;AAC&quot; → GCTATGCGGCTATACGC,
+which is exactly Y. Two edits, so edit ≤ 2, while Hamming is 10.
+<strong>Upper bound</strong> means &quot;edit distance can never be bigger
+than this number&quot;.</p>
+<hr />
+<h1 id="part-c--the-levenshtein-algorithm-pages-2126">PART C — The
+Levenshtein algorithm (pages 21–26)</h1>
+<h2 id="page-21--from-a-trivial-example-to-an-algorithm">Page 21 — From
+a trivial example to an algorithm</h2>
+<p><strong>On the page:</strong> &quot;The previous example was trivial.
+Looking for an optimal solution of turning two strings x, y of length m,
+n into each other and minimizing the necessary operations at each time
+step.&quot; <strong>Explained:</strong> In the DNA example we found the two
+edits by eye. In general we can&#39;t: for strings of length m and n there
+are enormous numbers of possible edit scripts. The trick (DP): define
+the problem for all <strong>prefixes</strong> — &quot;what is the cheapest
+way to turn the first i letters of x into the first j letters of y?&quot; —
+and build up from the small prefixes.</p>
+<h2 id="page-22--the-recurrence-the-core-formula">Page 22 — The
+recurrence (the core formula)</h2>
+<p><strong>On the page:</strong> D(i,j) = min of</p>
+<ul>
+<li>D(i−1, j) + 1 → <strong>deletion</strong></li>
+<li>D(i, j−1) + 1 → <strong>insertion</strong></li>
+<li>D(i−1, j−1) + (0 if xᵢ = yⱼ, 1 otherwise) → <strong>substitution /
+match</strong></li>
+</ul>
+<p>Initialisation: D(i,0) = i and D(0,j) = j.
+<strong>Explained:</strong> D(i,j) means &quot;edit distance between x[1..i]
+and y[1..j]&quot;. To reach it, the <em>last</em> operation must be one of
+three:</p>
+<ul>
+<li><strong>Delete xᵢ</strong> (it has no partner in y): cost 1 plus
+D(i−1, j) — the cell <em>above</em>.</li>
+<li><strong>Insert yⱼ</strong> (it has no partner in x): cost 1 plus
+D(i, j−1) — the cell to the <em>left</em>.</li>
+<li><strong>Match or substitute</strong> (pair xᵢ with yⱼ): cost 0 if
+equal, else 1, plus D(i−1, j−1) — the <em>diagonal</em> cell.</li>
+</ul>
+<p>Take the cheapest of the three. <strong>Initialisation:</strong>
+turning i letters into nothing costs i deletions; turning nothing into j
+letters costs j insertions. <strong>Example (one cell):</strong> to fill
+D for prefixes &quot;Su&quot; and &quot;Sa&quot;: the letters u ≠ a, so options: above + 1,
+left + 1, diagonal + 1 (substitution). Look at the neighbouring numbers
+and take the min. <strong>Complexity:</strong> the table has (m+1)(n+1)
+cells, each needs 3 look-ups → <strong>O(m·n) time</strong>, O(m·n)
+space.</p>
+<h2 id="page-23--the-initialised-table-saturday--sunday">Page 23 — The
+initialised table (Saturday → Sunday)</h2>
+<p><strong>On the page:</strong> columns S a t u r d a y (that&#39;s
+<em>Saturday</em>), rows S u n d a y (<em>Sunday</em>); the first row 0
+1 2 … 8, the first column 0 1 … 6 and the cell (S,S) = 0 are filled.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>S</th>
+<th>a</th>
+<th>t</th>
+<th>u</th>
+<th>r</th>
+<th>d</th>
+<th>a</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>u</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>n</td>
+<td>3</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>d</td>
+<td>4</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>a</td>
+<td>5</td>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>y</td>
+<td>6</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explained:</strong> the first row and column come straight
+from the initialisation (cost of building a string letter by letter from
+nothing). The S row is also filled because the first letters match.
+<strong>Orientation tip:</strong> rows = the string you start from
+(Sunday), columns = the target (Saturday). If you swap the roles, the
+table is transposed and the answer is the same.</p>
+<h2 id="page-24--filling-the-table-step-by-step-the-finished-table">Page
+24 — Filling the table step by step (the finished table)</h2>
+<p><strong>On the page:</strong> the complete table; bottom-right cell =
+<strong>3</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>S</th>
+<th>a</th>
+<th>t</th>
+<th>u</th>
+<th>r</th>
+<th>d</th>
+<th>a</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>S</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>u</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td><strong>2</strong></td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>n</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td><strong>3</strong></td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>d</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td><strong>3</strong></td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>a</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td><strong>3</strong></td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>y</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to fill a cell — worked example, cell (u, a)</strong>
+(row u, column a, value 1):</p>
+<ul>
+<li>the letters u and a differ, so the diagonal route costs 1 on top of
+the diagonal neighbour (row S, column S) = 0 → 0 + 1 = 1;</li>
+<li>the route from above uses the cell (row S, column a) = 1 → 1 + 1 =
+2;</li>
+<li>the route from the left uses the cell (row u, column S) = 1 → 1 + 1
+= 2;</li>
+<li>minimum = <strong>1</strong> ✓.</li>
+</ul>
+<p><strong>Another cell, (u, u)</strong> (row u, column u, value 2): u =
+u, so the diagonal cell (S, t) = 2 plus 0 → <strong>2</strong>, while
+above (S, u) = 3+1 and left (u, t) = 2+1 are larger. <strong>The
+answer:</strong> the bottom-right corner = distance(Sunday, Saturday) =
+<strong>3</strong>. <strong>Study tip:</strong> fill row by row, always
+glancing at the three neighbours; a number never changes by more than 1
+between neighbouring cells — a good sanity check.</p>
+<h2 id="pages-2526--backtrace-recovering-the-edits">Pages 25–26 —
+Backtrace (recovering the edits)</h2>
+<p><strong>On the page:</strong> &quot;Somehow remember the path taken at
+each step — this enables backtracking.&quot; The same table with the path
+highlighted from the corner back to the start (page 26 shows more of the
+path). <strong>Explained:</strong> The table only gives the
+<em>number</em>. For the edits themselves, start at the bottom-right and
+repeatedly step to the neighbour that produced the minimum:</p>
+<ul>
+<li>came from the <strong>diagonal</strong> → match (cost 0) or
+substitution (cost 1);</li>
+<li>came from <strong>above</strong> → deletion of a letter of x;</li>
+<li>came from the <strong>left</strong> → insertion of a letter of
+y.</li>
+</ul>
+<p>Either store a little arrow in each cell while filling, or recompute
+which neighbour fits. <strong>Worked backtrace for Saturday ↔︎ Sunday
+(from corner (y,y)=3):</strong></p>
+<ol type="1">
+<li>(y,y)=3: letters equal, diagonal (a,a)=3 → <strong>match
+y</strong>.</li>
+<li>(a,a)=3: equal, diagonal (d,d)=3 → <strong>match a</strong>.</li>
+<li>(d,d)=3: equal, diagonal (n,r)=3 → <strong>match d</strong>.</li>
+<li>(n,r)=3: n ≠ r, diagonal (u,u)=2 → 2+1=3 → <strong>substitute
+r→n</strong>.</li>
+<li>(u,u)=2: equal, diagonal (S,t)=2 → <strong>match u</strong>.</li>
+<li>(S,t)=2: left neighbour (S,a)=1 → 1+1 → <strong>insert/delete
+t</strong>.</li>
+<li>(S,a)=1: left neighbour (S,S)=0 → 0+1 → <strong>insert/delete
+a</strong>.</li>
+<li>(S,S)=0: <strong>match S</strong>.</li>
+</ol>
+<p>Reading from the start: S ✓ · drop <em>a</em> · drop <em>t</em> · u ✓
+· r→n · d ✓ · a ✓ · y ✓ → <strong>2 deletions + 1 substitution =
+3</strong> (Saturday → Sunday). <strong>Ties:</strong> if two neighbours
+both give the minimum there are several equally good edit scripts; any
+of them is correct. <strong>Memory trick:</strong> to save memory you
+can keep only two rows if you just need the number, but then no
+backtrace (Hirschberg&#39;s algorithm recovers it in linear space).</p>
+<hr />
+<h1 id="part-d--needlemanwunsch-alignment-pages-2733">PART D —
+Needleman–Wunsch alignment (pages 27–33)</h1>
+<h2 id="page-27--section-header-needlemanwunsch-algorithm">Page 27 —
+Section header: Needleman–Wunsch Algorithm</h2>
+<p>Same table idea, now for <em>biological</em> sequence alignment.</p>
+<h2 id="page-28--what-it-is">Page 28 — What it is</h2>
+<p><strong>On the page:</strong> &quot;Dynamic programming approach for
+<strong>global sequence alignment</strong>. Origin: protein / nucleotide
+sequences. Compute a 2-D matrix using: match scores, mismatch penalties,
+gap penalties. Saul Ben Needleman + Christian Dennis Wunsch (1970).&quot;
+<strong>Explained:</strong> <em>Global</em> alignment means <strong>both
+whole sequences</strong> are lined up from start to end (as opposed to
+<em>local</em> alignment, which finds the best-matching sub-regions —
+Smith–Waterman). The three score types:</p>
+<ul>
+<li><strong>match score</strong> (reward, e.g. +1) when the letters are
+equal,</li>
+<li><strong>mismatch penalty</strong> (e.g. −1) when different letters
+are paired,</li>
+<li><strong>gap penalty</strong> (e.g. −2) when a letter is paired with
+nothing (a gap).</li>
+</ul>
+<p><strong>Example of what &quot;alignment&quot; looks like:</strong> AATGC
+against ATGC → <code>AATGC</code> <code>A_TGC</code> (the underscore is
+a gap).</p>
+<h2 id="page-29--why-not-just-edit-distance-similarity-gaps">Page 29 —
+Why not just edit distance? Similarity, gaps</h2>
+<p><strong>On the page:</strong> &quot;In biology, not all edits cost the
+same — gaps are typically treated separately. Gap penalty (e.g. per gap
+character). Similarity: match reward, mismatch penalty. DP finds
+<strong>maximum similarity</strong> (rather than minimum distance).&quot;
+<strong>Explained:</strong> In Levenshtein every edit costs exactly 1
+and we <strong>minimise</strong> the total. Biologists want finer
+control: a deletion in a gene is a different biological event from a
+point mutation, so gaps and mismatches get <em>different</em> penalties,
+and matches are <em>rewarded</em>. So we assign a <strong>score</strong>
+and <strong>maximise</strong> it. <strong>Contrast table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Levenshtein</th>
+<th>Needleman–Wunsch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>what it measures</td>
+<td>distance (small = similar)</td>
+<td>similarity score (large = similar)</td>
+</tr>
+<tr class="even">
+<td>match</td>
+<td>cost 0</td>
+<td>reward +</td>
+</tr>
+<tr class="odd">
+<td>mismatch</td>
+<td>cost 1</td>
+<td>penalty −</td>
+</tr>
+<tr class="even">
+<td>gap</td>
+<td>cost 1</td>
+<td>penalty g (can differ from mismatch)</td>
+</tr>
+<tr class="odd">
+<td>operator</td>
+<td>min</td>
+<td>max</td>
+</tr>
+</tbody>
+</table>
+<h2 id="page-30--the-formal-definition">Page 30 — The formal
+definition</h2>
+<p><strong>On the page:</strong> Initialisation: M(0,0)=0;
+M(i,0)=M(i−1,0)+g (1≤i≤m); M(0,j)=M(0,j−1)+g (1≤j≤n). Recursion: M(i,j)
+= max of</p>
+<ul>
+<li>M(i−1, j−1) + s(aᵢ, bⱼ) → match / mismatch,</li>
+<li>M(i−1, j) + g → deletion,</li>
+<li>M(i, j−1) + g → insertion.</li>
+</ul>
+<p>Notation: a, b ∈ Σ* the input strings over alphabet Σ; m = |a|, n =
+|b|; M(i,j) = the best similarity score for the length-i prefix of a and
+the length-j prefix of b; s(c,d) = substitution score function; g ∈ ℝ
+the <strong>linear gap penalty</strong> (g &lt; 0), could be replaced by
+a more general gap function f. <strong>Explained:</strong> it is the
+Levenshtein recurrence with three changes: max instead of min; a score
+function s(·,·) (e.g. +1 / −1) instead of 0/1; and the gap penalty g in
+place of +1. The first row and column are cumulative gap penalties:
+aligning i letters against nothing means i gaps, so score i·g.
+<strong>&quot;Linear gap penalty&quot;</strong> means each gap letter costs the
+same g. A more general (e.g. <em>affine</em>) penalty charges a big
+price to open a gap and a smaller one to extend it, which models &quot;one
+long deletion&quot; better than &quot;many separate ones&quot;.</p>
+<h2 id="page-31--example-set-up-aatgc-vs-atgc">Page 31 — Example set-up:
+AATGC vs ATGC</h2>
+<p><strong>On the page:</strong> sequences AATGC and ATGC; gap penalty g
+= −2, match +1, mismatch −1. The table is initialised: first row 0, −2,
+−4, −6, −8, −10, −12 and first column 0, −2, −4, −6, −8, −10. The header
+and row labels contain extra &quot;,&quot; symbols at the borders.
+<strong>Explained:</strong> the first row shows the score of aligning
+<em>nothing</em> of ATGC with the first j letters of AATGC (all gaps):
+−2 per letter. The &quot;,&quot; symbols are boundary markers (the empty prefix at
+the start, and an end marker on the last row/column). The end marker is
+matched against itself in the last cell, which adds +1 to the final
+number (see page 33).</p>
+<h2 id="page-32--the-first-cell">Page 32 — The first cell</h2>
+<p><strong>On the page:</strong> the cell (A, A) is filled with
+<strong>1</strong>. <strong>Explained:</strong> the letters A and A
+match, so the diagonal gives M(0,0) + s(A,A) = 0 + 1 = 1. The
+alternatives are above −2 + (−2) = −4 and left −2 + (−2) = −4, so the
+best is 1. <strong>Generalising the fill:</strong> for each cell compute
+the three candidates and keep the <strong>largest</strong>.
+<strong>Example (the next cell: row A, column 2 = the second A of
+AATGC):</strong> the letters match, so diagonal = M(0,1) + 1 = −2 + 1 =
+−1; from the left = M(1,1) + g = 1 − 2 = −1; from above = M(0,2) + g =
+−4 − 2 = −6 → best <strong>−1</strong>, which is what the completed
+matrix shows.</p>
+<h2 id="page-33--the-completed-matrix-and-traceback">Page 33 — The
+completed matrix and traceback</h2>
+<p><strong>On the page:</strong> the finished matrix (rows , A T G C ,
+and columns , A A T G C ,); the last row ends with … −3, 0,
+<strong>3</strong>. A greedy traceback produces the two aligned strings:
+<code>ALI 1: AATGC</code> and <code>ALI 2: A_TGC</code>. <strong>Matrix
+without the end marker (verified):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>A</th>
+<th>A</th>
+<th>T</th>
+<th>G</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>−2</td>
+<td>−4</td>
+<td>−6</td>
+<td>−8</td>
+<td>−10</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>−2</td>
+<td>1</td>
+<td>−1</td>
+<td>−3</td>
+<td>−5</td>
+<td>−7</td>
+</tr>
+<tr class="odd">
+<td>T</td>
+<td>−4</td>
+<td>−1</td>
+<td>0</td>
+<td>0</td>
+<td>−2</td>
+<td>−4</td>
+</tr>
+<tr class="even">
+<td>G</td>
+<td>−6</td>
+<td>−3</td>
+<td>−2</td>
+<td>−1</td>
+<td>1</td>
+<td>−1</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>−8</td>
+<td>−5</td>
+<td>−4</td>
+<td>−3</td>
+<td>−1</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explained:</strong> the real alignment score is the
+bottom-right of this table: <strong>2</strong> (four matches = +4, one
+gap = −2). The slide&#39;s extra &quot;,&quot; row and column match each other at the
+very end and add +1, which is why its last cell shows
+<strong>3</strong>. (The numbers in the slide&#39;s matrix agree with this
+table, e.g. the C row ends &quot;… −1, 2, 0&quot;: the 2 is our score and the 0 is
+2 minus one more gap.) <strong>Traceback:</strong> from the corner
+follow the choice that produced each maximum: diagonal = pair letters,
+up/left = gap. Here: A=A, then a gap against the second A of AATGC, then
+T=T, G=G, C=C → <code>AATGC / A_TGC</code>. <strong>&quot;Greedy&quot;
+traceback</strong> means you simply take one of the best moves at every
+step. Ties would give other equally scoring alignments. <strong>Exam
+angle:</strong> &quot;Fill this NW matrix&quot; or &quot;what is the score and
+alignment?&quot;; &quot;how does it differ from Levenshtein?&quot; (max, scores, gap
+penalty).</p>
+<hr />
+<h1 id="part-e--exercise-and-sources-pages-3435">PART E — Exercise and
+sources (pages 34–35)</h1>
+<h2 id="page-34--exercise">Page 34 — Exercise</h2>
+<p><strong>On the page:</strong> &quot;Implement the Hamming Distance +
+Levenshtein Distance in Python, w.o. AI. The implementation for the
+Levenshtein distance should also output the sequence of operations
+performed (backtracing). More in the notebook.&quot;
+<strong>Explained:</strong> The assignment is in
+<code>exercises/02_edit_distance_exercise.ipynb</code> (solution in
+<code>02_edit_distance_solution.ipynb</code>). The test cases in the
+solution notebook include: Hamming of <code>GCGTATGAGGCTAACGC</code> vs
+<code>GCTATGCGGCTATACGC</code> = 10; <code>kühler schrank</code> vs
+<code>schüler krank</code> Levenshtein = 6;
+<code>nicht ausgeloggt</code> vs <code>licht ausgenockt</code> = 4;
+empty string vs <code>abc</code> = 3. The notebook&#39;s backtrace output
+uses the letters m (match), s (substitute), i (insert), d (delete).
+<strong>Note the difference you will notice:</strong> the slide&#39;s DNA
+example gives edit distance 2, the notebook&#39;s variant (it contains an A
+where the slide has a C) gives 3. Both are right for their own strings.
+<strong>Exam angle:</strong> the prof may ask you to describe your
+implementation or to trace a small example by hand.</p>
+<h2 id="page-35--sources">Page 35 — Sources</h2>
+<p><strong>On the page:</strong> &quot;Heavily inspired by Stanford&#39;s Dan
+Jurafsky&quot; (book and slides online); further reading: Avik Das — <em>A
+Graphical Introduction to Dynamic Programming</em>; Baeldung — Fibonacci
+top-down vs bottom-up DP; JHU lecture notes on DP and edit distance;
+Tavenard&#39;s DTW blog. <strong>Explained:</strong> If something on the
+slides is unclear, these are the prof&#39;s recommended explanations. They
+are all in the Resource Hub.</p>
+<hr />
+<h1 id="quick-revision-sheet-for-deck-02">Quick revision sheet for deck
+02</h1>
+<p><strong>Dynamic programming:</strong> overlapping sub-problems +
+optimal substructure → table → combine → backtrace. Memoization turns
+Fibonacci from O(2ⁿ) into O(n) time and O(n) space.
+<strong>Hamming:</strong> substitutions only, equal lengths, O(n).
+<strong>Levenshtein:</strong> insert/delete/substitute, any lengths,
+O(m·n). <strong>Edit ≤ Hamming.</strong> <strong>Levenshtein
+recurrence:</strong> D(i,j)=min(D(i−1,j)+1, D(i,j−1)+1,
+D(i−1,j−1)+[xᵢ≠yⱼ]); D(i,0)=i, D(0,j)=j. <strong>Numbers to
+remember:</strong> Saturday↔︎Sunday = 3; kitten↔︎sitting = 3; slide DNA
+example: Hamming 10, edit 2. <strong>Backtrace:</strong> diagonal =
+match/substitute, up = delete, left = insert.
+<strong>Needleman–Wunsch:</strong> global alignment, max of three cases,
+match/mismatch scores + gap penalty g; AATGC vs ATGC with (+1, −1, −2)
+scores 2 (the slide&#39;s matrix shows 3 because of its end markers).</p>
+<h2 id="self-test-answers-below">Self-test (answers below)</h2>
+<ol type="1">
+<li>Why is naive <code>fib(30)</code> slow, and roughly how many calls
+does it make?</li>
+<li>Two conditions a problem needs for DP?</li>
+<li>Hamming distance of <code>10110</code> and <code>10011</code>?</li>
+<li>Fill the first row and column for turning &quot;cat&quot; into &quot;cut&quot;, and give
+the final distance.</li>
+<li>In the Levenshtein table, which neighbour corresponds to insertion,
+deletion, substitution?</li>
+<li>What does &quot;global&quot; mean in global alignment?</li>
+<li>How does NW differ from Levenshtein (three differences)?</li>
+</ol>
+<p><strong>Answers:</strong> (1) the same sub-problems are recomputed;
+about 2.7 million calls. (2) overlapping sub-problems and optimal
+substructure. (3) 2. (4) first row 0 1 2 3 and first column 0 1 2 3; the
+final answer for cat→cut is 1 (substitute a→u). (5) left = insertion,
+above = deletion, diagonal = match/substitution. (6) the whole of both
+sequences is aligned end to end. (7) max instead of min, scores
+(match/mismatch) instead of unit costs, a separate gap penalty g.</p>
+</body>
+</html>
