@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 02 – Visual Walkthrough</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f23;--mut:#5b6570;--card:#f6f8fa;--bd:#d0d7de;--ac:#0b57d0;--ac2:#e8f0fe;--ok:#1a7f37;--okb:#dcf5e3;--bad:#cf222e;--badb:#ffe3e3;--wr:#bc4c00;--wrb:#fff1de;--blue:#0969da;--blb:#ddefff;--y:#ffd54a}
+[data-t=dark]{--bg:#0f1318;--fg:#e6e9ee;--mut:#9aa5b1;--card:#171c23;--bd:#2b333d;--ac:#7aa7ff;--ac2:#1c2740;--ok:#3fb950;--okb:#12301b;--bad:#ff7b72;--badb:#3a1618;--wr:#f0883e;--wrb:#3a2412;--blue:#58a6ff;--blb:#10294a;--y:#8a6d00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:15px;margin:0}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:18px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}.btn:disabled{opacity:.4;cursor:default}
+#bar{flex:1;min-width:120px;height:8px;background:var(--card);border:1px solid var(--bd);border-radius:6px;overflow:hidden}#bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.wrap{display:flex;max-width:1250px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:52px;align-self:flex-start;max-height:calc(100vh - 56px);overflow:auto;padding:10px;font-size:13px;border-right:1px solid var(--bd)}
+nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--fg);text-decoration:none;cursor:pointer}nav a:hover{background:var(--ac2)}nav a.on{background:var(--ac);color:#fff}nav .pt{margin:10px 6px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+main{flex:1;min-width:0;padding:16px 22px 80px}
+.slide{display:none}.slide.on{display:block;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.pg{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:10px;padding:1px 10px;font-size:12px;font-weight:600}
+h2{margin:6px 0 2px;font-size:1.55em}.sub{color:var(--mut);margin:0 0 12px}
+.box{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
+.say{border-left:5px solid var(--ac);background:var(--ac2);border-radius:8px;padding:8px 14px;margin:12px 0}
+.mem{border-left:5px solid var(--ok);background:var(--okb);border-radius:8px;padding:8px 14px;margin:12px 0}
+.ex{border-left:5px solid var(--wr);background:var(--wrb);border-radius:8px;padding:8px 14px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.cols{grid-template-columns:1fr}nav{display:none}}
+code,pre{background:var(--card);border-radius:6px;font-size:13.5px}code{padding:1px 5px}pre{padding:10px 12px;overflow:auto;border:1px solid var(--bd)}
+input[type=text],input[type=number]{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font:inherit;font-size:14px}
+.big{font-size:2.2em;text-align:center;margin:6px 0}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.node{border:2px solid var(--ac);border-radius:12px;padding:8px 12px;background:var(--bg);text-align:center;font-weight:600}.arrow{font-size:22px;color:var(--mut)}
+/* letters */
+.lt{display:inline-flex;width:34px;height:38px;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:7px;margin:2px;font:600 18px ui-monospace,Menlo,monospace;background:var(--bg)}
+.lt.m{background:var(--okb);border-color:var(--ok)}.lt.x{background:var(--badb);border-color:var(--bad)}.lt.g{background:var(--blb);border-color:var(--blue)}.lt.s{background:var(--wrb);border-color:var(--wr)}.lt.n{width:20px;border:none;background:none;font-size:12px;color:var(--mut)}
+.lbl{display:inline-block;width:60px;font-size:12px;color:var(--mut)}
+/* dp tables */
+table.dp{border-collapse:collapse;margin:8px 0}table.dp td{width:46px;height:38px;text-align:center;border:1px solid var(--bd);font:600 15px ui-monospace,Menlo,monospace;position:relative}
+table.dp td.h{background:var(--card);color:var(--mut)}table.dp td.cur{background:var(--wr);color:#fff}table.dp td.d{background:var(--okb);box-shadow:inset 0 0 0 3px var(--ok)}table.dp td.u{background:var(--badb);box-shadow:inset 0 0 0 3px var(--bad)}table.dp td.l{background:var(--blb);box-shadow:inset 0 0 0 3px var(--blue)}
+table.dp td.path{background:var(--y);color:#000}table.dp td.emp{color:transparent}
+table.dp.big td{width:130px;height:70px;font-size:13px}
+.legend span{display:inline-block;margin-right:12px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.chip{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:13px;font-weight:600}.c-m{background:var(--okb);color:var(--ok)}.c-s{background:var(--wrb);color:var(--wr)}.c-i{background:var(--blb);color:var(--blue)}.c-d{background:var(--badb);color:var(--bad)}
+svg text{font-family:ui-monospace,Menlo,monospace}
+.fibn{fill:var(--bg);stroke:var(--ac);stroke-width:2}.fibn.dup{fill:var(--badb);stroke:var(--bad)}.fibn.hit{fill:var(--okb);stroke:var(--ok)}.fibn.cur{fill:var(--y)}
+.tab{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tab .btn.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;font-size:15px}.opt.c{background:var(--okb);border-color:var(--ok)}.opt.w{background:var(--badb);border-color:var(--bad)}
+.bars{display:grid;grid-template-columns:70px 1fr 90px;gap:6px 10px;align-items:center;font-size:13px}.bars .b{height:14px;border-radius:5px}
+.hint{color:var(--mut);font-size:13px}
+</style></head><body>
+<header><h1>🖼️ Slide 02 – visual walkthrough</h1><button class="btn" id="prev">◀ Back</button><button class="btn pri" id="next">Next ▶</button><div id="bar"><i></i></div><span id="cnt" class="hint"></span><button class="btn" id="theme">🌓</button></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.documentElement.dataset.t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+$('#theme').onclick=()=>document.documentElement.dataset.t=document.documentElement.dataset.t==='dark'?'light':'dark';
+const L=(s,cls='')=>[...s].map(c=>'<span class="lt '+cls+'">'+esc(c)+'</span>').join('');
+const S=[];const add=(part,pages,title,sub,html,init)=>S.push({part,pages,title,sub,html,init});
+
+/* ---------- 1 big picture ---------- */
+add('A · Dynamic programming','p. 1–2','The big picture','Where this deck sits in the course',`
+<div class="flow"><div class="node">Deck 02<br>Dynamic programming<br>+ edit distance</div><span class="arrow">→</span><div class="node">Deck 03<br>DTW<br>(signals)</div><span class="arrow">→</span><div class="node">Deck 04<br>Viterbi<br>(HMM)</div><span class="arrow">→</span><div class="node">Deck 12<br>Forced alignment<br>+ CTC</div></div>
+<div class="say"><b>One idea, four times:</b> fill a table cell by cell, each cell looks at 2–3 neighbours. Learn it here with words (edit distance) and you already know DTW, Viterbi and CTC.</div>
+<div class="box"><b>This deck in 3 sentences</b><ol><li>Dynamic programming = solve small problems once, write the answer down, reuse it.</li><li>Edit distance = how many typing mistakes separate two words.</li><li>Needleman–Wunsch = the same table, but with scores for DNA.</li></ol></div>`);
+
+/* ---------- 2 what is DP ---------- */
+add('A · Dynamic programming','p. 3','What is dynamic programming?','Three bullets, one picture: "never solve the same puzzle twice"',`
+<div class="cols"><div class="box"><h3>❌ Without a notebook</h3><p>Someone asks you "what is 23 × 17?" ten times. You recompute it ten times.</p><div class="big">🧮🧮🧮🧮🧮</div></div><div class="box"><h3>✅ With a notebook (DP)</h3><p>You compute it once, write <code>23×17 = 391</code> in the notebook, and look it up afterwards.</p><div class="big">📓➡️✅</div></div></div>
+<div class="box"><b>The three bullets on the slide, in order:</b><br>1️⃣ It solves an <b>optimisation problem</b> (find the <i>best</i> thing).<br>2️⃣ It <b>divides</b> the problem into smaller sub-problems.<br>3️⃣ It <b>saves</b> intermediate results in a table.</div>
+<div class="ex"><b>Example: stairs.</b> You may climb 1 or 2 steps. Ways to reach step n = ways(n−1) + ways(n−2). Table: 1, 1, 2, 3, 5, 8… each entry computed once from the two before it.<div class="row" style="margin-top:8px">${[1,1,2,3,5,8].map((v,i)=>'<span class="lt m">'+v+'</span>').join('')}<span class="hint">steps 0 → 5</span></div></div>`);
+
+/* ---------- 3 bellman ---------- */
+add('A · Dynamic programming','p. 4','Where the name comes from','Richard Bellman and a funny word choice',`
+<div class="box" style="font-size:1.05em"><div class="row"><span class="big">👴</span><div><b>Richard Bellman</b>, 1950s, working for the US military research world.</div></div>
+<p>The Secretary of Defense hated the word <b>"research"</b>. So Bellman needed a harmless name for his mathematics.</p>
+<div class="flow"><div class="node">"research" ❌</div><span class="arrow">→</span><div class="node">"programming" ✔️<br><small>(= planning in stages)</small></div><span class="arrow">+</span><div class="node">"dynamic" ✔️<br><small>(= multistage)</small></div></div>
+<p class="hint">"…something not even a Congressman could object to."</p></div>
+<div class="mem"><b>Remember:</b> "programming" here does <u>not</u> mean writing code. It means <i>planning</i>, like "linear programming".</div>`);
+
+/* ---------- 4 principle ---------- */
+add('A · Dynamic programming','p. 5','The principle of optimality','The best whole is made of best parts',`
+<svg viewBox="0 0 520 220" width="100%" style="max-width:620px">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g stroke="var(--mut)" stroke-width="2" fill="none" color="var(--mut)"><path d="M70 110 C140 40 200 40 250 110" marker-end="url(#ar)" stroke="var(--ok)" stroke-width="5"/><path d="M70 110 C140 180 200 180 250 110" marker-end="url(#ar)"/><path d="M290 110 L440 110" marker-end="url(#ar)" stroke="var(--ok)" stroke-width="5"/></g>
+<g font-size="14" fill="var(--fg)" text-anchor="middle"><circle cx="50" cy="110" r="24" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/><text x="50" y="115">A</text><circle cx="270" cy="110" r="24" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/><text x="270" y="115">B</text><circle cx="470" cy="110" r="24" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/><text x="470" y="115">C</text>
+<text x="160" y="42" fill="var(--ok)">A→B: 4  (best)</text><text x="160" y="200">A→B: 7</text><text x="365" y="98" fill="var(--ok)">B→C: 3</text></g></svg>
+<div class="box">Best A→C goes through B. Best A→C = <b>4 + 3 = 7</b>. The A→B part <u>must</u> be the cheapest A→B route (4, not 7).<br><b>Why?</b> If a cheaper A→B existed, swapping it in would make the whole trip cheaper, so the trip was not the best.</div>
+<div class="say">This is exactly why, in a table, we can <b>throw away</b> every route into a cell except the best one.</div>`);
+
+/* ---------- 5 recipe ---------- */
+add('A · Dynamic programming','p. 6','The recipe: 4 steps','The same four steps every time',`
+<div class="flow">${['1 Smallest problems<br>solve directly','2 Store them<br>in a table','3 Combine into<br>bigger problems','4 Backtrace<br>(which choice won?)'].map((t,i)=>'<div class="node">'+t+'</div>'+(i<3?'<span class="arrow">→</span>':'')).join('')}</div>
+<div class="ex"><b>Edit distance as the 4 steps:</b><br>1️⃣ Smallest problem: turn <i>nothing</i> into <i>nothing</i> (cost 0), nothing into 3 letters (cost 3).<br>2️⃣ Table <code>D[i][j]</code> = cost for the first i and j letters.<br>3️⃣ Fill each cell from its 3 neighbours.<br>4️⃣ Walk back from the corner to read the actual edits.</div>
+<div class="mem"><b>Exam answer:</b> "sub-problem → base cases → recurrence → fill order → answer cell → backtrace → complexity".</div>`);
+
+/* ---------- 6-8 fibonacci ---------- */
+add('A · Dynamic programming','p. 7–8','Fibonacci and the problem','The naive code is right but terribly slow',`
+<div class="cols"><div><pre>def fib(n):
+    if n == 0: return 0
+    elif n == 1: return 1
+    else: return fib(n-1) + fib(n-2)</pre><p>F(n) = F(n−1) + F(n−2) with F(0)=0, F(1)=1<br>0, 1, 1, 2, 3, 5, 8, 13, 21 …</p><p>Each call makes <b>two more calls</b>, so the work roughly doubles every time n grows by 1.</p></div>
+<div><h3>Calls the naive code makes</h3><div class="bars" id="fcalls"></div><p class="hint">fib(30) needs 2.7 million calls to compute something that needs 30 additions.</p></div></div>`,
+()=>{const d=[[5,15],[10,177],[20,21891],[30,2692537]];$('#fcalls').innerHTML=d.map(([n,c])=>'<span>fib('+n+')</span><div class="b" style="background:var(--bad);width:'+Math.max(2,Math.log10(c)/6.5*100)+'%"></div><b>'+c.toLocaleString()+'</b>').join('')+'<span></span><span class="hint">(log scale bars)</span><span></span>'});
+
+/* fib tree */
+function fibTree(n){let id=0;const mk=k=>{const nd={id:id++,n:k,ch:[]};if(k>1){nd.ch=[mk(k-1),mk(k-2)]}return nd};return mk(n)}
+function layout(nd,d=0,st={x:0}){if(!nd.ch.length){nd.x=st.x++;}else{nd.ch.forEach(c=>layout(c,d+1,st));nd.x=(nd.ch[0].x+nd.ch[nd.ch.length-1].x)/2}nd.y=d;return nd}
+function flat(nd,a=[]){a.push(nd);nd.ch.forEach(c=>flat(c,a));return a}
+function markDup(root,memo){const seen=new Set();(function go(nd,dead){if(dead){nd.state='dead'}else if(seen.has(nd.n)){nd.state=memo?'hit':'dup';nd.ch.forEach(c=>go(c,true));return}else{seen.add(nd.n)}nd.ch.forEach(c=>go(c,dead&&true))})(root,false)}
+function drawTree(el,mode,cur){const root=layout(fibTree(5));const all0=flat(root);all0.forEach(x=>x.state='');
+ if(mode>=1)markDup(root,mode===2);
+ const vis=mode===2?all0.filter(x=>x.state!=='dead'):all0;const W=64,H=64;const maxx=Math.max(...all0.map(x=>x.x));
+ let svg='<svg viewBox="-30 -20 '+((maxx+1)*W+40)+' 360" width="100%" style="max-width:720px"><g stroke="var(--mut)" stroke-width="1.5">';
+ vis.forEach(nd=>nd.ch.forEach(c=>{if(vis.includes(c)&&!(mode===2&&nd.state==='hit'))svg+='<line x1="'+nd.x*W+'" y1="'+(nd.y*H+16)+'" x2="'+c.x*W+'" y2="'+(c.y*H)+'" '+(c.state==='dead'||c.state==='dup'?'opacity=".35"':'')+'/>'}));svg+='</g>';
+ vis.forEach(nd=>{const cls=nd.state==='dup'?'dup':nd.state==='hit'?'hit':'';svg+='<g><rect class="fibn '+cls+'" x="'+(nd.x*W-24)+'" y="'+(nd.y*H-12)+'" width="48" height="30" rx="8" '+(nd.state==='dead'?'opacity=".35"':'')+'/><text x="'+nd.x*W+'" y="'+(nd.y*H+8)+'" text-anchor="middle" font-size="14" fill="var(--fg)" '+(nd.state==='dead'?'opacity=".5"':'')+'>F('+nd.n+')</text>'+((nd.state==='dup'||nd.state==='dead')?'<text x="'+nd.x*W+'" y="'+(nd.y*H+10)+'" text-anchor="middle" font-size="30" fill="var(--bad)" opacity=".85">✕</text>':'')+'</g>'});
+ el.innerHTML=svg+'</svg>';
+ const total=all0.length,uniq=new Set(all0.map(x=>x.n)).size;return {total,uniq,shown:vis.length}}
+add('A · Dynamic programming','p. 9–11','Spotting the wasted work','The red crosses animation, made interactive',`
+<div class="tab" id="ft"><button class="btn on" data-m="0">1 · Full call tree</button><button class="btn" data-m="1">2 · Mark repeats ✕</button><button class="btn" data-m="2">3 · Reuse answers (memo)</button></div>
+<div id="ftree"></div><div class="box" id="fnote"></div>
+<div class="say">Look at the right-hand <b>F(3)</b>: the whole sub-tree below it is an exact copy of the left-hand one. Everything with ✕ is <b>wasted work</b>. In view 3, those spots just read the answer from the notebook (green) and their children disappear.</div>`,
+()=>{const upd=m=>{$$('#ft .btn').forEach(b=>b.classList.toggle('on',+b.dataset.m===m));const r=drawTree($('#ftree'),m);$('#fnote').innerHTML=m===0?'<b>'+r.total+' function calls</b> to compute F(5).':m===1?'Only <b>'+r.uniq+' different values</b> (F(0)…F(5)) but <b>'+r.total+' calls</b>: the rest is repeated work.':'With memoization: <b>'+r.shown+' boxes</b> are visited (green = answer read from memory) and only <b>'+r.uniq+'</b> values are actually computed.'};$$('#ft .btn').forEach(b=>b.onclick=()=>upd(+b.dataset.m));upd(0)});
+
+/* memo stepper */
+add('A · Dynamic programming','p. 12','Memoization step by step','The "notebook" fills up while the recursion runs',`
+<div class="row"><button class="btn pri" id="mstep">Step ▶</button><button class="btn" id="mreset">Reset</button><span class="hint" id="mmsg"></span></div>
+<div class="cols"><div class="box"><b>What the code does (log)</b><div id="mlog" style="font:13px ui-monospace,monospace;line-height:1.7"></div></div><div class="box"><b>📓 memo dictionary</b><div id="mdict" class="row"></div><p class="hint">Entries are stored when a call finishes.</p></div></div>
+<div class="say"><b>Rule:</b> before computing, look in the dictionary. After computing, write the result into it.</div>`,
+()=>{const ev=[];const memo={};(function f(n,d){ev.push({t:'call',n,d});if(n in memo){ev.push({t:'hit',n,d,v:memo[n]});return memo[n]}let r=n<2?n:f(n-1,d+1)+f(n-2,d+1);memo[n]=r;ev.push({t:'store',n,d,v:r});return r})(5,0);
+ let k=0;const render=()=>{const dict={};$('#mlog').innerHTML=ev.slice(0,k).map((e,i)=>{if(e.t==='store')dict[e.n]=e.v;const pad='&nbsp;'.repeat(e.d*3);const last=i===k-1?'background:var(--y);color:#000;border-radius:4px;padding:0 4px':'';return '<div style="'+last+'">'+pad+(e.t==='call'?'fib('+e.n+') called':e.t==='hit'?'<span style="color:var(--ok)">fib('+e.n+') ✔ found in memo → '+e.v+'</span>':'fib('+e.n+') = '+e.v+' → stored')+'</div>'}).join('');
+ ev.slice(0,k).forEach(e=>{if(e.t==='store')dict[e.n]=e.v});$('#mdict').innerHTML=Object.entries(dict).map(([n,v])=>'<span class="lt m" style="width:auto;padding:0 8px">'+n+' → '+v+'</span>').join('')||'<span class="hint">(empty)</span>';
+ $('#mmsg').textContent=k+' / '+ev.length+' events'+(k===ev.length?' · done: fib(5) = 5, cache hits: '+ev.filter(e=>e.t==='hit').length:'')};
+ $('#mstep').onclick=()=>{if(k<ev.length)k++;render()};$('#mreset').onclick=()=>{k=0;render()};render()});
+
+/* complexity */
+add('A · Dynamic programming','p. 13','The memoized code and its cost','Why it becomes O(n)',`
+<pre>def fib_dynamic(n, memo={}):
+    if n in memo:            # ① look in the notebook
+        return memo[n]
+    if n == 0: return 0      # ② base cases
+    elif n == 1: return 1
+    else:
+        memo[n] = fib_dynamic(n-1, memo) + fib_dynamic(n-2, memo)   # ③ compute once, ④ store
+        return memo[n]</pre>
+<div class="cols"><div class="box"><h3>⏱ Time: O(n)</h3><p>Each value 0…n is <b>computed once</b>. Every other request is a quick look-up.</p></div><div class="box"><h3>💾 Space: O(n)</h3><p>The dictionary stores n+1 numbers.</p></div></div>
+<div class="ex"><b>Calls for fib(30):</b> naive 2,692,537 vs memoized ≈ 59 calls (31 stored values + look-ups). From millions to dozens.</div>
+<div class="mem"><b>Small Python trap:</b> <code>memo={}</code> as a default argument is created once and shared by all calls. Here it helps; in general it's a classic bug source.</div>`);
+
+/* ---------- B hamming ---------- */
+add('B · Hamming vs edit distance','p. 14','DNA: why we compare strings','A, C, G, T and three kinds of mutation',`
+<div class="box"><div class="row"><span class="lbl">original</span>${L('ACGTTA')}</div>
+<div class="row"><span class="lbl">substitution</span>${L('AC')}${L('C','s')}${L('TTA')}<span class="hint">one letter replaced</span></div>
+<div class="row"><span class="lbl">insertion</span>${L('ACG')}${L('A','g')}${L('TTA')}<span class="hint">one letter added</span></div>
+<div class="row"><span class="lbl">deletion</span>${L('ACGT')}${L('A')}<span class="hint">one T lost</span></div></div>
+<div class="say">Biologists ask: "how many such events separate these two DNA strands?" That count is the <b>edit distance</b>.</div>`);
+
+add('B · Hamming vs edit distance','p. 15–16','Hamming distance','Spot-the-difference on equal-length strings',`
+<div class="row"><input id="h1" type="text" value="karolin"><input id="h2" type="text" value="kathrin"></div><div id="hout"></div>
+<pre>def hamming_distance(s1, s2):
+    if len(s1) != len(s2): raise ValueError("Strings must be of the same length")
+    return sum(el1 != el2 for el1, el2 in zip(s1, s2))</pre>
+<div class="mem"><b>Limitation (the slide's last line):</b> works only for equal lengths, and an inserted letter shifts everything after it, so Hamming over-counts. See the next pages.</div>`,
+()=>{const u=()=>{const a=$('#h1').value,b=$('#h2').value;if(a.length!==b.length){$('#hout').innerHTML='<div class="box bad" style="color:var(--bad)">⚠️ Different lengths ('+a.length+' vs '+b.length+') → Hamming distance is undefined (the code raises ValueError).</div>';return}let n=0;const r1=[...a].map((c,i)=>{const d=c!==b[i];if(d)n++;return '<span class="lt '+(d?'x':'m')+'">'+esc(c)+'</span>'}).join(''),r2=[...b].map((c,i)=>'<span class="lt '+(c!==a[i]?'x':'m')+'">'+esc(c)+'</span>').join('');$('#hout').innerHTML='<div class="box"><div>'+r1+'</div><div>'+r2+'</div><p><b>Hamming distance = '+n+'</b> (red = positions that differ)</p></div>'};$('#h1').oninput=$('#h2').oninput=u;u()});
+
+/* levenshtein ops */
+const OPS=[['kitten','Start'],['sitten','① substitute k → s'],['sittin','② substitute e → i'],['sitting','③ insert g at the end']];
+add('B · Hamming vs edit distance','p. 17','Edit (Levenshtein) distance','Three allowed moves, each costs 1',`
+<div class="cols"><div class="box"><span class="chip c-i">insertion</span> add a letter<br><small>cat → cart</small></div><div class="box"><span class="chip c-d">deletion</span> remove a letter<br><small>cart → cat</small></div></div><div class="box"><span class="chip c-s">substitution</span> change a letter<br><small>cat → cut</small></div>
+<div class="box"><b>kitten → sitting</b><div class="row"><button class="btn pri" id="ostep">Next edit ▶</button><button class="btn" id="oreset">Reset</button></div><div id="oview"></div></div>
+<div class="mem"><b>Edit distance = the smallest number of edits.</b> kitten ↔ sitting = <b>3</b>.</div>`,
+()=>{let k=0;const show=()=>{$('#oview').innerHTML=OPS.slice(0,k+1).map(([w,t],i)=>{let h='';if(i===0)h=L(w);else{const p=OPS[i-1][0];h=[...w].map((c,j)=>'<span class="lt '+(j>=p.length||c!==p[j]?'s':'')+'">'+c+'</span>').join('')}return '<div class="row">'+h+'<span class="hint">'+t+'</span></div>'}).join('')};$('#ostep').onclick=()=>{if(k<OPS.length-1)k++;show()};$('#oreset').onclick=()=>{k=0;show()};show()});
+
+/* quiz + dna example */
+add('B · Hamming vs edit distance','p. 18–20','Edit vs Hamming: the DNA example','Hamming says 10, edit distance says 2',`
+<div class="box"><div class="hint">Slide example (X = original, Y = target)</div>
+<div class="row"><span class="lbl">X</span>${L('GCGTATGCGGCTAACGC')}</div><div class="row"><span class="lbl">Y</span>${L('GCTATGCGGCTATACGC')}</div></div>
+<div class="cols"><div class="box"><h3>Hamming: compare position by position</h3><div id="dna1"></div><p><b>10 of 17 differ</b> 😬</p></div><div class="box"><h3>Edit: allow 1 delete + 1 insert</h3><div id="dna2"></div><p><b>only 2 edits</b> 😀</p></div></div>
+<div class="ex"><b>The two edits:</b> ① <span class="chip c-d">delete</span> the 3rd letter G of X → GCTATGCGGCTAACGC ② <span class="chip c-i">insert</span> T between the two A's of "AAC" → GCTATGCGGCTATACGC = Y ✔️</div>
+<div class="say"><b>Why?</b> Y is X shifted by one position. After one deletion everything lines up again. Hamming can't see that. Therefore <b>edit distance ≤ Hamming distance</b> (Hamming is the "upper bound").</div>`,
+()=>{const X='GCGTATGCGGCTAACGC',Y='GCTATGCGGCTATACGC';$('#dna1').innerHTML=[...X].map((c,i)=>'<span class="lt '+(c!==Y[i]?'x':'m')+'" style="width:26px">'+c+'</span>').join('')+'<br>'+[...Y].map((c,i)=>'<span class="lt '+(c!==X[i]?'x':'m')+'" style="width:26px">'+c+'</span>').join('');
+ const A='GC-GTATGCGGCTA-AC GC'.replace(' ','');const a1='GCGTATGCGGCTA-ACGC',b1='GC-TATGCGGCTATACGC';
+ const row=(s,o)=>[...s].map((c,i)=>'<span class="lt '+(c==='-'?'g':s[i]===o[i]?'m':'x')+'" style="width:26px">'+c+'</span>').join('');$('#dna2').innerHTML=row(a1,b1)+'<br>'+row(b1,a1)});
+
+/* ---------- C levenshtein ---------- */
+add('C · The Levenshtein algorithm','p. 21','From guessing to an algorithm','Think in prefixes',`
+<div class="box"><p>For two strings you can't just guess the edits. Instead ask a <b>smaller</b> question for <b>every pair of prefixes</b>:</p><div class="big" style="font-size:1.4em">"cheapest way to turn the first <b>i</b> letters of x into the first <b>j</b> letters of y?"</div>
+<div id="pref"></div></div>
+<div class="say">The table's cell <code>D[i][j]</code> stores that answer. The corner cell is the answer for the whole strings.</div>`,
+()=>{const x='Sunday',y='Saturday';let h='<table class="dp"><tr><td class="h"></td>'+['ε',...y].map(c=>'<td class="h">'+c+'</td>').join('')+'</tr>';['ε',...x].forEach((c,i)=>{h+='<tr><td class="h">'+c+'</td>'+[...Array(y.length+1)].map((_,j)=>'<td class="'+(i===3&&j===4?'cur':'')+'" style="font-size:11px">'+(i===3&&j===4?'D[3][4]':'')+'</td>').join('')+'</tr>'});$('#pref').innerHTML=h+'</table><p class="hint">Orange cell = D[3][4]: turn "Sun" (3 letters) into "Satu" (4 letters).</p>'});
+
+add('C · The Levenshtein algorithm','p. 22','The recurrence: one cell, three neighbours','The whole algorithm in one picture',`
+<div class="cols"><div><table class="dp big" style="margin:auto"><tr><td class="d">D[i−1][j−1]<br><small>diagonal</small></td><td class="u">D[i−1][j]<br><small>above</small></td></tr><tr><td class="l">D[i][j−1]<br><small>left</small></td><td class="cur">D[i][j]<br><small>?</small></td></tr></table>
+</div>
+<div class="box"><span class="chip c-m">diagonal</span> match (+0) or substitute (+1)<br><span class="chip c-d">above</span> delete a letter (+1)<br><span class="chip c-i">left</span> insert a letter (+1)<p><b>D[i][j] = the smallest of the three.</b></p><p class="hint">Borders: D[i][0]=i (delete i letters), D[0][j]=j (insert j letters).</p></div></div>
+<div class="box"><b>🧮 Try it</b><div class="row">diagonal <input id="rd" type="number" value="0" style="width:60px"> above <input id="ru" type="number" value="1" style="width:60px"> left <input id="rl" type="number" value="1" style="width:60px"> <label><input type="checkbox" id="req"> letters equal (xᵢ = yⱼ)</label></div><div id="rout"></div></div>
+<div class="mem">Cost O(n·m): (n+1)(m+1) cells × 3 look-ups.</div>`,
+()=>{const u=()=>{const d=+$('#rd').value,a=+$('#ru').value,l=+$('#rl').value,eq=$('#req').checked;const c=[['diagonal',d+(eq?0:1),'diag'],['above',a+1],['left',l+1]];const m=Math.min(c[0][1],c[1][1],c[2][1]);$('#rout').innerHTML='diagonal: '+d+' + '+(eq?0:1)+' = <b>'+c[0][1]+'</b> · above: '+a+' + 1 = <b>'+c[1][1]+'</b> · left: '+l+' + 1 = <b>'+c[2][1]+'</b><br>➡️ <span class="chip c-m">D[i][j] = '+m+'</span>'};['rd','ru','rl','req'].forEach(i=>$('#'+i).oninput=u);u()});
+
+/* generic dp stepper */
+function dpWidget(root,cfg){
+ const el=root;el.innerHTML=`<div class="row">${cfg.inputs}<button class="btn" data-a="go">Load</button></div>
+ <div class="row"><button class="btn" data-a="reset">⏮ Reset</button><button class="btn pri" data-a="step">Next cell ▶</button><button class="btn" data-a="play">⏵ Play</button><button class="btn" data-a="all">Fill all</button><button class="btn" data-a="trace" disabled>🔍 Backtrace</button></div>
+ <div class="legend"><span><i style="background:var(--wr)"></i>current cell</span><span><i style="background:var(--ok)"></i>diagonal</span><span><i style="background:var(--bad)"></i>above</span><span><i style="background:var(--blue)"></i>left</span><span><i style="background:var(--y)"></i>backtrace path</span></div>
+ <div class="tb"></div><div class="box ex-msg" style="min-height:70px"></div><div class="edits"></div>`;
+ let st=null,timer=null;
+ const q=s=>$(s,el);
+ function init(){const p=cfg.parse(el);st={...p,k:0,path:null,cells:[]};
+  const n=st.a.length,m=st.b.length;st.D=Array.from({length:n+1},()=>Array(m+1).fill(null));st.info={};
+  for(let i=0;i<=n;i++)st.D[i][0]=cfg.border(i);for(let j=0;j<=m;j++)st.D[0][j]=cfg.border(j);
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)st.cells.push([i,j]);
+  q('[data-a=trace]').disabled=true;q('.edits').innerHTML='';render()}
+ function compute(i,j){const c=cfg.cands(st,i,j);const best=cfg.pick(c);st.D[i][j]=best.val;st.info[i+','+j]={c,best};return {c,best}}
+ function render(cur){const n=st.a.length,m=st.b.length;let h='<table class="dp"><tr><td class="h"></td><td class="h">ε</td>'+[...st.b].map(c=>'<td class="h">'+esc(c)+'</td>').join('')+'</tr>';
+  for(let i=0;i<=n;i++){h+='<tr><td class="h">'+(i?esc(st.a[i-1]):'ε')+'</td>';for(let j=0;j<=m;j++){let cls='',v=st.D[i][j];if(cur&&cur[0]===i&&cur[1]===j)cls='cur';
+   else if(cur){if(cur[0]-1===i&&cur[1]-1===j)cls='d';else if(cur[0]-1===i&&cur[1]===j)cls='u';else if(cur[0]===i&&cur[1]-1===j)cls='l'}
+   if(st.path&&st.path.some(p=>p[0]===i&&p[1]===j))cls='path';h+='<td class="'+cls+(v===null?' emp':'')+'">'+(v===null?'':v)+'</td>'}h+='</tr>'}
+  q('.tb').innerHTML=h+'</table>'}
+ function stepOne(){if(st.k>=st.cells.length)return false;const [i,j]=st.cells[st.k++];const r=compute(i,j);render([i,j]);q('.ex-msg').innerHTML=cfg.explain(st,i,j,r)+'<div class="hint" style="margin-top:6px">cell '+st.k+' of '+st.cells.length+'</div>';if(st.k===st.cells.length){q('[data-a=trace]').disabled=false;q('.ex-msg').innerHTML+='<br>✅ <b>Finished.</b> '+cfg.final(st)}return true}
+ function all(){clearInterval(timer);while(st.k<st.cells.length){const [i,j]=st.cells[st.k++];compute(i,j)}render();q('[data-a=trace]').disabled=false;q('.ex-msg').innerHTML='✅ <b>Filled.</b> '+cfg.final(st)}
+ function trace(){const n=st.a.length,m=st.b.length;let i=n,j=m;const path=[[i,j]],ops=[];
+  while(i>0||j>0){let mv;if(i>0&&j>0&&st.info[i+','+j]){const b=st.info[i+','+j];mv=cfg.back(st,i,j)}else if(i>0){mv={t:'del',di:1,dj:0}}else{mv={t:'ins',di:0,dj:1}}
+   mv.a=st.a[i-1];mv.b=st.b[j-1];ops.push({...mv,i,j});i-=mv.di;j-=mv.dj;path.push([i,j])}
+  st.path=path;render();ops.reverse();q('.edits').innerHTML='<div class="box"><b>Reading the path from the start gives the edits</b><div id="ed"></div></div>';
+  const CH={m:['c-m','match'],s:['c-s','substitute'],ins:['c-i',cfg.insName],del:['c-d',cfg.delName]};
+  q('#ed').innerHTML=ops.map(o=>{const ch=CH[o.t];const l=o.t==='ins'?st.b[o.j-1]:o.t==='del'?st.a[o.i-1]:o.t==='m'?st.a[o.i-1]:st.a[o.i-1]+'→'+st.b[o.j-1];return '<span class="chip '+ch[0]+'">'+ch[1]+' '+esc(l)+'</span>'}).join('')+'<p>'+cfg.traceNote(ops)+'</p>';}
+ el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;if(a==='go'||a==='reset'){clearInterval(timer);init()}if(a==='step')stepOne();if(a==='all')all();if(a==='trace')trace();if(a==='play'){clearInterval(timer);timer=setInterval(()=>{if(!stepOne())clearInterval(timer)},600)}});
+ init();}
+const lev={
+ inputs:'from (rows) <input type="text" data-k="a" value="Sunday"> to (columns) <input type="text" data-k="b" value="Saturday">',
+ parse:el=>({a:$('[data-k=a]',el).value,b:$('[data-k=b]',el).value}),border:i=>i,
+ cands:(st,i,j)=>{const eq=st.a[i-1]===st.b[j-1];return[{t:eq?'m':'s',from:'diag',val:st.D[i-1][j-1]+(eq?0:1),base:st.D[i-1][j-1],add:eq?0:1},{t:'del',from:'up',val:st.D[i-1][j]+1,base:st.D[i-1][j],add:1},{t:'ins',from:'left',val:st.D[i][j-1]+1,base:st.D[i][j-1],add:1}]},
+ pick:c=>c.reduce((p,x)=>x.val<p.val?x:p),
+ explain:(st,i,j,r)=>{const eq=st.a[i-1]===st.b[j-1];const [d,u,l]=r.c;return '<b>Cell ('+st.a[i-1]+', '+st.b[j-1]+')</b> – letters '+(eq?'<b>equal</b>':'<b>different</b>')+'.<br><span class="chip c-m">diagonal</span> '+d.base+' + '+d.add+' = '+d.val+' &nbsp; <span class="chip c-d">above</span> '+u.base+' + 1 = '+u.val+' &nbsp; <span class="chip c-i">left</span> '+l.base+' + 1 = '+l.val+'<br>➡️ smallest = <b>'+r.best.val+'</b>'},
+ final:st=>'Edit distance = <b>'+st.D[st.a.length][st.b.length]+'</b>. Now press Backtrace.',
+ back:(st,i,j)=>{const c=lev.cands(st,i,j);const best=st.D[i][j];const d=c[0];if(d.val===best)return{t:d.t,di:1,dj:1};if(c[1].val===best)return{t:'del',di:1,dj:0};return{t:'ins',di:0,dj:1}},
+ insName:'insert (a letter of the target)',delName:'delete (a letter of the start)',
+ traceNote:ops=>'Total edits = <b>'+ops.filter(o=>o.t!=='m').length+'</b> (matches cost 0). Several equal paths can exist when there are ties.'};
+add('C · The Levenshtein algorithm','p. 23–24','Filling the table: Saturday ↔ Sunday','Watch every cell being computed (try your own words too)',`<div id="levw"></div>
+<div class="mem"><b>Sanity checks:</b> neighbouring cells never differ by more than 1; the first row/column are 0,1,2,3…; the bottom-right corner is the answer (here <b>3</b>).</div>`,()=>dpWidget($('#levw'),lev));
+add('C · The Levenshtein algorithm','p. 25–26','Backtrace: reading the edits','Press "Fill all" then "Backtrace" in the widget on the previous page, or here',`<div class="box">Follow the same neighbour that gave each minimum:
+<div class="flow" style="margin:10px 0"><span class="chip c-m">↖ diagonal = match / substitute</span><span class="chip c-d">↑ up = delete</span><span class="chip c-i">← left = insert</span></div></div>
+<div id="levw2"></div>
+<div class="ex"><b>Sunday → Saturday reads (rows → columns):</b> S ✓ · <span class="chip c-i">insert a</span> <span class="chip c-i">insert t</span> · u ✓ · <span class="chip c-s">n → r</span> · d ✓ a ✓ y ✓ → 2 insertions + 1 substitution = <b>3</b>.<br>Going the other way (Saturday → Sunday) the same path reads: 2 deletions + 1 substitution (r → n). Same cost, mirrored moves.</div>`,()=>{dpWidget($('#levw2'),lev);$('#levw2 [data-a=all]').click();setTimeout(()=>$('#levw2 [data-a=trace]').click(),50)});
+
+/* ---------- D NW ---------- */
+add('D · Needleman–Wunsch','p. 27–29','Needleman–Wunsch: edit distance for biologists','Scores instead of costs, maximise instead of minimise',`
+<table class="dp" style="display:table;width:100%"><tr><td class="h"></td><td class="h" style="width:auto">Levenshtein</td><td class="h" style="width:auto">Needleman–Wunsch</td></tr>
+<tr><td class="h">measures</td><td style="width:auto">distance (small = similar)</td><td style="width:auto">similarity score (big = similar)</td></tr><tr><td class="h">match</td><td style="width:auto">cost 0</td><td style="width:auto">reward, e.g. <b>+1</b></td></tr><tr><td class="h">mismatch</td><td style="width:auto">cost 1</td><td style="width:auto">penalty, e.g. <b>−1</b></td></tr><tr><td class="h">gap</td><td style="width:auto">cost 1</td><td style="width:auto">penalty <b>g</b>, e.g. <b>−2</b></td></tr><tr><td class="h">operator</td><td style="width:auto"><b>min</b></td><td style="width:auto"><b>max</b></td></tr></table>
+<div class="box"><b>"Global" alignment</b> = both whole sequences are lined up end to end.<div class="row">${L('AATGC','')}<br></div><div class="row">${L('A')}${L('_','g')}${L('TGC')}<span class="hint">_ = gap: the second A has no partner</span></div></div>
+<div class="say">Biology uses different penalties because a gap (insertion/deletion) and a point mutation are different events. Origin: proteins and DNA, Needleman &amp; Wunsch, 1970.</div>`);
+
+add('D · Needleman–Wunsch','p. 30','The NW recurrence','Same picture as Levenshtein – with scores and max',`
+<div class="cols"><div><table class="dp big" style="margin:auto"><tr><td class="d" style="width:150px;height:70px;font-size:13px">M[i−1][j−1] + s(aᵢ,bⱼ)<br><small>diagonal: match/mismatch</small></td><td class="u" style="width:150px;height:70px;font-size:13px">M[i−1][j] + g<br><small>above: gap</small></td></tr><tr><td class="l" style="width:150px;height:70px;font-size:13px">M[i][j−1] + g<br><small>left: gap</small></td><td class="cur" style="width:150px;height:70px;font-size:13px">M[i][j] = <b>max</b> of the three</td></tr></table></div>
+<div class="box"><b>Start:</b> M[0][0]=0, M[i][0]=M[i−1][0]+g, M[0][j]=M[0][j−1]+g<br><b>s(c,d)</b> = +1 if c=d, else −1 (here)<br><b>g</b> = gap penalty, negative (−2 here)<p class="hint">"Linear gap penalty": every gap letter costs the same. Real tools use "affine" (opening costs more than extending).</p></div></div>
+<div class="mem">Only three things changed vs. Levenshtein: <b>max</b>, <b>score function s</b>, <b>gap penalty g</b>.</div>`);
+
+const nw={
+ inputs:'a (rows) <input type="text" data-k="a" value="ATGC" size="8"> b (columns) <input type="text" data-k="b" value="AATGC" size="8"> match <input type="number" data-k="m" value="1" style="width:55px"> mismatch <input type="number" data-k="x" value="-1" style="width:55px"> gap <input type="number" data-k="g" value="-2" style="width:55px">',
+ parse:el=>({a:$('[data-k=a]',el).value,b:$('[data-k=b]',el).value,m:+$('[data-k=m]',el).value,x:+$('[data-k=x]',el).value,g:+$('[data-k=g]',el).value}),
+ get border(){return null},
+ cands:(st,i,j)=>{const eq=st.a[i-1]===st.b[j-1],s=eq?st.m:st.x;return[{t:eq?'m':'s',from:'diag',val:st.D[i-1][j-1]+s,base:st.D[i-1][j-1],add:s},{t:'del',from:'up',val:st.D[i-1][j]+st.g,base:st.D[i-1][j],add:st.g},{t:'ins',from:'left',val:st.D[i][j-1]+st.g,base:st.D[i][j-1],add:st.g}]},
+ pick:c=>c.reduce((p,x)=>x.val>p.val?x:p),
+ explain:(st,i,j,r)=>{const eq=st.a[i-1]===st.b[j-1];const [d,u,l]=r.c;const f=v=>v>=0?'+ '+v:'− '+(-v);return '<b>Cell ('+st.a[i-1]+', '+st.b[j-1]+')</b> – letters '+(eq?'match':'mismatch')+'.<br><span class="chip c-m">diagonal</span> '+d.base+' '+f(d.add)+' = '+d.val+' &nbsp; <span class="chip c-d">above</span> '+u.base+' '+f(u.add)+' = '+u.val+' &nbsp; <span class="chip c-i">left</span> '+l.base+' '+f(l.add)+' = '+l.val+'<br>➡️ largest = <b>'+r.best.val+'</b>'},
+ final:st=>'Alignment score = <b>'+st.D[st.a.length][st.b.length]+'</b>. (Backtrace gives the alignment.)',
+ back:(st,i,j)=>{const c=nw.cands(st,i,j),best=st.D[i][j];if(c[0].val===best)return{t:c[0].t,di:1,dj:1};if(c[1].val===best)return{t:'del',di:1,dj:0};return{t:'ins',di:0,dj:1}},
+ insName:'gap in a',delName:'gap in b',
+ traceNote:ops=>{let A='',B='';ops.forEach(o=>{if(o.t==='ins'){A+='_';B+=o.b}else if(o.t==='del'){A+=o.a;B+='_'}else{A+=o.a;B+=o.b}});return 'Alignment:<br><div>'+[...A].map(c=>'<span class="lt '+(c==='_'?'g':'')+'">'+c+'</span>').join('')+'</div><div>'+[...B].map(c=>'<span class="lt '+(c==='_'?'g':'')+'">'+c+'</span>').join('')+'</div>'}};
+/* NW needs borders using g and trace letters: patch dpWidget usage via wrapper */
+function nwWidget(root){const cfg=Object.assign({},nw);cfg.border=function(i){return i*(cfg._g||0)};const p0=cfg.parse;cfg.parse=el=>{const p=p0(el);cfg._g=p.g;return p};
+ const oldTrace=cfg.traceNote;cfg.traceNote=ops=>oldTrace(ops);
+ // enrich ops with letters via back wrapper
+ const ob=cfg.back;cfg.back=(st,i,j)=>{const r=ob(st,i,j);r.a=st.a[i-1];r.b=st.b[j-1];return r};
+ dpWidget(root,cfg)}
+add('D · Needleman–Wunsch','p. 31–33','NW example: AATGC vs ATGC','Fill the matrix, then backtrace – change the scores and see what happens',`<div id="nww"></div>
+<div class="box"><b>About the slide's "3":</b> the slide's matrix has extra "," border symbols that match each other in the last cell, adding +1. The true alignment score here is <b>2</b> (four matches +4, one gap −2). The slide's traceback gives <code>AATGC / A_TGC</code>. Your widget may show <code>_ATGC / AATGC</code> instead: both score 2 (ties between equally good alignments are normal).</div>
+<div class="mem">Try gap = −1 or mismatch = 0 and watch the score and alignment change: that's how biologists tune the scoring.</div>`,()=>{nwWidget($('#nww'));});
+
+/* ---------- E ---------- */
+add('E · Exercise and recap','p. 34–35','Exercise and sources','What you are expected to build, and where to read more',`
+<div class="box"><b>📝 Exercise (page 34):</b> implement Hamming + Levenshtein in Python, no AI help, and output the edit operations (backtrace).<ul><li>☐ <code>hamming(s1, s2)</code> with the length check</li><li>☐ <code>levenshtein(s1, s2)</code> with the table</li><li>☐ backtrace → letters <code>m</code> (match) <code>s</code> <code>i</code> <code>d</code></li><li>☐ test: kitten/sitting = 3, Saturday/Sunday = 3, ''/abc = 3</li></ul><p class="hint">Notebooks: <code>exercises/02_edit_distance_exercise.ipynb</code> and the solution.</p></div>
+<div class="box"><b>📚 Sources (page 35):</b> Jurafsky &amp; Martin (SLP3) · Avik Das "A Graphical Introduction to Dynamic Programming" · Baeldung: Fibonacci top-down vs bottom-up · JHU notes on DP &amp; edit distance · Tavenard's DTW blog. <span class="hint">(All linked in the Resource Hub.)</span></div>`);
+
+const QZ=[['Why is naive fib(30) so slow?',['Python is slow','The same sub-problems are recomputed millions of times','Recursion is not allowed','The numbers get too big'],1],['Hamming vs edit distance (equal lengths):',['edit ≥ Hamming','edit ≤ Hamming','always equal','no relation'],1],['In the Levenshtein table a step from the LEFT cell means…',['deletion','insertion','match','substitution'],1],['Edit distance Saturday → Sunday?',['2','3','4','5'],1],['What changes from Levenshtein to Needleman–Wunsch?',['nothing','max instead of min, scores, gap penalty g','a 3-D table','recursion instead of a table'],1]];
+add('E · Exercise and recap','recap','One-page recap + quick quiz','Everything from deck 02 in one view',`
+<div class="cols"><div class="box"><h3>🧠 Dynamic programming</h3>overlapping sub-problems + optimal substructure<br>table → fill → backtrace<br>memoization: O(2ⁿ) → O(n)</div><div class="box"><h3>🔤 Hamming</h3>substitutions only · equal length · O(n)</div><div class="box"><h3>✏️ Levenshtein</h3>insert / delete / substitute<br>D[i][j] = min(↑+1, ←+1, ↖+[≠])<br>O(n·m) · edit ≤ Hamming</div><div class="box"><h3>🧬 Needleman–Wunsch</h3>global alignment · max · +match −mismatch gap g<br>AATGC / A_TGC = 2</div></div>
+<div class="box"><h3>❓ Quick quiz</h3><div id="qz"></div></div>`,
+()=>{let i=0,s=0;const show=()=>{if(i>=QZ.length){$('#qz').innerHTML='<h3>Score '+s+' / '+QZ.length+'</h3><button class="btn pri" id="qr">again</button>';$('#qr').onclick=()=>{i=0;s=0;show()};return}const [q,o,c]=QZ[i];$('#qz').innerHTML='<p><b>'+(i+1)+'/'+QZ.length+'</b> '+q+'</p>'+o.map((x,k)=>'<button class="opt" data-k="'+k+'">'+x+'</button>').join('')+'<p id="qm"></p>';$$('#qz .opt').forEach(b=>b.onclick=()=>{if(b.dataset.d)return;$$('#qz .opt').forEach(x=>x.dataset.d=1);const k=+b.dataset.k;b.classList.add(k===c?'c':'w');$$('#qz .opt')[c].classList.add('c');if(k===c)s++;$('#qm').innerHTML='<button class="btn pri" id="qn">Next →</button>';$('#qn').onclick=()=>{i++;show()}})};show()});
+
+/* ---------- shell ---------- */
+const main=$('#main'),nav=$('#nav');let cur=0;
+S.forEach((s,i)=>{const d=document.createElement('section');d.className='slide';d.id='s'+i;d.innerHTML='<span class="pg">PDF '+s.pages+'</span><h2>'+s.title+'</h2><p class="sub">'+s.sub+'</p>'+s.html;main.append(d)});
+let lastPart='';S.forEach((s,i)=>{if(s.part!==lastPart){lastPart=s.part;nav.insertAdjacentHTML('beforeend','<div class="pt">'+s.part+'</div>')}const a=document.createElement('a');a.textContent=s.pages+' · '+s.title;a.onclick=()=>go(i);a.dataset.i=i;nav.append(a)});
+const inited={};
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));$$('.slide').forEach((e,k)=>e.classList.toggle('on',k===cur));$$('nav a').forEach(a=>a.classList.toggle('on',+a.dataset.i===cur));
+ if(!inited[cur]){inited[cur]=1;if(S[cur].init)try{S[cur].init()}catch(e){console.error(e)}}
+ $('#bar i').style.width=100*(cur+1)/S.length+'%';$('#cnt').textContent=(cur+1)+' / '+S.length;$('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;scrollTo(0,0);location.hash='p'+cur}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(/input|textarea/i.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(+(location.hash.replace('#p',''))||0);
+</script></body></html>
