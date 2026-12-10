@@ -207,12 +207,18 @@ ASR).</p>
 <hr />
 <h1 id="0-exam-intel-read-this-first">0. EXAM INTEL (read this
 first)</h1>
-<h2 id="01-format-from-your-notes--friends">0.1 Format (from your notes
-+ friends)</h2>
+<h2 id="01-format-prof-email-your-notes--friends">0.1 Format (prof
+email, your notes + friends)</h2>
 <ul>
-<li><strong>Oral, ~30 min</strong> (your notes: the prof may ask ~10
-questions; it can end after 10/12/15 min if your answers are "up to
-point" — so do <strong>not</strong> panic if it is short).</li>
+<li><strong>Oral, ~20 min</strong> (prof email, Dec 2026: "approximately
+20 minutes … in the style of a technical interview"; roughly <strong>50
+% knowledge questions</strong>, the rest split between
+<strong>applying</strong> knowledge and showing <strong>deeper
+understanding</strong>; <strong>no single focus chapter</strong> — the
+exam covers the broad course material; he recommends the <strong>Llama 2
+paper</strong> and asking classmates). Your older notes say it can end
+early (10/12/15 min) if your answers are "up to point" — so do
+<strong>not</strong> panic if it is short.</li>
 <li><strong>Situation-based, not definitions.</strong> He gives a real
 task ("you have a parking-lot sensor…", "your LLM knowledge ends in Dec
 2023…") → you must <strong>name the right concept yourself</strong> → he
@@ -5067,7 +5073,7 @@ function renderHome(){
  '<div><div class="card"><h3>🎯 Weak spots</h3>'+(weakL.length?weakL.map(([k,v])=>'<a class="wk" href="#sec-'+k+'">§'+k+' '+esc(secTitle(k))+' <b>'+v+'</b></a>').join(''):'<p class="hint">Rate practice questions as missed/shaky and your weak topics show up here.</p>')+'</div>'+
  '<div class="card"><h3>➡️ Next up</h3>'+(next?'<a class="wk" href="#'+next.id+'">'+esc(secTitle(next.dataset.key))+' 🔴</a><p class="hint">First unfinished must-know section.</p>':'<p>All 🔴 sections done 🎉 — switch to mock exams.</p>')+'</div></div></div>'+
  '<div class="card insc"><h3>💡 Prof-style insights <button class="btn" id="ninsight">next ▸</button></h3><p><b>'+IK[ins[1]][0]+' §'+ins[0]+':</b> '+esc(ins[2])+'</p></div>'+
- '<div class="card"><h3>🧭 How to use this trainer</h3><ol class="how"><li><b>Guide</b>: read a section (⏱ time shown), check “done”. 🔴 first.</li><li>At the end of each section answer the <b>🎤 exam practice</b> questions <i>out loud</i>, then reveal and rate honestly.</li><li><b>Smart drill</b> brings back missed/shaky questions on a spaced schedule (10 min → 1 → 3 → 7 → 14 days).</li><li>Use <b>Mock oral exam</b> for the real thing: situation question, follow-ups, 30-minute timer.</li><li><b>Labs</b> let you replay every numerical with your own numbers.</li></ol><p class="hint">Shortcuts: / search · j / k next/prev section · t theme · Space/1/2/3 in drill.</p></div>'+
+ '<div class="card"><h3>🧭 How to use this trainer</h3><ol class="how"><li><b>Guide</b>: read a section (⏱ time shown), check “done”. 🔴 first.</li><li>At the end of each section answer the <b>🎤 exam practice</b> questions <i>out loud</i>, then reveal and rate honestly.</li><li><b>Smart drill</b> brings back missed/shaky questions on a spaced schedule (10 min → 1 → 3 → 7 → 14 days).</li><li>Use <b>Mock oral exam</b> for the real thing: situation question, follow-ups, 20-minute timer (as in the prof email).</li><li><b>Labs</b> let you replay every numerical with your own numbers.</li></ol><p class="hint">Shortcuts: / search · j / k next/prev section · t theme · Space/1/2/3 in drill.</p></div>'+
  '<div class="card"><h3>💾 Progress</h3><div class="row"><button class="btn" id="exph">Export backup</button><label class="btn">Import<input type="file" id="imph" hidden accept=".json"></label><button class="btn" id="rsth">Reset all</button></div><p class="hint">Progress is stored in this browser only — export a backup before clearing data.</p></div>';
  $$('[data-go]',$('#hm')).forEach(b=>b.onclick=()=>{const m=b.dataset.go;if(m==='drill'||m==='mock'){tab('practice');startMode(m)}else tab(m)});
  $('#exd').onchange=e=>{store.set('exam',e.target.value);renderHome()};
@@ -5098,11 +5104,11 @@ function buildMock(){const pool=Object.keys(bySec).filter(k=>chOf(k)!=='A'&&chOf
  const sc=k=>(impOf(k)==='🔴'?3:impOf(k)==='🟠'?1.5:.5)*(1+bySec[k].filter(x=>['new','missed','shaky'].includes(status(x.id))).length/bySec[k].length)*Math.random();
  const picks=pool.filter(k=>bySec[k].length>=3).sort((a,b)=>sc(b)-sc(a)).slice(0,4);const out=[];
  picks.forEach(k=>{const L=bySec[k].slice();const first=L.find(x=>x.kind==='S')||L.find(x=>x.lvl==='m')||L[0];out.push(first);L.filter(x=>x!==first).sort((a,b)=>(b.lvl==='h')-(a.lvl==='h')||Math.random()-.5).slice(0,2).forEach(x=>out.push(x))});
- return out.slice(0,10)}
-function tick(){const el=$('#mt');if(!el){clearInterval(tmr);return}const left=Math.max(0,30*60-Math.floor((now()-D.t0)/1000));el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)clearInterval(tmr)}
+ return out.slice(0,8)}
+function tick(){const el=$('#mt');if(!el){clearInterval(tmr);return}const left=Math.max(0,20*60-Math.floor((now()-D.t0)/1000));el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)clearInterval(tmr)}
 function drillShow(){if(D.i>=D.q.length){return drillEnd()}
  const x=D.q[D.i];const mock=D.m==='mock';
- $('#pbody').innerHTML='<div class="drill"><div class="dh"><button class="btn" id="dx">✕ exit</button><span>'+(mock?'🎓 Mock oral exam':'▶ Drill')+' · question '+(D.i+1)+' / '+D.q.length+'</span>'+(mock?'<b id="mt">30:00</b>':'')+'</div><div class="dbar"><i style="width:'+100*D.i/D.q.length+'%"></i></div>'+
+ $('#pbody').innerHTML='<div class="drill"><div class="dh"><button class="btn" id="dx">✕ exit</button><span>'+(mock?'🎓 Mock oral exam':'▶ Drill')+' · question '+(D.i+1)+' / '+D.q.length+'</span>'+(mock?'<b id="mt">20:00</b>':'')+'</div><div class="dbar"><i style="width:'+100*D.i/D.q.length+'%"></i></div>'+
  '<div class="dc"><div class="qtags"><span class="tg k'+x.kind+'">'+KIND[x.kind]+'</span><span class="tg l'+x.lvl+'">'+LVL[x.lvl]+'</span><a class="tg sec" href="#sec-'+x.sec+'">§'+x.sec+' '+esc(secTitle(x.sec))+'</a></div>'+
  (mock&&x.kind==='S'?'<p class="hint">Prof gives you a situation. Name the concept first, then define it, explain how/why, offer the bridge.</p>':'')+
  '<div class="qq big">'+esc(x.q)+'</div><p class="hint">'+(mock?'Answer aloud, as if in front of the prof.':'Say your answer out loud before revealing.')+' (Space = reveal)</p><button class="btn pri" id="dshow">Show model answer</button>'+
@@ -5112,7 +5118,7 @@ function reveal(){if(!$('#dans'))return;$('#dans').hidden=false;$('#dshow').hidd
 function drillRate(r){const x=D.q[D.i];rate(x.id,r);D.res.push([x,r]);D.i++;drillShow()}
 function exitDrill(){clearInterval(tmr);D=null;$('#pf').hidden=false;renderList()}
 function drillEnd(){clearInterval(tmr);const n=D.res.length,s=D.res.reduce((a,[,r])=>a+r,0);const bad=D.res.filter(([,r])=>r<2).map(([x])=>x);const mins=Math.round((now()-D.t0)/60000);
- $('#pbody').innerHTML='<div class="drill"><div class="card"><h3>'+(D.m==='mock'?'🎓 Mock exam finished':'✅ Drill finished')+'</h3><p><b>'+Math.round(100*s/(2*n))+'%</b> self-score · '+n+' questions · '+mins+' min'+(D.m==='mock'?' ('+(mins<=30?'inside':'over')+' the 30-minute limit)':'')+'</p>'+(bad.length?'<p>Revisit these (already scheduled for review):</p>'+bad.map(x=>'<a class="wk" href="#sec-'+x.sec+'">§'+x.sec+' '+esc(secTitle(x.sec))+'</a><div class="hint">'+esc(x.q)+'</div>').join(''):'<p class="ok">Everything solid — try another mock or a deeper-level filter.</p>')+'<div class="row"><button class="btn pri" id="again">Again</button><button class="btn" id="back">Back to bank</button></div></div></div>';
+ $('#pbody').innerHTML='<div class="drill"><div class="card"><h3>'+(D.m==='mock'?'🎓 Mock exam finished':'✅ Drill finished')+'</h3><p><b>'+Math.round(100*s/(2*n))+'%</b> self-score · '+n+' questions · '+mins+' min'+(D.m==='mock'?' ('+(mins<=20?'inside':'over')+' the 20-minute limit)':'')+'</p>'+(bad.length?'<p>Revisit these (already scheduled for review):</p>'+bad.map(x=>'<a class="wk" href="#sec-'+x.sec+'">§'+x.sec+' '+esc(secTitle(x.sec))+'</a><div class="hint">'+esc(x.q)+'</div>').join(''):'<p class="ok">Everything solid — try another mock or a deeper-level filter.</p>')+'<div class="row"><button class="btn pri" id="again">Again</button><button class="btn" id="back">Back to bank</button></div></div></div>';
  const m=D.m;$('#again').onclick=()=>startMode(m);$('#back').onclick=exitDrill}
 document.addEventListener('keydown',e=>{if(!D||!$('#practice').classList.contains('on')||/input|textarea|select/i.test(e.target.tagName))return;
  if(e.key===' '){e.preventDefault();reveal()}

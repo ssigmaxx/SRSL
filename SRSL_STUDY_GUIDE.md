@@ -27,9 +27,9 @@ Chapter numbering = the lecture-deck numbers (`SRSL_01 … SRSL_12`). There is n
 
 # 0. EXAM INTEL (read this first)
 
-## 0.1 Format (from your notes + friends)
+## 0.1 Format (prof email, your notes + friends)
 
-* **Oral, ~30 min** (your notes: the prof may ask ~10 questions; it can end after 10/12/15 min if your answers are "up to point" — so do **not** panic if it is short).
+* **Oral, ~20 min** (prof email, Dec 2026: "approximately 20 minutes … in the style of a technical interview"; roughly **50 % knowledge questions**, the rest split between **applying** knowledge and showing **deeper understanding**; **no single focus chapter** — the exam covers the broad course material; he recommends the **Llama 2 paper** and asking classmates). Your older notes say it can end early (10/12/15 min) if your answers are "up to point" — so do **not** panic if it is short.
 * **Situation-based, not definitions.** He gives a real task ("you have a parking-lot sensor…", "your LLM knowledge ends in Dec 2023…") → you must **name the right concept yourself** → he **deep-dives** into that concept → then **pivots** to a neighbouring topic.
 * He is a domain expert (speech / paralinguistics researcher) → wants **what / how / why** of every concept: *what is it, how does the algorithm work (steps, formulas, complexity), why is it used / why was it replaced.*
 * **Numericals happen** (scaled dot-product, DTW, BPE, memory calculation, Viterbi, edit distance). Do them **out loud on paper**, small numbers.
