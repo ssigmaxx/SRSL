@@ -1,0 +1,5 @@
+function lev(a,b,sub=1){const N=a.length,M=b.length,D=Array.from({length:N+1},(_,i)=>Array(M+1).fill(0));for(let i=0;i<=N;i++)D[i][0]=i;for(let j=0;j<=M;j++)D[0][j]=j;
+ for(let i=1;i<=N;i++)for(let j=1;j<=M;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:sub));return D}
+function levPath(a,b,D,sub=1){let i=a.length,j=b.length;const P=[[i,j]],ops=[];while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:sub)){ops.push(a[i-1]===b[j-1]?['match',a[i-1],b[j-1]]:['sub',a[i-1],b[j-1]]);i--;j--}else if(i>0&&D[i][j]===D[i-1][j]+1){ops.push(['del',a[i-1],'']);i--}else{ops.push(['ins','',b[j-1]]);j--}P.push([i,j])}return{P,ops:ops.reverse()}}
+function dpTable(a,b,D,path){const on={};(path||[]).forEach(p=>on[p[0]+','+p[1]]=1);let h='<table class="dp"><tr><td class="h"></td><td class="h">ε</td>'+[...b].map(x=>'<td class="h">'+esc(x)+'</td>').join('')+'</tr>';
+ for(let i=0;i<=a.length;i++){h+='<tr><td class="h">'+(i?esc(a[i-1]):'ε')+'</td>';for(let j=0;j<=b.length;j++)h+='<td class="'+(on[i+','+j]?'path':'')+'">'+D[i][j]+'</td>';h+='</tr>'}return h+'</table>'}

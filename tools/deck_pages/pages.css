@@ -1,0 +1,7 @@
+.pgstrip{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pgf{margin:0;flex:0 0 auto}
+.pgf img{width:190px;border:1px solid var(--bd);border-radius:6px;cursor:zoom-in;display:block;background:#fff;transition:width .2s}
+.pgf img.big{width:min(100%,760px);cursor:zoom-out;position:relative;z-index:5}
+.pgf:has(img.big){flex:1 1 100%}
+.pgf figcaption{font-size:11px;color:var(--mut);text-align:center}
+.rawp{font-size:12.5px;margin:6px 0;color:var(--mut)}
