@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercise 02 ��� Edit Distance explained</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root{--bg:#fff;--fg:#1c2330;--mut:#5b6678;--card:#f4f6fb;--bd:#d9dfeb;--ac:#2f5fd0;--code:#eef1f8}
+@media (prefers-color-scheme:dark){:root{--bg:#10141c;--fg:#e4e8f1;--mut:#9aa5b8;--card:#182030;--bd:#2b364d;--ac:#7aa2ff;--code:#1a2335}}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.2rem;border-bottom:2px solid var(--ac);padding-bottom:.2rem}h3{color:var(--ac)}
+a{color:var(--ac)}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto;font-size:.88rem}
+code{background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:1rem 0}
+th,td{border:1px solid var(--bd);padding:6px 11px;text-align:center}
+th{background:var(--card)}
+td:first-child,th:first-child{font-weight:600}
+blockquote{margin:1rem 0;padding:.6rem 1rem;background:var(--card);border-left:4px solid var(--ac);border-radius:6px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Exercise 02 ��� Edit Distance explained</h1>
+</header>
+<h1 id="exercise-02-edit-distance-solved-explained-and-how-it-is-asked-orally">Exercise
+02 – Edit Distance: solved, explained, and how it is asked orally</h1>
+<p>All code below was <strong>run and checked</strong> against every
+assert in the notebook (Hamming 10/13/4; Levenshtein 3/6/8/4/7/3/3/0).
+Part 4 (autocorrect) needs the Norvig word list from the internet – the
+logic is explained, but the download was not run here.</p>
+<hr />
+<h2 id="the-idea-in-one-breath-what-how-why">0. The idea in one breath
+(what / how / why)</h2>
+<ul>
+<li><strong>What:</strong> minimum number of single-character edits
+(insert, delete, substitute; each costs 1) to turn string A into string
+B.</li>
+<li><strong>How:</strong> table <code>dp[i][j]</code> = distance between
+the first <code>i</code> letters of A and the first <code>j</code>
+letters of B. Fill it cell by cell from three neighbours.</li>
+<li><strong>Why (SRSL):</strong> same table-filling idea as
+<strong>DTW</strong>, <strong>Viterbi</strong>, <strong>forced
+alignment</strong>, and it is how <strong>WER</strong> is computed
+(words instead of letters). The prof’s notebook literally says:
+<em>“This is what the oral exam might ask you to trace.”</em></li>
+</ul>
+<h2 id="hamming-distance">1. Hamming distance</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hamming(s1, s2):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(s1) <span class="op">!=</span> <span class="bu">len</span>(s2): <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;equal length required&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(c1 <span class="op">!=</span> c2 <span class="cf">for</span> c1, c2 <span class="kw">in</span> <span class="bu">zip</span>(s1, s2))</span></code></pre></div>
+<p>Compare position by position, count mismatches. Only substitutions,
+so lengths must match (or pad the shorter one with spaces – that is what
+the test <code>&#39;kühler schrank&#39;</code> vs <code>&#39;schüler krank &#39;</code>
+does → 13). Time O(n). <strong>Use for:</strong> error-correcting codes,
+fixed-length DNA reads/bit strings. <strong>Weakness:</strong> one
+inserted letter shifts everything → huge, misleading distance (13
+vs. Levenshtein 6 on the same pair).</p>
+<h2 id="levenshtein-the-recurrence-learn-this-by-heart">2. Levenshtein –
+the recurrence (learn this by heart)</h2>
+<pre><code>dp[0][j] = j        dp[i][0] = i
+dp[i][j] = dp[i-1][j-1]                          if A[i] == B[j]   (match, free)
+         = 1 + min( dp[i-1][j]    ← up    = delete,
+                    dp[i][j-1]    ← left  = insert,
+                    dp[i-1][j-1]  ← diag  = substitute )   otherwise
+answer = dp[n][m]</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> levenshtein(s1, s2):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    n, m <span class="op">=</span> <span class="bu">len</span>(s1), <span class="bu">len</span>(s2)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    dp <span class="op">=</span> np.zeros((n<span class="op">+</span><span class="dv">1</span>, m<span class="op">+</span><span class="dv">1</span>), dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    dp[:,<span class="dv">0</span>] <span class="op">=</span> <span class="bu">range</span>(n<span class="op">+</span><span class="dv">1</span>)<span class="op">;</span> dp[<span class="dv">0</span>,:] <span class="op">=</span> <span class="bu">range</span>(m<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n<span class="op">+</span><span class="dv">1</span>):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m<span class="op">+</span><span class="dv">1</span>):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> s1[i<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> s2[j<span class="op">-</span><span class="dv">1</span>]: dp[i][j] <span class="op">=</span> dp[i<span class="op">-</span><span class="dv">1</span>][j<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>: dp[i][j] <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> <span class="bu">min</span>(dp[i<span class="op">-</span><span class="dv">1</span>][j], dp[i][j<span class="op">-</span><span class="dv">1</span>], dp[i<span class="op">-</span><span class="dv">1</span>][j<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(dp[n][m])</span></code></pre></div>
+<p>Why first row/column = i, j: turning a prefix into the empty string
+needs i deletions; building a prefix from nothing needs j insertions.
+Why the formula is right (<strong>optimal substructure</strong>): the
+last operation on the best path is a match/sub, a delete or an insert;
+whatever came before must itself be optimal for the smaller
+prefixes.</p>
+<h2 id="hand-trace-1-kitten-sitting-answer-3">3. Hand-trace 1: kitten →
+sitting (answer 3)</h2>
+<p>Rows = kitten, columns = sitting.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>s</th>
+<th>i</th>
+<th>t</th>
+<th>t</th>
+<th>i</th>
+<th>n</th>
+<th>g</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>k</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>i</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>t</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>t</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>e</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>n</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Example cell (k,s): k≠s → 1+min(up 1, left 1, diag 0) =
+<strong>1</strong>. Cell (i,i): match → copy diag = 1. Alignment
+(backtrack): <code>smmmsmi</code> = <strong>s</strong>ubstitute k→s,
+match “itt”, <strong>s</strong>ubstitute e→i, match n,
+<strong>i</strong>nsert g.</p>
+<h2 id="hand-trace-2-pirutes-pirates-answer-1">4. Hand-trace 2: pirutes
+→ pirates (answer 1)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>p</th>
+<th>i</th>
+<th>r</th>
+<th>a</th>
+<th>t</th>
+<th>e</th>
+<th>s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>p</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>i</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>r</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>u</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>t</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>e</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>s</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Diagonal of zeros (p,i,r match), one <code>s</code> (u→a), then
+matches: alignment <code>mmmsmmm</code>. Note: autocorrect of “pirutes”
+therefore finds “pirates” at distance <strong>1</strong>; the word
+“pirates” itself is at distance 0.</p>
+<h2 id="hand-trace-3-classic-saturday-sunday-answer-3">5. Hand-trace 3
+(classic): saturday → sunday (answer 3)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>ε</th>
+<th>s</th>
+<th>u</th>
+<th>n</th>
+<th>d</th>
+<th>a</th>
+<th>y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>s</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>a</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>t</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>u</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>r</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>d</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>a</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>y</td>
+<td>8</td>
+<td>7</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Alignment <code>mddmsmmm</code>: keep s, delete a, delete t, keep u,
+substitute r→n, keep d,a,y.</p>
+<h2 id="backtracking-part-3">6. Backtracking (Part 3)</h2>
+<p>Start at <code>dp[n][m]</code>, walk to <code>dp[0][0]</code>,
+recording the move, then <strong>reverse</strong> the list:</p>
+<pre><code>while i&gt;0 or j&gt;0:
+    if s1[i-1]==s2[j-1]:            &#39;m&#39;  go diagonal
+    elif dp[i][j]==dp[i-1][j-1]+1:  &#39;s&#39;  go diagonal
+    elif dp[i][j]==dp[i][j-1]+1:    &#39;i&#39;  go left   (insert)
+    else:                           &#39;d&#39;  go up     (delete)</code></pre>
+<p>Verified outputs: <code>GCGTATGAGGCTAACGC → GCTATGCGGCTATACGC</code>
+= 3, <code>mmdmmmmsmmmmmimmmm</code> (matches the notebook’s hint);
+<code>kühler schrank → schüler krank</code> = 6,
+<code>ssmimmmmddsmmmm</code>. <strong>Ties:</strong> if two neighbours
+are equally good, several optimal alignments exist; the distance is
+unique, the alignment is not (your answer may differ from the sheet and
+still be correct – say so!). Direction convention: <strong>up = delete,
+left = insert, diagonal = match/substitute</strong> (rows =
+source/reference, columns = target).</p>
+<h2 id="autocorrect-part-4">7. Autocorrect (Part 4)</h2>
+<ol type="1">
+<li>Load top 50 000 words with counts;
+<code>log_prob = log(count/total)</code>.</li>
+<li>For a typo, compute Levenshtein to every vocabulary word.</li>
+<li>Sort by <code>(distance, −log_prob)</code>: closest first, ties →
+most frequent word.</li>
+<li>Speed-up: if <code>|len(w)−len(word)| &gt; best_dist</code>, skip –
+length difference is a <strong>lower bound</strong> on edit
+distance.</li>
+</ol>
+<p>This is the noisy-channel idea in miniature: <em>P(word | typo) ∝
+P(typo | word) · P(word)</em>, where distance stands in for P(typo|word)
+and frequency is the prior P(word) – the same Bayes structure as the ASR
+fundamental equation (acoustic model × language model).</p>
+<h2 id="the-four-reflection-questions-model-answers-60-s-each">8. The
+four reflection questions – model answers (≈60 s each)</h2>
+<ol type="1">
+<li><strong>Complexity:</strong> time O(n·m) (one O(1) step per cell);
+space O(n·m) for the full table, O(min(n,m)) if only the distance is
+needed (keep two rows) – but then no backtracking.</li>
+<li><strong>Hamming vs. Levenshtein:</strong> Hamming when lengths are
+equal and only substitutions are meaningful (codes, fixed-length reads);
+otherwise one shift ruins it.</li>
+<li><strong>Better autocorrect:</strong> context (bigram/LM of
+neighbouring words), character-level LM, keyboard-proximity substitution
+costs, word-specific/user dictionary, phonetic similarity.</li>
+<li><strong>Relation to DTW:</strong> same (n+1)×(m+1) table, same three
+neighbours (diag/left/up), same backtracking. Difference: Levenshtein
+compares <em>discrete symbols</em> (equal or not, cost 0/1) and every
+step costs 1; DTW compares <em>continuous vectors</em> (|a−b| or
+Euclidean distance) and accumulates real-valued costs. DTW typically has
+no separate “insert/delete” – a horizontal/vertical step means “stretch”
+one sequence.</li>
+</ol>
+<h2 id="how-it-can-be-asked-in-the-oral-exam">9. How it can be asked in
+the oral exam</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Style</th>
+<th>Typical question</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Define</strong></td>
+<td>“What is edit distance / Hamming vs. Levenshtein?”</td>
+<td>2 sentences + one example each</td>
+</tr>
+<tr class="even">
+<td><strong>Write down</strong></td>
+<td>“Give me the recurrence.”</td>
+<td>Base cases + match case + <code>1+min(...)</code> and say which
+neighbour = which operation</td>
+</tr>
+<tr class="odd">
+<td><strong>Trace</strong></td>
+<td>“Compute the distance of <em>kitten</em>/<em>sitting</em> (or
+<em>pirutes</em>/<em>pirates</em>) on paper.”</td>
+<td>Draw table, fill row by row, circle result, <em>then</em> backtrack
+to give alignment</td>
+</tr>
+<tr class="even">
+<td><strong>Understand</strong></td>
+<td>“Why do we initialise first row/col with i/j?” “Why is it
+correct?”</td>
+<td>empty-prefix argument; optimal substructure</td>
+</tr>
+<tr class="odd">
+<td><strong>Complexity</strong></td>
+<td>“Time/space? Can you do better?”</td>
+<td>O(nm); two-row trick O(min(n,m)); Hirschberg for alignment in linear
+space (mention only if asked)</td>
+</tr>
+<tr class="even">
+<td><strong>Backtracking</strong></td>
+<td>“How do you get the actual edits? Is it unique?”</td>
+<td>pointers/compare values, reverse; ties → not unique</td>
+</tr>
+<tr class="odd">
+<td><strong>Connect</strong></td>
+<td>“How does this relate to WER / DTW / forced alignment /
+Viterbi?”</td>
+<td>WER = word-level edit distance divided by #reference words
+(S+D+I)/N, can exceed 100 %; DTW = continuous costs; Viterbi =
+max-probability path in a similar lattice</td>
+</tr>
+<tr class="even">
+<td><strong>Apply</strong></td>
+<td>“How would you build an autocorrect / what could go wrong?”</td>
+<td>candidate generation by distance, rank by frequency/context,
+speed-up via length bound; weakness: no context, slow on big vocab (use
+BK-trees / n-gram index)</td>
+</tr>
+<tr class="odd">
+<td><strong>Variants</strong></td>
+<td>“What if substitution costs 2?” “Weighted costs?”</td>
+<td>Just change the cost in the <code>1+min</code> terms; with sub=2 the
+metric becomes the LCS-based “indel” distance. Needleman–Wunsch = same
+DP with scores/gap penalties</td>
+</tr>
+</tbody>
+</table>
+<h3 id="likely-follow-up-traps">Likely follow-up traps</h3>
+<ul>
+<li><em>“Is Levenshtein symmetric?”</em> Yes (insert ↔︎ delete swap), and
+it satisfies the triangle inequality, so it is a true metric.</li>
+<li><em>“Why isn’t greedy enough?”</em> A locally cheap choice can force
+expensive edits later; DP considers all alignments through shared
+sub-problems (memoisation/tabulation instead of exponential
+recursion).</li>
+<li><em>“What is the brute-force cost?”</em> Exponential (~3^max(n,m)
+recursive branching) without overlapping-subproblem reuse.</li>
+<li><em>“Doc to WER?”</em> Reference “the cat sat”, hypothesis “the sat
+on” → align: the=the (m), cat deleted (d), sat=sat (m), on inserted (i)
+→ S=0, D=1, I=1, N=3 → WER = 2/3 ≈ 67 %.</li>
+</ul>
+<h2 id="second-self-test">10. 30-second self-test</h2>
+<ol type="1">
+<li>Write the recurrence without looking. 2. Fill the
+<em>saturday/sunday</em> table in 3 minutes. 3. Backtrack it and say the
+ops. 4. Name the complexity and the space trick. 5. Give two differences
+to DTW. 6. Explain how WER uses it.</li>
+</ol>
+<blockquote>
+<p>Note: the exercise sheet says “no AI assistance”. For the
+<em>exam</em> what matters is that you can <strong>reproduce and
+explain</strong> this by yourself – so close this file and redo the
+three traces on paper.</p>
+</blockquote>
+</body>
+</html>
