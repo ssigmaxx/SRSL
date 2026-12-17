@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise reflection teacher</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1c2330;--mut:#5b6678;--card:#fff;--bd:#d9dfeb;--ac:#2f5fd0;--ok:#1f8f4e;--warn:#b26a00;--ana:#fff4e0;--ex:#e8f1ff;--fu:#f2ecff;--tr:#ffeaea;--sh:#e9f7ee}
+:root[data-theme=dark]{--bg:#0f131b;--fg:#e4e8f1;--mut:#9aa5b8;--card:#171d29;--bd:#2b364d;--ac:#7aa2ff;--ok:#4cc27e;--warn:#e0a040;--ana:#33280f;--ex:#14253f;--fu:#271f3d;--tr:#3a1d1d;--sh:#123022}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.1rem;margin:0;flex:1 1 200px}
+button,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=search]{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;flex:1 1 180px;min-width:0}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+main{max-width:920px;margin:0 auto;padding:16px}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+nav.chips a{font-size:.82rem;border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:3px 10px;text-decoration:none;color:var(--fg)}
+section.ch{margin:28px 0}
+section.ch>h2{margin:0;font-size:1.3rem}
+.tag{font-size:.75rem;color:var(--mut)}
+.intro{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:10px;padding:10px 14px;margin:10px 0}
+.intro p{margin:.3rem 0}
+details.q{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;overflow:hidden}
+details.q.done{border-left:5px solid var(--ok)}
+details.q>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary:before{content:"▸ ";color:var(--ac)}
+details.q[open]>summary:before{content:"▾ "}
+.body{padding:0 14px 14px}
+.blk{border-radius:8px;padding:8px 12px;margin:8px 0}
+.blk b.l{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.sh{background:var(--sh)}.ana{background:var(--ana)}.ex{background:var(--ex)}.fu{background:var(--fu)}.tr{background:var(--tr)}
+.blk.te{border:1px solid var(--bd)}
+label.chk{display:inline-flex;gap:8px;align-items:center;margin-top:6px;cursor:pointer}
+.think{color:var(--mut);font-size:.9rem;margin:6px 0}
+.hide{display:none!important}
+footer{max-width:920px;margin:0 auto;padding:10px 16px 40px;color:var(--mut);font-size:.85rem}
+@media(max-width:560px){main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="row">
+  <h1>Exercise reflection teacher</h1>
+  <input id="s" type="search" placeholder="Search questions...">
+  <button id="f-all" class="on">All</button><button id="f-todo">Not yet</button><button id="f-done">Can say aloud</button>
+  <button id="th">Dark</button>
+ </div>
+ <div class="row" style="margin-top:6px"><span id="pt" class="tag"></span></div>
+ <div class="bar"><i id="pb"></i></div>
+</header>
+<main>
+ <p>Every exercise notebook ends with reflection questions that the professor says the oral exam will ask. Here each one is answered in detail: a 30-second answer you can say aloud, a teacher-style explanation, an analogy, a worked example, a likely follow-up and a common trap. <b>First try to answer in your own words, then open the card.</b> Tick the box when you can say it aloud without looking.</p>
+ <nav class="chips" id="chips"></nav>
+ <div id="out"></div>
+</main>
+<footer>Questions come from the course exercise notebooks (srsl26 repo). Numbers that depend on your own run (accuracies, perplexities) are marked as typical or illustrative; check your notebook output.</footer>
+<script>/*DATA*/</script>
+<script>
+const DATA=[].concat(window.DATA1,window.DATA2);
+const KEY='srsl_reflect';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let filt='all',query='';
+const E=s=>s;
+function blk(cls,label,txt){return txt?`<div class="blk ${cls}"><b class="l">${label}</b>${txt}</div>`:''}
+function render(){
+ const out=document.getElementById('out');out.innerHTML='';
+ const chips=document.getElementById('chips');chips.innerHTML='';
+ let total=0,done=0;
+ DATA.forEach(c=>{
+  const a=document.createElement('a');a.href='#'+c.id;a.textContent=c.ex.replace('Exercise ','Ex ');chips.appendChild(a);
+  const sec=document.createElement('section');sec.className='ch';sec.id=c.id;
+  let inner=`<h2>${c.ex}: ${c.title}</h2><div class="tag">${c.tag}</div>
+   <div class="intro"><p><b>Big picture.</b> ${c.intro}</p><p><b>Analogy.</b> ${c.analogy}</p></div>`;
+  let shown=0;
+  c.qs.forEach((q,i)=>{
+   const id=c.id+'_'+i;total++;const isDone=!!st[id];if(isDone)done++;
+   const hay=(q.q+q.short+q.teach+q.ana+q.ex+q.fu+q.trap).toLowerCase();
+   if(query&&!hay.includes(query))return;
+   if(filt==='todo'&&isDone)return;if(filt==='done'&&!isDone)return;
+   shown++;
+   inner+=`<details class="q ${isDone?'done':''}" data-id="${id}"><summary>${i+1}. ${q.q}</summary><div class="body">
+    <div class="think">Pause. Say your answer aloud first, then read on.</div>
+    ${blk('sh','30-second answer (say this in the exam)',q.short)}
+    ${blk('te','Teacher explains',q.teach)}
+    ${blk('ana','Analogy',q.ana)}
+    ${blk('ex','Worked example',q.ex)}
+    ${blk('fu','Examiner may follow up',q.fu)}
+    ${blk('tr','Common trap',q.trap)}
+    <label class="chk"><input type="checkbox" ${isDone?'checked':''} data-id="${id}"> I can say this aloud</label></div></details>`;
+  });
+  if(!shown){return}
+  sec.innerHTML=inner;out.appendChild(sec);
+ });
+ document.getElementById('pt').textContent=`${done} of ${total} answers marked as 'can say aloud'`;
+ document.getElementById('pb').style.width=(total?100*done/total:0)+'%';
+ out.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',e=>{
+  const id=e.target.dataset.id;if(e.target.checked)st[id]=1;else delete st[id];save();
+  const openIds=[...document.querySelectorAll('details.q[open]')].map(d=>d.dataset.id);
+  render();openIds.forEach(i=>{const d=document.querySelector(`details.q[data-id="${i}"]`);if(d)d.open=true});
+ }));
+}
+document.getElementById('s').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();render()});
+[['all','f-all'],['todo','f-todo'],['done','f-done']].forEach(([k,id])=>document.getElementById(id).addEventListener('click',()=>{
+ filt=k;['f-all','f-todo','f-done'].forEach(x=>document.getElementById(x).classList.toggle('on',x===id));render()}));
+const th=document.getElementById('th');
+function setTheme(t){document.documentElement.dataset.theme=t;th.textContent=t==='dark'?'Light':'Dark'}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+th.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+render();
+</script>
+</body>
+</html>
