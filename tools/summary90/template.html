@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90-minute SRSL deep revision with analogies</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1c2330;--mut:#5b6678;--card:#fff;--bd:#d9dfeb;--ac:#2f5fd0;--ok:#1f8f4e;--key:#fff4e0;--must:#ffeaea;--ana:#eaf6ee;--ex:#e8f1ff}
+:root[data-theme=dark]{--bg:#0f131b;--fg:#e4e8f1;--mut:#9aa5b8;--card:#171d29;--bd:#2b364d;--ac:#7aa2ff;--ok:#4cc27e;--key:#33280f;--must:#3a1d1d;--ana:#123022;--ex:#14253f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.6 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.05rem;margin:0;flex:1 1 220px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer}
+.bar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+main{max-width:960px;margin:0 auto;padding:14px}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.plan a{font-size:.8rem;border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:3px 10px;text-decoration:none;color:var(--fg)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 14px 12px;margin:16px 0}
+section h2{margin:.6rem 0 .2rem;font-size:1.2rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.min{font-size:.75rem;background:var(--ac);color:#fff;border-radius:12px;padding:1px 9px;font-weight:600}
+h3{font-size:1rem;margin:1rem 0 .2rem;color:var(--ac)}
+h4{font-size:.92rem;margin:.7rem 0 .1rem}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.4rem 0;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:4px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;overflow-x:auto;font-size:.84rem;margin:.4rem 0}
+.hook{background:var(--ana);border-radius:8px;padding:7px 11px;margin:.5rem 0}
+.hook b,.say b,.ex b,.must b.l{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ex{background:var(--ex);border-radius:8px;padding:7px 11px;margin:.5rem 0}
+.say{background:var(--key);border-radius:8px;padding:7px 11px;margin:.5rem 0}
+.must{background:var(--must);border-radius:8px;padding:7px 11px;margin:.5rem 0}
+ul,ol{margin:.3rem 0 .3rem 1.1rem;padding:0}li{margin:.15rem 0}
+img{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:8px;margin:.4rem 0}
+.cap{font-size:.82rem;color:var(--mut);margin:-.2rem 0 .6rem}
+details{border:1px solid var(--bd);border-radius:8px;margin:.35rem 0;padding:2px 10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+label.done{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mut);margin-top:6px;cursor:pointer}
+@media print{header{position:static}.plan,button{display:none}section{break-inside:avoid}details{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><h1>SRSL deep revision (90 min) with analogies</h1><button id="th">Dark</button></div>
+ <div class="row" style="margin-top:3px"><span id="pt" style="font-size:.8rem;color:var(--mut)"></span></div>
+ <div class="bar"><i id="pb"></i></div>
+</header>
+<main>
+<p>This is the longer companion to the 45-minute sheet. Every topic has a <b>memory hook</b> (an analogy you can picture), the mechanism, a small <b>checked example</b>, and a <b>say it</b> box to speak aloud in the exam. Spectrograms and SpecAugment get the most space because you asked for them. Tick each block when you can explain it without looking.</p>
+<div class="plan">
+ <a href="#b1">0-8 Foundations</a><a href="#b2">8-20 Spectrograms</a><a href="#b3">20-33 SpecAugment</a><a href="#b4">33-43 Language models</a><a href="#b5">43-51 TF-IDF, embeddings</a><a href="#b6">51-60 RNN, attention</a><a href="#b7">60-72 Transformer, BERT, GPT, MoE</a><a href="#b8">72-83 ASR</a><a href="#b9">83-88 LLM practice</a><a href="#b10">88-90 Rapid fire</a>
+</div>
+
+<section id="b1"><h2><span class="min">0-8 min</span> Foundations: Bayes, DP, distances</h2>
+<div class="hook"><b>Memory hook</b>Dynamic programming is a <b>spreadsheet that remembers answers</b> to small sub-problems, so you never solve the same thing twice. Edit distance, DTW, Viterbi and CTC are all spreadsheets of this kind.</div>
+<table><tr><th>Algorithm</th><th>Table cell means</th><th>Combine rule</th><th>Answer</th></tr>
+<tr><td>Edit distance</td><td>cheapest edits for the first i, j symbols</td><td>1 + min(up, left, diag) or copy diag on a match</td><td>corner</td></tr>
+<tr><td>Needleman-Wunsch</td><td>best alignment score</td><td>max(diag + s, up + gap, left + gap)</td><td>corner</td></tr>
+<tr><td>DTW</td><td>cheapest warped match of the first i, j frames</td><td>d(x,y) + min(up, left, diag)</td><td>corner</td></tr>
+<tr><td>Viterbi</td><td>best path probability ending in a state</td><td>max over previous states &times; transition &times; emission</td><td>best last cell + backpointers</td></tr>
+<tr><td>CTC forward</td><td>total probability of all paths to this prefix</td><td>sum (not max) over allowed predecessors</td><td>last cells</td></tr></table>
+<div class="ex"><b>Checked examples</b>cat&rarr;bat = 1 (<code>smm</code>); kitten&rarr;sitting = 3; saturday&rarr;sunday = 3. DTW of [1,3,4,3] vs [1,1,3,4,4,3] = 0; of [0,2,3] vs [0,3] = 1. Needleman-Wunsch (+1/-1/-2) of ATGC vs AATGC = 2 (3 with an extra end marker).</div>
+<h3>Bayes rule appears everywhere</h3>
+<ul><li><b>Autocorrect:</b> choose the word w maximising P(typo|w)&middot;P(w) (edit distance &asymp; first factor, word frequency or LM = second).</li>
+<li><b>ASR:</b> W* = argmax P(X|W)&middot;P(W) (acoustic model &times; language model).</li></ul>
+<div class="say"><b>Say it</b>All of these fill a table where each cell reuses neighbours. The difference is the local cost and whether I take a min, a max or a sum. The corner is the answer and backpointers give the path.</div>
+<label class="done"><input type="checkbox" data-b="b1"> done</label></section>
+
+<section id="b2"><h2><span class="min">8-20 min</span> From sound to spectrogram, mel and MFCC</h2>
+<div class="hook"><b>Memory hook</b>A waveform is a <b>blender smoothie</b>: all ingredients mixed. A spectrogram is the <b>recipe over time</b>: which ingredients (frequencies) are in it at each moment, and how strongly. It is like <b>sheet music</b>: time left to right, pitch bottom to top, loudness as colour.</div>
+<h3>The pipeline, step by step (with numbers)</h3>
+<ol><li><b>Sample</b> the sound: fs = 16 kHz means 16,000 numbers per second. <b>Nyquist:</b> highest usable frequency = fs/2 = 8 kHz. (If the y-axis ends at 4000 Hz, the audio was sampled at 8 kHz.)</li>
+<li><b>Frame:</b> cut into short overlapping windows: 25 ms = 400 samples, hop 10 ms = 160 samples. One second gives &lfloor;(16000-400)/160&rfloor; + 1 = <b>98 frames</b>.</li>
+<li><b>Window</b> each frame (Hann) so the edges fade out and don't create fake frequencies (spectral leakage).</li>
+<li><b>FFT</b> (e.g. 512 points): 512/2 + 1 = <b>257 frequency bins</b>, spaced fs/N = 16000/512 = <b>31.25 Hz</b> apart. Take the magnitude (or power).</li>
+<li><b>Mel filterbank:</b> 80 triangular filters &rarr; an 80&times;98 matrix.</li>
+<li><b>Log:</b> compress the dynamic range (dB).</li>
+<li><b>(MFCC)</b> DCT, keep 13 coefficients; add &Delta; and &Delta;&Delta; &rarr; 39 features per frame.</li></ol>
+<div class="hook"><b>Memory hooks</b><b style="text-transform:none;letter-spacing:0">Window length = camera exposure.</b> Long exposure: sharp colours (frequency detail) but moving things blur (time). Short exposure: freezes motion but grainy colours. <b style="text-transform:none;letter-spacing:0">Mel = a map zoomed on your hometown.</b> Low pitches get a lot of space, high pitches are squeezed, like the ear. <b style="text-transform:none;letter-spacing:0">MFCC = describing a face by its broad shape</b> (envelope = vowel identity) and ignoring freckles (pitch detail).</div>
+<h3>The four spectrogram types and how to recognise them</h3>
+<img src="{{IMG1}}" alt="Four spectrogram types">
+<p class="cap">A = plain power, B = log (dB), C = log-mel, D = log-frequency axis. Synthetic speech-like signal.</p>
+<table><tr><th>Y-axis</th><th>Colour</th><th>Name</th><th>Why it exists</th></tr>
+<tr><td>linear Hz</td><td>linear</td><td>spectrogram</td><td>basic picture; only loud parts visible</td></tr>
+<tr><td>linear Hz</td><td>dB</td><td>log spectrogram</td><td>shows quiet parts (consonants, noise) because of the log compression</td></tr>
+<tr><td>mel (ticks that double)</td><td>dB</td><td>log-mel spectrogram</td><td>matches hearing; the input of ASR/Whisper</td></tr></table>
+<h3>Narrowband vs wideband</h3>
+<img src="{{IMG2}}" alt="Narrowband vs wideband">
+<p class="cap">Left: 50 ms window shows harmonic stripes. Right: 5 ms window shows thick formant bands and vertical pitch pulses.</p>
+<ul><li><b>Narrowband</b> (long window): harmonics visible, so you read pitch; time blurred.</li>
+<li><b>Wideband</b> (short window): formants and onsets sharp, harmonics smeared.</li>
+<li>Rule: &Delta;f &asymp; fs/N and &Delta;t &asymp; N/fs, so you cannot have both (uncertainty principle).</li></ul>
+<h3>How to describe any spectrogram the prof shows</h3>
+<img src="{{IMG3}}" alt="Annotated spectrogram">
+<p class="cap">What each pattern means.</p>
+<ol><li><b>Axes and colour:</b> time (x), frequency (y), colour = energy; linear or doubling ticks; dB or not.</li>
+<li><b>Structure:</b> dark gaps = silence; bright blocks = words/syllables.</li>
+<li><b>Voiced sound:</b> evenly spaced horizontal harmonic stripes; spacing = pitch F0; sloping stripes = intonation.</li>
+<li><b>Vowel identity:</b> a few broad bright bands = formants.</li>
+<li><b>Fricative (s, sh):</b> noise-like energy at high frequencies, no stripes. <b>Plosive (p, t, k):</b> a gap, then a thin vertical burst.</li>
+<li><b>Narrow or wideband</b> and the trade-off. <b>Application:</b> log-mel is what ASR uses.</li></ol>
+<h3>Source-filter and DTMF in two lines</h3>
+<ul><li><b>Source-filter:</b> vocal cords = source (pitch, harmonics); mouth/throat = filter (formants). Analogy: a <b>guitar string</b> (pitch) played through a <b>guitar body</b> (shape of the sound).</li>
+<li><b>DTMF:</b> each key = one low tone (697/770/852/941) + one high tone (1209/1336/1477/1633); key 5 = 770 + 1336 Hz. Detect with STFT, pick the peak per group, collapse repeated frames. Window trade-off: N = 256 at 8 kHz gives 31 Hz bins and 32 ms, enough to separate 697 from 770 Hz.</li></ul>
+<div class="say"><b>Say it</b>A spectrogram is the magnitude of the short-time Fourier transform: time on x, frequency on y, energy as colour. The log makes quiet parts visible, the mel scale matches human frequency resolution, and log-mel is the standard ASR input. Window length trades time against frequency resolution.</div>
+<label class="done"><input type="checkbox" data-b="b2"> done</label></section>
+
+<section id="b3"><h2><span class="min">20-33 min</span> SpecAugment: how to answer it fully</h2>
+<div class="hook"><b>Memory hook</b>Training a pianist for a bad concert hall: tape over a few keys (<b>frequency mask</b>), cover the sheet music for a bar (<b>time mask</b>), and make the metronome wobble (<b>time warp</b>). If they can still play the piece, they truly know it and are not relying on one trick.</div>
+<h3>What it is (one sentence)</h3>
+<p>A <b>data augmentation</b> policy that works <b>directly on the log-mel spectrogram</b> during training (Park et al., 2019): it warps the time axis, masks blocks of frequency channels, and masks blocks of time steps, so the network learns features that survive deformation.</p>
+<h3>The goals on the slide</h3>
+<ul><li>robust to <b>deformations in the time direction</b> (speaking speed varies),</li>
+<li>robust to <b>partial loss of frequency information</b> (microphone/channel),</li>
+<li>robust to <b>partial loss of small segments of speech</b> (dropouts, noise bursts).</li></ul>
+<h3>The three components with exact parameters</h3>
+<table><tr><th>Component</th><th>What happens</th><th>Parameters (slide notation)</th><th>Looks like</th></tr>
+<tr><td><b>Time warping</b></td><td>treat the spectrogram as an image; take a random point on the central horizontal line (time steps in (W, &tau;&minus;W)); move it left or right by w; the content is smoothly stretched/squeezed (TensorFlow <code>sparse_image_warp</code>); six boundary anchor points stay fixed (4 corners + midpoints of the vertical edges)</td><td>&tau; = time steps, <b>W</b> = warp parameter, w ~ U(0, W)</td><td>local speed-up/slow-down; borders fixed</td></tr>
+<tr><td><b>Frequency masking</b></td><td>f consecutive mel channels [f&#8320;, f&#8320;+f) are set to a constant</td><td>&nu; = mel channels, f ~ U(0, <b>F</b>), f&#8320; ~ [0, &nu;&minus;f)</td><td>horizontal band</td></tr>
+<tr><td><b>Time masking</b></td><td>t consecutive frames [t&#8320;, t&#8320;+t) are set to a constant</td><td>t ~ U(0, <b>T</b>), t&#8320; ~ [0, &tau;&minus;t); also an upper bound on the mask length</td><td>vertical band</td></tr></table>
+<h3>Worked example (checked by hand)</h3>
+<p>Spectrogram with &nu; = 5 channels and &tau; = 8 frames:</p>
+<pre>         t: 0 1 2 3 4 5 6 7
+channel 4:  1 1 2 2 1 1 1 1
+channel 3:  2 3 4 4 3 2 2 1
+channel 2:  3 6 8 7 5 4 3 2
+channel 1:  5 8 9 9 7 6 4 3
+channel 0:  6 9 9 8 8 7 5 4
+
+Time mask  (T=3: draw t=2, t0=3, valid since t0 &lt; 8-2=6):  frames 3 and 4 become 0
+Freq mask  (F=3: draw f=2, f0=1, valid since f0 &lt; 5-2=3):  channels 1 and 2 become 0
+Time warp  (1-D idea, 100 frames): centre point 50 moved to 55 (w=5):
+           first half stretched over 55 frames (slower), second half squeezed into 45 (faster)</pre>
+<h3>Pseudo-code (to be able to write it)</h3>
+<pre>def spec_augment(S, W, F, T):        # S has shape (nu mel channels, tau frames)
+    S = time_warp(S, W)               # smooth warp around a random centre point
+    f  = uniform_int(0, F);  f0 = uniform_int(0, nu  - f)
+    S[f0:f0+f, :] = mean_value        # frequency mask
+    t  = uniform_int(0, T);  t0 = uniform_int(0, tau - t)
+    S[:, t0:t0+t] = mean_value        # time mask
+    return S                          # only during TRAINING, new random draw every time</pre>
+<h3>Why it works (the reasons to say)</h3>
+<ol><li><b>Regularisation:</b> the network cannot rely on one frequency band or one time slice; like <b>dropout on the input</b>.</li>
+<li><b>Context use:</b> a masked block must be inferred from its neighbours (like a language model).</li>
+<li><b>Free data:</b> each epoch shows a new variant of every utterance without recording more audio.</li>
+<li><b>Cheap and simple:</b> only a matrix operation, no audio processing, runs on the fly on the GPU.</li></ol>
+<h3>Your 60-second answer (memorise this)</h3>
+<div class="say"><b>Say it</b>SpecAugment is a data augmentation method for speech recognition from Park et al. 2019 that acts directly on the log-mel spectrogram during training. It has three elements. Time warping picks a random point on the central time line, shifts it by a distance w up to W, and smoothly stretches and compresses the content with six border anchor points fixed. Frequency masking sets f consecutive mel channels to a constant, with f uniform up to F. Time masking sets t consecutive frames to a constant, with t uniform up to T. The goal is robustness to speed changes, missing frequency ranges and lost segments, and it reduces over-fitting without extra data. It is applied only in training and with fresh random values each time.</div>
+<h3>Likely follow-up questions with answers</h3>
+<details><summary>Why on the spectrogram and not on the waveform?</summary>It is cheap, runs on the fly, and acts on exactly the representation the network sees. Masking a frequency band is trivial on a spectrogram but would need filtering on the waveform.</details>
+<details><summary>What value do you mask with?</summary>A constant, typically zero or the mean (which is zero after mean normalisation), meaning "no information here".</details>
+<details><summary>Is it used at test time?</summary>No. At test time the network sees the full, unmasked input; augmentation is only to make training harder.</details>
+<details><summary>Why does masking help the model?</summary>It forces redundancy: the model must use the remaining time and frequency context, so it generalises better. Like dropout, but structured in contiguous blocks that mimic real losses.</details>
+<details><summary>How is it different from wav2vec 2.0 masking or BERT masking?</summary>BERT and wav2vec 2.0 mask the input and <b>predict</b> the hidden part (a self-supervised pre-training objective). SpecAugment masks only to <b>make supervised training harder</b>; nothing is predicted for the masked region.</details>
+<details><summary>What is the link to DTW?</summary>Time warping is a smooth local stretch/squeeze of the time axis, the same idea as warping the time axis in DTW, but random and used for augmentation.</details>
+<details><summary>What if the masks are too large?</summary>Too much information is removed and the model cannot learn, so F and T are tuned (as fractions of &nu; and &tau;).</details>
+<details><summary>Which of the three matters most?</summary>As I recall from the paper, the masking operations matter more than time warping (which is the least critical). I'd say "I recall" and not give numbers.</details>
+<details><summary>Does it need more data or labels?</summary>No. It creates new variants of existing labelled data; the transcript stays the same.</details>
+<details><summary>Draw it.</summary>Draw a spectrogram (time right, mel channels up), shade one horizontal band (frequency mask), one vertical band (time mask), and sketch a slightly shifted/warped middle region.</details>
+<div class="must"><b class="l">Mistakes to avoid</b>Do not say it acts on the audio waveform. Do not say it is applied at test time. Do not say the mask is "predicted". Do not give exact WER numbers unless you are sure.</div>
+<label class="done"><input type="checkbox" data-b="b3"> done</label></section>
+
+<section id="b4"><h2><span class="min">33-43 min</span> Language models: n-grams, perplexity, smoothing, temperature, BPE</h2>
+<div class="hook"><b>Memory hook</b>An n-gram model is the <b>predictive text on your phone</b>: it guesses the next word from the last one or two words by counting what you wrote before.</div>
+<ul><li><b>Bigram:</b> P(w<sub>i</sub> | w<sub>i-1</sub>) = C(w<sub>i-1</sub>, w<sub>i</sub>) / C(w<sub>i-1</sub>). <code>&lt;s&gt;</code> gives the first word a context; <code>&lt;/s&gt;</code> lets the model end a sentence.</li>
+<li><b>Markov assumption:</b> only the last n-1 words matter. Sparsity: V<sup>n</sup> possible n-grams, most never seen.</li></ul>
+<h3>Perplexity (and its memory hook)</h3>
+<div class="hook"><b>Memory hook</b>Perplexity is <b>"how many words the model is hesitating between"</b>. Perplexity 4 = as unsure as a fair 4-sided die; perplexity 1 = perfectly sure.</div>
+<pre>PPL = exp( -(1/N) * sum_i log P(w_i | context) )  =  P(sequence)^(-1/N)  =  2^(cross-entropy in bits)</pre>
+<div class="ex"><b>Checked example</b>Model gives the true next words probabilities 0.5, 0.25, 0.125, 0.5. Average &minus;log&#8322; = (1 + 2 + 3 + 1)/4 = 1.75 bits &rarr; PPL = 2<sup>1.75</sup> = <b>3.36</b>. A uniform model over V = 4 words has PPL exactly 4 (= V).</div>
+<ul><li><b>Lower is better</b>; it is the exponentiated cross-entropy of the model on the text.</li>
+<li><b>Train vs test:</b> higher n lowers training perplexity; on test text it improves, then worsens (sparsity/overfitting). Pick n on validation data.</li>
+<li>Only comparable with the same tokenizer/vocabulary and test set; it measures prediction quality, not usefulness or truth.</li></ul>
+<h3>Smoothing and temperature</h3>
+<ul><li><b>Laplace (add-1):</b> P = (C + 1)/(C(h) + V). Analogy: <b>a teacher gives every student one free point</b> so nobody scores zero, but good students lose ground. C(a,b)=3, C(a)=10, V=1000: 0.3 &rarr; 0.004; unseen gets 0.00099 instead of 0. Better: add-k, back-off, interpolation, Kneser-Ney.</li>
+<li><b>Temperature:</b> softmax(logits/T). Analogy: <b>a thermostat for creativity</b>. Logits [2,1,0]: T=1 &rarr; .665/.245/.090; T=0.5 &rarr; .867/.117/.016; T=5 &rarr; .402/.329/.269. T&rarr;0 = greedy, T&rarr;&infin; = uniform. Top-k/top-p cut the unlikely tail.</li></ul>
+<h3>Tokenisation: BPE</h3>
+<div class="hook"><b>Memory hook</b>BPE builds words from <b>Lego bricks</b>: start with single characters and keep gluing the most frequent neighbouring pair into a new brick.</div>
+<div class="ex"><b>Checked example</b>Words: low (5), lower (2), newest (6), widest (3), each with an end marker. Merges in order: <code>e+s</code> (9), <code>es+t</code> (9), <code>est+&lt;/w&gt;</code> (9), <code>l+o</code> (7), <code>lo+w</code> (7). Result: <code>low</code>, <code>low e r</code>, <code>n e w est</code>, <code>w i d est</code>. Rare or new words break into known pieces, so there are no unknown words. Llama 2: 32k BPE (SentencePiece), digits split individually, byte fallback.</div>
+<div class="say"><b>Say it</b>An n-gram model estimates P(next | previous n-1 words) by counting. Perplexity is the exponent of the average negative log probability, the effective number of choices; lower is better. Smoothing removes zero probabilities; temperature rescales logits before sampling.</div>
+<label class="done"><input type="checkbox" data-b="b4"> done</label></section>
+
+<section id="b5"><h2><span class="min">43-51 min</span> TF-IDF, sentiment, embeddings, negative sampling</h2>
+<div class="hook"><b>Memory hook (TF-IDF)</b>A <b>courtroom</b>: a witness who says what every witness says ("a person did it") is worthless (low IDF). The one witness who says "a red scar" is gold (high IDF). TF counts how often they say it in this testimony.</div>
+<pre>TF-IDF(w, d) = count(w in d) * ln(N / df(w))      (sklearn: smoothed idf, then L2-normalise)</pre>
+<div class="ex"><b>Checked example</b>N = 4 reviews; "movie" in 3 &rarr; idf 0.288; "great" in 2 &rarr; 0.693; "story" in 1 &rarr; 1.386. A word in every review has idf ln 1 = 0. A linear classifier (SVM, logistic regression) learns one weight per word and sums weight &times; TF-IDF. Review "great acting" scores positive (+1.44 with the simple class-difference weights in the worked example).</div>
+<ul><li>Better than raw counts: down-weights common words, up-weights discriminative ones, normalises length; bigrams catch "not good". Fails on sarcasm, long-range negation, domain words, and similar words are unrelated features. Bigram LM has ~V&sup2; parameters (4&times;10&#8312; for V = 20,000) vs 20,000 weights.</li>
+<li>LSTM vs TF-IDF + SVM: LSTM handles order and negation, but the classical model is fast, competitive on small data and interpretable.</li></ul>
+<h3>Word embeddings</h3>
+<div class="hook"><b>Memory hook</b>A <b>map of words</b>: each word is a point, and words used in similar contexts live close together (cat near dog, far from table). One-hot is a phone book where every name is equally far from every other.</div>
+<table><tr><th>Type</th><th>Idea</th><th>Limit</th></tr>
+<tr><td>One-hot</td><td>one dimension per word</td><td>sparse, no similarity</td></tr>
+<tr><td>Word2Vec CBOW</td><td>context words &rarr; centre word</td><td>one vector per word</td></tr>
+<tr><td>Word2Vec skip-gram</td><td>centre word &rarr; context words (better for rare words)</td><td>same</td></tr>
+<tr><td>GloVe</td><td>factorise global co-occurrence counts</td><td>same</td></tr>
+<tr><td>FastText</td><td>word = sum of character n-gram vectors; handles typos and rare words</td><td>no context</td></tr>
+<tr><td>ELMo/BERT/GPT</td><td>contextual: vector depends on the sentence ("bank" differs)</td><td>heavier</td></tr></table>
+<div class="hook"><b>Memory hook (negative sampling)</b>Instead of asking a student to pick the right answer among 50,000 options, show <b>the right answer plus k random wrong ones</b> and ask "which is real?".</div>
+<pre>loss = -log sigma(u_o . v_c) - sum_{k negatives} log sigma(-u_n . v_c)</pre>
+<ul><li>Positive = real (centre, context) pair; negatives = random words drawn from the unigram distribution to the power 3/4 (0.9 and 0.1 become 0.84 and 0.16). Typically k &asymp; 5 (2&ndash;5 for large data). Cost per step O(k) instead of O(V).</li>
+<li>Compare vectors with <b>cosine similarity</b> (direction); for normalised vectors it ranks the same as Euclidean.</li></ul>
+<div class="say"><b>Say it</b>TF-IDF weights a word by its frequency here times its rarity overall. Static embeddings give each word one dense vector from context, trained with negative sampling for speed; contextual embeddings (BERT, GPT) give a different vector in every sentence.</div>
+<label class="done"><input type="checkbox" data-b="b5"> done</label></section>
+
+<section id="b6"><h2><span class="min">51-60 min</span> RNN, LSTM, seq2seq, attention</h2>
+<div class="hook"><b>Memory hooks</b><b style="text-transform:none;letter-spacing:0">RNN</b> = reading a book while keeping one running summary in your head. <b style="text-transform:none;letter-spacing:0">LSTM</b> = the same, plus a <b>notebook with an eraser and a pen</b> (cell state) and three valves: forget gate (erase), input gate (write), output gate (say aloud). <b style="text-transform:none;letter-spacing:0">Seq2seq</b> = a translator who listens to the whole sentence, then speaks. <b style="text-transform:none;letter-spacing:0">Attention</b> = the translator keeps the original text open and <b>points a finger</b> at the relevant words while speaking.</div>
+<ul><li><b>RNN:</b> h<sub>t</sub> = f(h<sub>t-1</sub>, x<sub>t</sub>); shared weights over time; last state or pooled states feed a classifier. Vanishing gradients: repeated multiplication shrinks the signal.</li>
+<li><b>LSTM:</b> c<sub>t</sub> = f&middot;c<sub>t-1</sub> + i&middot;g; h<sub>t</sub> = o&middot;tanh(c<sub>t</sub>). The additive path and a forget gate near 1 let gradients survive (0.99<sup>50</sup>&asymp;0.6 vs 0.9<sup>50</sup>&asymp;0.005).</li>
+<li><b>Seq2seq:</b> encoder &rarr; context vector &rarr; decoder; <b>teacher forcing</b> feeds the true previous token while training (exposure bias at test). Weakness: <b>bottleneck</b> (everything squeezed into one vector); a bidirectional RNN is fine for classification but not for generation.</li></ul>
+<h3>Attention</h3>
+<pre>Attention(Q,K,V) = softmax( Q K^T / sqrt(d_k) ) V</pre>
+<div class="hook"><b>Memory hook</b>A <b>library</b>: Query = what you search for; Key = the label on each book; Value = the content. You compare your query with every label and read a blend of the best-matching books.</div>
+<div class="ex"><b>Checked example</b>q = [1,0]; keys [1,0], [0,1], [1,1]; values [1,2], [3,0], [0,4]. Scores 1, 0, 1 &rarr; &divide;&radic;2 &rarr; softmax .401/.198/.401 &rarr; output <b>[0.994, 2.407]</b>.</div>
+<ul><li><b>Why &divide;&radic;d_k:</b> dot products have standard deviation &radic;d_k; large scores push softmax to one-hot where the gradient is ~0 (scores [16,8,0] &rarr; [1,0,0]; &divide;8 &rarr; [2,1,0] &rarr; .665/.245/.090). Analogy: <b>a volume knob</b> that stops the speaker clipping.</li>
+<li><b>Self</b> vs <b>cross</b> attention; <b>multi-head</b> = a team of detectives each looking at different clues; <b>causal mask</b> = a paper covering the future (scores [1,2,.5,3] &rarr; [1,2,&minus;&infin;,&minus;&infin;] &rarr; .269/.731/0/0).</li>
+<li><b>Replaces recurrence:</b> direct connection between any two words (path length 1) and parallel computation, but O(n&sup2;) memory and no built-in order, so positions are added.</li></ul>
+<div class="say"><b>Say it</b>An LSTM protects long-range information with a cell state and gates, but it is sequential and squeezes the past into a fixed state. Attention lets every position read every other position directly, weighted by relevance, which fixes the bottleneck and parallelises training.</div>
+<label class="done"><input type="checkbox" data-b="b6"> done</label></section>
+
+<section id="b7"><h2><span class="min">60-72 min</span> Transformer, BERT, GPT, Mixture of Experts</h2>
+<h3>The Transformer block</h3>
+<div class="hook"><b>Memory hook</b>A <b>group chat followed by private thinking</b>: attention lets every token read the chat (mix information between tokens); the feed-forward layer then lets each token think on its own (process what it read). Residual connections are a <b>shortcut lane</b> so nothing is lost, and normalisation keeps the numbers in a healthy range.</div>
+<pre>block:  x -> norm -> multi-head attention -> +x (residual) -> norm -> feed-forward -> +x
+stack N blocks; add positional information (sinusoidal or RoPE); output layer predicts tokens</pre>
+<table><tr><th></th><th>Encoder-decoder (original, T5, Whisper)</th><th>BERT</th><th>GPT / Llama</th></tr>
+<tr><td>Memory hook</td><td>translator: listens, then speaks</td><td><b>fill-in-the-blank exam</b> on a full page</td><td><b>autocomplete</b> that only sees what came before</td></tr>
+<tr><td>Parts</td><td>encoder + decoder with cross-attention</td><td>encoder only</td><td>decoder only</td></tr>
+<tr><td>Attention</td><td>enc bidirectional, dec causal</td><td>bidirectional</td><td>causal</td></tr>
+<tr><td>Training</td><td>supervised sequence pairs</td><td>masked language modelling (mask ~15 % of tokens and predict them) (+ next-sentence prediction)</td><td>next-token prediction</td></tr>
+<tr><td>Output</td><td>generated sequence</td><td>contextual embeddings; add a head for classification/QA</td><td>generated text, chat, in-context learning</td></tr></table>
+<ul><li><b>BERT</b>: WordPiece tokens, <code>[CLS]</code> summary token, <code>[SEP]</code>; understanding tasks (classification, tagging, QA). Not generative.</li>
+<li><b>GPT</b>: decoder-only, self-supervised on unlabeled text, used by prompting. Llama 2 = GPT-style decoder with RMSNorm, SwiGLU, RoPE, GQA.</li>
+<li><b>Whisper</b> = the encoder-decoder family applied to audio (see ASR block).</li></ul>
+<h3>Mixture of Experts (MoE)</h3>
+<div class="hook"><b>Memory hook</b>A <b>hospital with specialists and a triage nurse</b>. Every patient (token) first sees the nurse (the router), who sends them to the best one or two specialists (experts). The hospital employs many doctors (many parameters), but each patient only uses a few (little computation).</div>
+<ul><li><b>Where:</b> in a Transformer block, the single feed-forward network is replaced by <b>E expert feed-forward networks</b> plus a <b>router</b> (gating network).</li>
+<li><b>How:</b> the router scores the experts for each token: g = softmax(W<sub>r</sub>x); keep the <b>top-k</b> (e.g. k = 2); the output is the weighted sum &Sigma; g<sub>i</sub>&middot;Expert<sub>i</sub>(x) of the chosen experts. Attention layers are usually shared.</li>
+<li><b>Sparse activation:</b> total parameters are large, <b>active parameters per token</b> are small (about k/E of the feed-forward compute), so you get a bigger model for the compute of a smaller one. (Example from memory: Mixtral 8&times;7B with top-2 routing has roughly 47B total and 13B active parameters.)</li>
+<li><b>Training issues:</b> some experts get overloaded and others unused, so a <b>load-balancing auxiliary loss</b> is added; routing can be unstable.</li>
+<li><b>Costs:</b> all experts must sit in memory (memory is for the total size), communication across GPUs, harder fine-tuning. Experts do not neatly map to topics; they specialise on token/pattern types.</li>
+<li><b>Contrast:</b> the Llama 2 paper models are <b>dense</b>: every parameter is used for every token.</li></ul>
+<div class="say"><b>Say it</b>A Transformer block mixes information between tokens with attention and processes each token with a feed-forward net. BERT is encoder-only and bidirectional with masked-word training; GPT is decoder-only and causal with next-token training. In a mixture of experts, the feed-forward layer is replaced by many experts and a router that sends each token to its top-k, so capacity grows without proportional compute.</div>
+<label class="done"><input type="checkbox" data-b="b7"> done</label></section>
+
+<section id="b8"><h2><span class="min">72-83 min</span> ASR: HMM and Viterbi, CTC, AED, RNN-T, Whisper, WER</h2>
+<div class="hook"><b>Memory hook</b>ASR is <b>detective work</b>: the acoustic model gives clues from the sound; the language model says what is plausible; decoding finds the story that fits both.</div>
+<h3>Classical: HMM and Viterbi</h3>
+<ul><li><b>HMM:</b> hidden states (phones), transition probabilities, emission probabilities (GMM or neural net), start probabilities. <b>Viterbi</b>: V<sub>t</sub>(s) = max<sub>r</sub> V<sub>t-1</sub>(r)&middot;a<sub>rs</sub>&middot;b<sub>s</sub>(o<sub>t</sub>) with backpointers. Forward algorithm = same with a <b>sum</b>.</li></ul>
+<div class="ex"><b>Checked example</b>Hidden weather (Rainy, Sunny), observations walk, shop, clean. Start R .6 S .4; R&rarr;R .7, R&rarr;S .3, S&rarr;R .4, S&rarr;S .6; emissions R: .1/.4/.5, S: .6/.3/.1. Viterbi tables: t1 R .06, S .24; t2 R .0384, S .0432; t3 R .01344, S .00259. Best path <b>Sunny, Rainy, Rainy</b>, probability <b>0.01344</b>.</div>
+<h3>CTC, AED, RNN-T with memory hooks</h3>
+<table><tr><th></th><th>CTC</th><th>AED (Whisper)</th><th>RNN-T</th></tr>
+<tr><td>Memory hook</td><td>a <b>stenographer</b> typing one symbol per tick, with a "pause" key for gaps and double letters</td><td>a <b>writer</b> who reads the whole recording, then writes word by word, glancing back at the notes (cross-attention) and at what they wrote</td><td>a <b>live captioner</b> who types as they listen while remembering their own previous words</td></tr>
+<tr><td>How</td><td>per-frame distribution over characters + blank; collapse: merge repeats, then remove blanks</td><td>encoder, autoregressive decoder with cross-attention</td><td>encoder + prediction network + joint network, emits tokens or blank per frame</td></tr>
+<tr><td>Uses previous tokens</td><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><td>Streaming</td><td>yes</td><td>not naturally</td><td>yes</td></tr>
+<tr><td>Weakness</td><td>conditional independence; needs external LM</td><td>slower, can hallucinate or loop</td><td>complex, memory-heavy training</td></tr></table>
+<ul><li><b>CTC loss = &minus;log P(target|audio)</b>, where P is the <b>sum over all frame paths that collapse to the target</b>, computed by the forward algorithm. Example: 3 frames, {a, &epsilon;}, P(a) = .77, loss .261. <code>l l &epsilon; l</code> &rarr; "ll" (the blank separates genuine repeats).</li>
+<li><b>Decoding:</b> greedy vs beam search (keep top-K, cost O(K&middot;T&middot;V)); <b>shallow fusion</b>: acoustic + &lambda;&middot;LM score.</li>
+<li><b>Whisper:</b> 30 s chunks &rarr; 80-channel log-mel &rarr; 2 conv layers &rarr; Transformer encoder &rarr; decoder generating BPE tokens, with special tokens for language, transcribe/translate and timestamps; ~680k hours of weakly supervised data; 39M&ndash;1.55B parameters.</li>
+<li><b>wav2vec 2.0:</b> self-supervised on unlabelled audio, then CTC fine-tuning with a little labelled data.</li>
+<li><b>WER</b> = (S + D + I)/N (Levenshtein on words); can exceed 100 %; blind to meaning ("cancel" vs "continue" = 25 % but opposite action).</li></ul>
+<div class="say"><b>Say it</b>CTC sums over all frame alignments that collapse to the transcript, with a blank for no-output and doubled letters; AED generates tokens autoregressively with cross-attention; RNN-T combines the CTC idea with a prediction network so it has an internal LM and streams. Whisper is AED on log-mel input.</div>
+<label class="done"><input type="checkbox" data-b="b8"> done</label></section>
+
+<section id="b9"><h2><span class="min">83-88 min</span> LLMs in practice: Llama 2, alignment, LoRA, quantisation, RAG, agents</h2>
+<table><tr><th>Topic</th><th>Memory hook</th><th>Key facts</th></tr>
+<tr><td>Pretraining</td><td>reading the whole library to learn to autocomplete</td><td>Llama 2: 2T tokens, 4k context, 7B/13B/70B (34B not released), GQA in 34B/70B</td></tr>
+<tr><td>GQA</td><td>teammates <b>sharing notebooks</b> instead of each keeping their own</td><td>shares K,V across head groups (8 KV heads) &rarr; smaller KV cache</td></tr>
+<tr><td>SFT</td><td>a few excellent worked examples beat millions of mediocre ones</td><td>27,540 annotations; loss on answer tokens only</td></tr>
+<tr><td>Reward model</td><td>a judge trained by "A is better than B" votes</td><td>loss &minus;log&sigma;(r(chosen) &minus; r(rejected) &minus; margin); separate helpfulness and safety RMs</td></tr>
+<tr><td>Rejection sampling</td><td>write K drafts, keep the best</td><td>best of K by reward, fine-tune on it; 70B teaches smaller models</td></tr>
+<tr><td>PPO + KL</td><td>a coach with a <b>leash</b>: improve, but do not wander far from the original</td><td>maximise reward minus &beta;&middot;KL; stops reward hacking</td></tr>
+<tr><td>GAtt</td><td>a sticky note on the first page the model keeps rereading</td><td>keeps system instructions for many turns</td></tr>
+<tr><td>Context distillation</td><td>make the model act as if it had read a safety note</td><td>generate with a safety preprompt, train without it</td></tr>
+<tr><td>LoRA</td><td><b>sticky notes</b> on a textbook instead of rewriting it</td><td>freeze W, train &Delta;W = B&middot;A of rank r; d = 4096, r = 8: 65,536 vs 16,777,216 parameters</td></tr>
+<tr><td>Quantisation</td><td>compressing a photo: smaller, slightly less sharp</td><td>7B params: fp16 14 GB, int8 7 GB, 4-bit 3.5 GB; QLoRA = 4-bit base + LoRA</td></tr>
+<tr><td>RAG</td><td><b>open-book exam</b></td><td>chunk (with overlap), embed, retrieve top-k by cosine, answer only from context; use RAG for changing facts, fine-tuning for style</td></tr>
+<tr><td>Agent / MCP</td><td>an assistant with a toolbox and a standard plug</td><td>loop: LLM &rarr; tool call &rarr; result &rarr; &hellip; &rarr; answer; tool descriptions steer choice; cap iterations; least privilege; prompt injection</td></tr></table>
+<div class="say"><b>Say it</b>Llama 2-Chat is a pretrained decoder-only Transformer, supervised fine-tuned on high-quality examples, then improved with RLHF (reward models, rejection sampling, PPO with a KL penalty), plus Ghost Attention and safety tuning.</div>
+<label class="done"><input type="checkbox" data-b="b9"> done</label></section>
+
+<section id="b10"><h2><span class="min">88-90 min</span> Rapid fire and tactics</h2>
+<table><tr><th>If asked&hellip;</th><th>Answer in one breath</th></tr>
+<tr><td>Hamming vs Levenshtein?</td><td>Hamming: equal length, substitutions only. Levenshtein: also insert/delete; always &le; Hamming.</td></tr>
+<tr><td>DTW vs Euclidean?</td><td>DTW warps time; Euclidean compares same-index points.</td></tr>
+<tr><td>Why log-mel?</td><td>log shows quiet parts; mel matches hearing; compact.</td></tr>
+<tr><td>Why SpecAugment?</td><td>mask/warp the log-mel during training for robustness and less over-fitting.</td></tr>
+<tr><td>Perplexity?</td><td>exp of average negative log-probability; effective number of choices; lower is better.</td></tr>
+<tr><td>Why TF-IDF?</td><td>rare words matter more than words in every document.</td></tr>
+<tr><td>BERT vs GPT?</td><td>encoder, bidirectional, masked words vs decoder, causal, next token.</td></tr>
+<tr><td>What is MoE?</td><td>many expert FFNs + a router sending each token to its top-k: big capacity, small active compute.</td></tr>
+<tr><td>Why &radic;d_k?</td><td>keeps scores in range so softmax does not saturate.</td></tr>
+<tr><td>CTC vs AED vs RNN-T?</td><td>no previous tokens / full autoregressive / streaming with prediction network.</td></tr>
+<tr><td>What does CTC sum over?</td><td>all alignments that collapse to the transcript.</td></tr>
+<tr><td>RAG or fine-tuning?</td><td>RAG for changing facts; fine-tuning for behaviour/style.</td></tr>
+<tr><td>Why a KL term in PPO?</td><td>stay close to the original model; avoid reward hacking.</td></tr></table>
+<ul><li><b>Answer shape:</b> definition &rarr; mechanism (formula) &rarr; tiny example &rarr; limitation. If unsure, say what you know and reason from first principles; do not invent numbers.</li></ul>
+<label class="done"><input type="checkbox" data-b="b10"> done</label></section>
+</main>
+<script>
+const KEY='srsl_90min';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const bs=[...document.querySelectorAll('input[data-b]')];
+function upd(){const n=bs.filter(b=>b.checked).length;document.getElementById('pt').textContent=n+' of '+bs.length+' blocks done';document.getElementById('pb').style.width=(100*n/bs.length)+'%'}
+bs.forEach(b=>{b.checked=!!st[b.dataset.b];b.addEventListener('change',()=>{if(b.checked)st[b.dataset.b]=1;else delete st[b.dataset.b];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});upd();
+const th=document.getElementById('th');function setT(t){document.documentElement.dataset.theme=t;th.textContent=t==='dark'?'Light':'Dark'}
+setT(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');th.addEventListener('click',()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+</script>
+</body>
+</html>
