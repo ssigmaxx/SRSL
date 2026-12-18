@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>45-minute SRSL revision sheet</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1c2330;--mut:#5b6678;--card:#fff;--bd:#d9dfeb;--ac:#2f5fd0;--ok:#1f8f4e;--key:#fff4e0;--must:#ffeaea}
+:root[data-theme=dark]{--bg:#0f131b;--fg:#e4e8f1;--mut:#9aa5b8;--card:#171d29;--bd:#2b364d;--ac:#7aa2ff;--ok:#4cc27e;--key:#33280f;--must:#3a1d1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.55 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.05rem;margin:0;flex:1 1 220px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer}
+.bar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+main{max-width:940px;margin:0 auto;padding:14px}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.plan a{font-size:.8rem;border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:3px 10px;text-decoration:none;color:var(--fg)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 14px 12px;margin:14px 0}
+section h2{margin:.6rem 0 .2rem;font-size:1.15rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.min{font-size:.75rem;background:var(--ac);color:#fff;border-radius:12px;padding:1px 9px;font-weight:600}
+h3{font-size:.98rem;margin:.9rem 0 .2rem;color:var(--ac)}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:.4rem 0;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:4px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;overflow-x:auto;font-size:.85rem;margin:.4rem 0}
+.say{background:var(--key);border-radius:8px;padding:7px 11px;margin:.5rem 0}.say b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.must{background:var(--must);border-radius:8px;padding:6px 11px;margin:.5rem 0}
+ul{margin:.3rem 0 .3rem 1.1rem;padding:0}li{margin:.12rem 0}
+label.done{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mut);margin-top:6px;cursor:pointer}
+@media print{header{position:static}.plan,button{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><h1>SRSL oral exam: 45-minute revision sheet</h1><button id="th">Dark</button></div>
+ <div class="row" style="margin-top:3px"><span id="pt" style="font-size:.8rem;color:var(--mut)"></span></div>
+ <div class="bar"><i id="pb"></i></div>
+</header>
+<main>
+<p>Read each block for its time, say the red/orange <b>"say it" boxes</b> out loud, then tick the block. The prof wants ~20 min of technical interview: about half knowledge questions, the rest applying it and showing you understand why. No single focus chapter, and he named the Llama 2 paper.</p>
+<div class="plan">
+ <a href="#b1">0-5 DP / edit distance</a><a href="#b2">5-12 DTW</a><a href="#b3">12-17 signals and spectrograms</a><a href="#b4">17-22 text models</a><a href="#b5">22-30 attention and Transformers</a><a href="#b6">30-37 ASR</a><a href="#b7">37-42 Llama 2, LLMs</a><a href="#b8">42-45 exam tactics</a>
+</div>
+
+<section id="b1"><h2><span class="min">0-5 min</span> Dynamic programming: edit distance, Hamming, Needleman-Wunsch</h2>
+<h3>Recurrence (write this from memory)</h3>
+<pre>D[i][0]=i   D[0][j]=j
+match:     D[i][j] = D[i-1][j-1]
+otherwise: D[i][j] = 1 + min( D[i-1][j] up=delete , D[i][j-1] left=insert , D[i-1][j-1] diag=substitute )</pre>
+<ul><li>Time <b>O(n&middot;m)</b>, space O(n&middot;m); only the distance needs two rows, O(min(n,m)). Backtracking needs the full table. Ties give several equally good alignments.</li>
+<li><b>cat &rarr; bat = 1</b> (alignment <code>smm</code>). <b>kitten &rarr; sitting = 3</b> (<code>smmmsmi</code>). <b>saturday &rarr; sunday = 3</b>.</li>
+<li><b>Hamming</b>: count differing positions, equal length only, O(n). Levenshtein &le; Hamming always. "kuehler schrank" vs "schueler krank": Hamming 13, Levenshtein 6.</li>
+<li><b>Needleman-Wunsch</b>: same table but <b>maximise a score</b> (match +1, mismatch -1, gap -2); borders 0, -2, -4, ... Check the cell: <code>max(diag + s, up + gap, left + gap)</code>.</li>
+<li><b>WER</b> = (S + D + I) / N, Levenshtein on words, can exceed 100 %.</li>
+<li>Autocorrect: candidates by edit distance, tie-break by word frequency; improve with context (bigram LM), keyboard-neighbour costs, length-difference skip.</li></ul>
+<table><tr><th>Distance</th><th>Data</th><th>Use when</th><th>Not good when</th></tr>
+<tr><td>Euclidean / Manhattan</td><td>numeric vectors, equal length</td><td>real features, embeddings (L2), outliers matter less with L1</td><td>strings; shifted or stretched data</td></tr>
+<tr><td>Hamming</td><td>equal-length symbols or bits</td><td>codes, fixed positions</td><td>one insertion shifts everything</td></tr>
+<tr><td>Edit (Levenshtein)</td><td>strings, different lengths</td><td>spelling, WER, DNA</td><td>continuous values</td></tr>
+<tr><td>DTW</td><td>numeric series, different speed</td><td>speech templates, sensors</td><td>when exact timing matters; slow O(nm)</td></tr></table>
+<div class="say"><b>Say it</b>I fill a table; a match copies the diagonal, otherwise 1 plus the minimum of up, left and diagonal. The corner is the distance, backtracking gives the edit script. O(nm), two rows if I only need the number. Levenshtein is never larger than Hamming, and it is a true metric.</div>
+<label class="done"><input type="checkbox" data-b="b1"> done</label></section>
+
+<section id="b2"><h2><span class="min">5-12 min</span> Dynamic Time Warping (DTW)</h2>
+<ul><li><b>Goal:</b> compare two sequences with the same shape but different speed/timing; lengths may differ.</li>
+<li><b>Warping path</b> P = (p&#8321;&hellip;p_L): <b>boundary</b> (start (1,1), end (N,M)), <b>monotonic</b> (never backwards), <b>step size</b> {(1,0),(0,1),(1,1)}.</li>
+<li><b>Cost of a path</b> = sum of local costs c(x,y) (|a-b| or Euclidean). DTW = minimum cost path.</li></ul>
+<pre>D[0][0]=0, borders = infinity
+D[i][j] = d(x_i, y_j) + min( D[i-1][j-1], D[i-1][j], D[i][j-1] )
+DTW = D[N][M]; backtrack to get the path</pre>
+<p><b>Why infinity borders?</b> They force the path to start at (1,1); there is no gap penalty. Compare Levenshtein: borders 0,1,2,... and +1 per gap.</p>
+<h3>Worked example (checked)</h3>
+<p>x = [1,3,4,3], y = [1,1,3,4,4,3]: DTW = <b>0</b> (a slowed copy). x = [0,2,3], y = [0,3]: DTW = <b>1</b>. Course example dtw_1 = [0,1,1,1,0,0,-1,2] vs dtw_2 = [0,0,1,1,1,0,-1]: DTW = <b>3</b> (the last reference value 2 must still be matched to -1 because of the boundary condition). Row 1 and column 1 are running sums.</p>
+<ul><li><b>Complexity</b> O(nm); <b>Sakoe-Chiba band</b> |i-j| &le; w gives O(n&middot;w), prevents absurd warping and often helps accuracy.</li>
+<li><b>Classify</b>: 1-nearest-neighbour with DTW distance.</li>
+<li><b>Not a metric</b>: triangle inequality fails (x=[0], y=[1], z=[1,1]: DTW(x,z)=2 but 1+0=1) and DTW(x,y)=0 does not imply x=y.</li>
+<li>Beats Euclidean on phase-shifted or stretched series; bad when exact timing matters.</li></ul>
+<div class="say"><b>Say it</b>DTW fills a cost table: local distance plus the minimum of diagonal, up and left. The path must start at (1,1), end at (N,M) and be monotonic with unit steps. It is O(nm), reducible with a band. It is edit distance with a continuous local cost and no gap penalty.</div>
+<label class="done"><input type="checkbox" data-b="b2"> done</label></section>
+
+<section id="b3"><h2><span class="min">12-17 min</span> Signals, spectrograms, mel, MFCC, SpecAugment, DTMF</h2>
+<ul><li><b>Nyquist:</b> sampling rate &ge; 2 &times; highest frequency; top of the y-axis = fs/2 (4000 Hz &rarr; 8 kHz sampling).</li>
+<li><b>Source-filter:</b> vocal cords make the source (pitch F0, harmonics), the vocal tract filters it (formants = vowel identity).</li>
+<li><b>Spectrogram</b> = FFT of short overlapping windows (STFT). Set by window length, overlap/hop, window function, FFT points. Typical ASR: 25 ms window, 10 ms hop. &Delta;f = fs/N.</li>
+<li><b>Trade-off:</b> narrowband (long window) shows harmonics/pitch; wideband (short window) shows formants and timing.</li>
+<li><b>Log (dB)</b> shows quiet parts. <b>Mel</b> m = 2595&middot;log&#8321;&#8320;(1 + f/700): fine at low, coarse at high frequencies (100&rarr;200 Hz = 133 mel; 5000&rarr;5100 Hz = 20 mel). Log-mel (80 bands) is the standard ASR/Whisper input.</li>
+<li><b>MFCC</b> = log-mel &rarr; DCT, keep 13 (envelope, not pitch); add &Delta; and &Delta;&Delta; &rarr; 39 features. DCT unnecessary for neural nets.</li></ul>
+<h3>How to describe a spectrogram shown by the prof</h3>
+<ol><li>Axes and colour (energy); y-axis linear or doubling (mel/log); colour in dB?</li>
+<li>Dark gaps = silence/pauses; bright blocks = words/syllables.</li>
+<li>Evenly spaced horizontal stripes = harmonics of voiced sounds (spacing = pitch; sloping = intonation); broad bands = formants.</li>
+<li>Noise-like energy high up, no stripes = fricative (s, sh); thin vertical burst after a gap = plosive (p, t, k).</li>
+<li>Narrow vs wideband; say the time-frequency trade-off.</li></ol>
+<h3>SpecAugment (on the log-mel, training only)</h3>
+<ul><li><b>Time warping</b>: move a random centre point by w &isin; [0,W], six border anchors fixed.</li>
+<li><b>Frequency masking</b>: f channels, f &isin; [0,F], start f&#8320; &isin; [0, &nu;-f).</li>
+<li><b>Time masking</b>: t frames, t &isin; [0,T], start t&#8320; &isin; [0, &tau;-t).</li>
+<li>Why: regularisation; robust to speed changes, missing frequency bands, lost segments.</li></ul>
+<h3>DTMF</h3>
+<p>Two tones per key (low 697/770/852/941 Hz + high 1209/1336/1477/1633 Hz): 16 keys from 8 frequencies, robust against false triggers. Key 5 = 770 + 1336 Hz. Window size trade-off: longer window = better frequency, worse time resolution. The collapse step is like CTC greedy decoding.</p>
+<div class="say"><b>Say it</b>A spectrogram is the STFT magnitude over time; log compresses the dynamic range, mel matches human frequency resolution, and log-mel is the standard neural ASR input. SpecAugment masks time and frequency blocks and warps time during training to avoid over-fitting.</div>
+<label class="done"><input type="checkbox" data-b="b3"> done</label></section>
+
+<section id="b4"><h2><span class="min">17-22 min</span> N-grams, TF-IDF sentiment, embeddings, negative sampling</h2>
+<ul><li><b>N-gram:</b> P(w|previous n-1 words) from counts; <code>&lt;s&gt;</code>, <code>&lt;/s&gt;</code> give the first word a context and let sentences end. Higher n: train perplexity falls, test perplexity eventually rises (sparsity).</li>
+<li><b>Laplace:</b> (C+1)/(C(h)+V) removes zeros but takes probability from seen events. C(a,b)=3, C(a)=10, V=1000: 0.3 &rarr; 0.004.</li>
+<li><b>Temperature:</b> softmax(logits/T): logits [2,1,0] &rarr; T=1: .665/.245/.090; T=0.5: .867/.117/.016; T=5: .402/.329/.269; T&rarr;0 greedy, T&rarr;&infin; uniform.</li>
+<li><b>TF-IDF</b> = TF &times; ln(N/df): common words get ~0, rare discriminative words get a high weight. Plus a linear classifier (LinearSVC) = classical sentiment. Fails on sarcasm, long-range negation, domain words. A bigram model has ~V&sup2; parameters (400 million for V=20,000) vs 20,000 weights.</li>
+<li><b>Embeddings:</b> dense vectors where similar words are close. <b>Static</b>: Word2Vec (CBOW: context&rarr;word; skip-gram: word&rarr;context), GloVe, FastText (character n-grams, handles rare words). <b>Contextual</b>: ELMo, BERT, GPT (vector depends on the sentence; solves "bank").</li>
+<li><b>Negative sampling:</b> replace the full softmax with 1 positive pair + k random negatives, logistic loss &minus;log&sigma;(u<sub>o</sub>&middot;v<sub>c</sub>) &minus; &Sigma;log&sigma;(&minus;u<sub>n</sub>&middot;v<sub>c</sub>); negatives drawn from unigram^(3/4); cost O(k) instead of O(V).</li>
+<li><b>Compare vectors:</b> cosine similarity (direction); for normalised vectors it ranks the same as Euclidean.</li></ul>
+<div class="say"><b>Say it</b>TF-IDF weights a word by how often it occurs here times how rare it is overall; a linear model learns a sentiment score per word. It ignores order and context, which embeddings, LSTMs and transformers add.</div>
+<label class="done"><input type="checkbox" data-b="b4"> done</label></section>
+
+<section id="b5"><h2><span class="min">22-30 min</span> Attention, Transformer, GPT vs BERT, RNN/LSTM, seq2seq</h2>
+<pre>Attention(Q,K,V) = softmax( Q K^T / sqrt(d_k) ) V</pre>
+<ul><li>Query = what I look for, Key = label, Value = content. Scores &rarr; scale &rarr; softmax weights &rarr; weighted sum of V.</li>
+<li><b>Why &radic;d_k:</b> dot products have std &radic;d_k; big scores saturate softmax (gradient &asymp; 0). Scores [16,8,0] &rarr; [1,0,0]; divided by 8 &rarr; [2,1,0] &rarr; [.665,.245,.090].</li>
+<li><b>Worked:</b> q=[1,0], K=[[1,0],[0,1],[1,1]], V=[[1,2],[3,0],[0,4]]: weights .401/.198/.401, output [0.994, 2.407].</li>
+<li><b>Self</b> (Q,K,V from one sequence) vs <b>cross</b> (Q from decoder, K,V from encoder = soft alignment).</li>
+<li><b>Multi-head:</b> h heads of d_model/h dims; each specialises; same total cost. <b>Causal mask:</b> &minus;&infin; on future scores; used in decoder self-attention and GPT, not in encoder or cross-attention.</li>
+<li>Attention is order-blind &rarr; positional information (sinusoidal, RoPE). Cost O(n&sup2;); KV cache at inference; GQA shrinks it.</li></ul>
+<table><tr><th></th><th>Original Transformer</th><th>BERT</th><th>GPT</th></tr>
+<tr><td>Parts</td><td>encoder + decoder</td><td>encoder only</td><td>decoder only</td></tr>
+<tr><td>Direction</td><td>enc bidirectional, dec causal</td><td>bidirectional</td><td>causal</td></tr>
+<tr><td>Training</td><td>supervised pairs</td><td>masked words</td><td>next token</td></tr>
+<tr><td>Use</td><td>translation</td><td>understanding, embeddings</td><td>generation, chat</td></tr></table>
+<ul><li><b>RNN/LSTM:</b> hidden state h (output) and cell state c (long-term memory), c<sub>t</sub> = f&middot;c<sub>t-1</sub> + i&middot;g, three gates; additive path + forget gate &asymp; 1 reduces vanishing gradients (0.99<sup>50</sup>&asymp;0.6 vs 0.9<sup>50</sup>&asymp;0.005). Last-state pooling vs mean/max/attention pooling.</li>
+<li><b>Seq2seq:</b> encoder &rarr; one context vector &rarr; decoder; <b>teacher forcing</b> feeds the true previous token during training (exposure bias at test). Bottleneck &rarr; attention fixes it. Transformer replaces recurrence: direct connections, parallel, O(n&sup2;).</li></ul>
+<div class="say"><b>Say it</b>Attention is a softmax-weighted average of values, weights from scaled query-key dot products. Multi-head runs it in parallel, a causal mask hides the future in decoders. BERT keeps the encoder, GPT keeps the decoder, the original has both.</div>
+<label class="done"><input type="checkbox" data-b="b5"> done</label></section>
+
+<section id="b6"><h2><span class="min">30-37 min</span> Speech recognition: CTC, AED, RNN-T, Whisper, WER</h2>
+<ul><li><b>Fundamental equation:</b> W* = argmax P(X|W)&middot;P(W) (acoustic model &times; language model). Classical = HMM-GMM + lexicon + n-gram LM (WFST decoding); end-to-end = one network.</li>
+<li><b>CTC:</b> per-frame distribution over characters + <b>blank</b>; collapse = merge repeats, then remove blanks (<code>l l &epsilon; l</code> &rarr; "ll"). <b>Loss = &minus;log of the sum of probabilities of all paths that collapse to the target</b> (forward algorithm). No alignment labels; assumes conditional independence (no internal LM).</li>
+<li>CTC example (3 frames, {a,&epsilon;}): P("a") = 0.77, loss 0.261.</li>
+<li><b>Decoding:</b> greedy (argmax per frame) vs beam search (top-K hypotheses, O(K&middot;T&middot;V)); <b>shallow fusion</b> score = acoustic + &lambda;&middot;LM.</li></ul>
+<table><tr><th></th><th>CTC</th><th>AED (Whisper)</th><th>RNN-T</th></tr>
+<tr><td>Previous tokens used</td><td>no</td><td>yes</td><td>yes (prediction net)</td></tr>
+<tr><td>Alignment</td><td>sum over paths, blank</td><td>soft (cross-attention)</td><td>sum over paths, blank</td></tr>
+<tr><td>Streaming</td><td>yes</td><td>not naturally</td><td>yes</td></tr>
+<tr><td>Internal LM</td><td>no</td><td>yes</td><td>yes</td></tr></table>
+<ul><li><b>Whisper:</b> encoder-decoder Transformer; 30 s chunks &rarr; 80-channel log-mel &rarr; 2 conv layers &rarr; encoder; decoder with cross-attention generates BPE tokens; special tokens select language, transcribe/translate, timestamps; ~680k hours of weakly supervised web data; sizes 39M to 1.55B; may hallucinate; not streaming. Unlike BERT: encoder-decoder, supervised seq2seq, generates text from audio.</li>
+<li><b>wav2vec 2.0:</b> self-supervised pretraining on unlabelled audio (masked latent prediction), then CTC fine-tuning with little labelled data.</li>
+<li><b>WER</b> = (S+D+I)/N; ignores meaning ("cancel" vs "continue" = 25 % but opposite action); alternatives: semantic similarity, task metrics.</li>
+<li>End-to-end vs classical: modular, interpretable, small-data friendly vs simple, best at scale, data-hungry.</li></ul>
+<div class="say"><b>Say it</b>CTC marginalises over all frame paths that collapse to the transcript, using a blank for no-output and doubled letters. AED, like Whisper, generates tokens autoregressively with cross-attention; RNN-T adds a prediction network to CTC so it has an internal LM and still streams.</div>
+<label class="done"><input type="checkbox" data-b="b6"> done</label></section>
+
+<section id="b7"><h2><span class="min">37-42 min</span> Llama 2 paper, LLM prompting, RAG, agents, LoRA</h2>
+<h3>Llama 2 (verified against the paper)</h3>
+<ul><li>7B/13B/70B released (34B trained, not released). <b>2T tokens</b> (+40 %), <b>context 4k</b> (was 2k), <b>GQA</b> in 34B/70B, batch 4M tokens, AdamW, cosine LR, 32k BPE tokenizer. Architecture: RMSNorm pre-norm, SwiGLU, RoPE.</li>
+<li><b>GQA:</b> shares K,V across query head groups (8 KV heads) &rarr; smaller KV cache, higher throughput, ~same quality as multi-head.</li>
+<li><b>SFT:</b> quality over quantity, 27,540 annotations; loss only on answer tokens.</li>
+<li><b>RLHF:</b> binary preference comparisons (&gt;1M Meta comparisons); two reward models (helpfulness, safety); loss &minus;log&sigma;(r(chosen) &minus; r(rejected) &minus; margin); <b>rejection sampling</b> (best of K by reward, 70B distils into smaller) and <b>PPO</b> with KL penalty to the original policy (stability, anti reward-hacking). Iterations V1 to V5.</li>
+<li><b>Ghost Attention (GAtt):</b> keeps system instructions respected over many turns.</li>
+<li><b>Safety:</b> safety SFT, safety RLHF, <b>context distillation</b>, red teaming (350+ people); helpfulness vs safety trade-off; false refusals rare.</li>
+<li><b>Findings:</b> RLHF beyond human writing (humans compare better than they write), temperature rescaling, temporal awareness, tool use emerges zero-shot. 70B &asymp; GPT-3.5 on MMLU (68.9 vs 70.0), gap on code.</li></ul>
+<h3>Prompting, RAG, agents, LoRA</h3>
+<ul><li><b>Zero-shot vs few-shot:</b> examples in the prompt guide the model (in-context learning, no weight change). System prompt = standing instructions.</li>
+<li><b>RAG:</b> chunk documents (overlap keeps boundary facts), embed, retrieve top-k by cosine, put them in the prompt, "answer only from context, else say you don't know". Reduces but doesn't remove hallucination. <b>RAG</b> for changing/private facts; <b>fine-tuning</b> for style/behaviour.</li>
+<li><b>Agent:</b> loop (LLM &rarr; tool call &rarr; result &rarr; &hellip; &rarr; answer). <b>MCP</b> = standard for exposing tools (server, client, schema). Tool descriptions steer selection; handle errors, cap iterations; safety: least privilege and confirmation; prompt injection risk.</li>
+<li><b>LoRA:</b> freeze W, train a low-rank update &Delta;W = B&middot;A (rank r). d=4096, r=8: 65,536 trainable vs 16,777,216 for a full matrix. <b>QLoRA</b> adds 4-bit quantisation. KV cache memory grows with context and batch.</li></ul>
+<div class="say"><b>Say it</b>Llama 2-Chat = pretrained decoder-only Transformer + SFT + RLHF (reward models, rejection sampling, PPO with KL penalty) + safety tuning. GQA cuts the KV cache for the big models.</div>
+<label class="done"><input type="checkbox" data-b="b7"> done</label></section>
+
+<section id="b8"><h2><span class="min">42-45 min</span> Exam tactics and last-minute checklist</h2>
+<ul><li><b>Structure every answer:</b> definition (1 sentence) &rarr; how it works (formula or steps) &rarr; small example &rarr; why / limitation.</li>
+<li><b>On a table question:</b> draw the border, say the rule aloud, fill one cell out loud, then the rest, then backtrack.</li>
+<li><b>On a comparison question:</b> say what is the same, what differs, and when to use which.</li>
+<li><b>If you don't know:</b> say what you do know, connect to a related idea, and reason from first principles. Don't invent numbers.</li>
+<li><b>Likely connections they ask:</b> Levenshtein &harr; DTW &harr; WER &harr; Viterbi; Bayes (autocorrect, ASR); attention &harr; seq2seq bottleneck; CTC &harr; DTMF collapse; BERT vs GPT vs Whisper.</li></ul>
+<div class="must"><b>Last-minute must-know list</b>
+<ul><li>Edit distance and DTW recurrences, and their differences.</li>
+<li>Attention formula, why &radic;d_k, causal mask, GPT vs BERT.</li>
+<li>CTC collapse and loss; CTC vs AED vs RNN-T; Whisper architecture.</li>
+<li>Log-mel pipeline, MFCC, SpecAugment parts.</li>
+<li>TF-IDF, embeddings (static vs contextual), negative sampling.</li>
+<li>Llama 2: GQA, SFT, reward model, rejection sampling, PPO + KL, GAtt, safety.</li>
+<li>RAG vs fine-tuning, agents/MCP, LoRA parameter count.</li></ul></div>
+<p>Good luck. Breathe, speak slowly, and say the structure out loud.</p>
+<label class="done"><input type="checkbox" data-b="b8"> done</label></section>
+</main>
+<script>
+const KEY='srsl_45min';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const bs=[...document.querySelectorAll('input[data-b]')];
+function upd(){const n=bs.filter(b=>b.checked).length;document.getElementById('pt').textContent=n+' of '+bs.length+' blocks done';document.getElementById('pb').style.width=(100*n/bs.length)+'%'}
+bs.forEach(b=>{b.checked=!!st[b.dataset.b];b.addEventListener('change',()=>{if(b.checked)st[b.dataset.b]=1;else delete st[b.dataset.b];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});upd();
+const th=document.getElementById('th');function setT(t){document.documentElement.dataset.theme=t;th.textContent=t==='dark'?'Light':'Dark'}
+setT(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');th.addEventListener('click',()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+</script>
+</body>
+</html>
